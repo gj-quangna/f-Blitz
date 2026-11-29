@@ -86,6 +86,22 @@ pub fn release_notes() -> &'static [ReleaseEntry] {
 
 static RELEASE_NOTES: &[ReleaseEntry] = &[
     ReleaseEntry {
+        version: "0.2.29",
+        date: "2026-11-29",
+        headline: "Local 3-OS Release Pipeline & Updated Install Docs",
+        summary: "Added local macOS/Linux/Windows cross-release pipeline, updated README & website screenshots, and fixed install download links.",
+        sections: &[
+            ReleaseSection {
+                title: "Distribution & Docs",
+                items: &[
+                    "Updated README and blitz website with new Workbench, Socket Deck, Team Git, Environments, and Runner screenshots",
+                    "Fixed direct download links and SHA256SUMS pointers across docs/index.html and docs/docs.html",
+                    "Added scripts/release-local.sh for local macOS, Linux (Docker), and Windows (cargo-xwin) release builds",
+                ],
+            },
+        ],
+    },
+    ReleaseEntry {
         version: "0.2.28",
         date: "2026-11-29",
         headline: "Light Mode Polish, Slash-Path Command Palette & Hover Fixes",
