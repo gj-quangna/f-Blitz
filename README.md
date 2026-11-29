@@ -34,7 +34,7 @@
 | [🐙 Team Collaboration via Git](#team-collaboration-via-git) | Branch-per-environment Git sync, inline diffs, and leak protection |
 | [💖 Sponsor & Support Blitz](#-sponsor--support-blitz) | Solana (`SOL` / `USDC`) QR code & wallet address |
 | [📄 License](#license) | MIT open-source license details |
-| [⚖️ Full Comparison: Blitz vs Alternatives](#-blitz-vs-alternatives) | Bottom section: 28-feature matrix vs Postman, Bruno, Yaak, Hoppscotch, Insomnia & Thunder Client |
+| [⚖️ Full Comparison: Blitz vs Alternatives](#-blitz-vs-alternatives) | Bottom section: 15 key advantages vs Postman, Bruno, Yaak, Hoppscotch, Insomnia & Thunder Client |
 | [🌐 Interactive Comparison Page](https://h3ma209.github.io/Blitz/compare.html) | External web showcase (`docs/compare.html`) with filterable comparison cards |
 | [📚 Full Documentation](https://h3ma209.github.io/Blitz/docs.html) | External web docs (`docs/docs.html`) covering CLI, MCP, scripts & formats |
 | [🔒 Security Policy](SECURITY.md) | Repository security & Keychain secret-handling policy |
@@ -399,38 +399,23 @@ Distributed under the [MIT License](LICENSE). Not affiliated with or endorsed by
 
 | Feature | ⚡ Blitz | Postman | Bruno | Yaak | Hoppscotch | Insomnia | Thunder Client |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **AI Agents & MCP** | | | | | | | |
+| **AI Agents, MCP & Smart Diagnostics** | | | | | | | |
 | Built-in MCP Server | ✅ 53 MCP tools | ⚠️ Cloud AI only | ❌ None | ❌ None | ⚠️ Beta AI | ❌ None | ❌ None |
-| 1-Command IDE MCP Auto-Setup | ✅ Cursor, Claude, Windsurf, VS Code, Zed, Cline, Roo | ❌ None | ❌ None | ❌ None | ❌ None | ❌ None | ❌ None |
-| Auto-Generate Test Assertions | ✅ `blitz_suggest_assertions` | ⚠️ Paid AI | ❌ None | ❌ None | ⚠️ Cloud AI | ❌ None | ❌ None |
-| Response Diffing Across Envs | ✅ Local vs Staging diff | ❌ Manual | ❌ None | ❌ None | ❌ None | ❌ None | ❌ None |
-| Env Variable Drift Diffing | ✅ Structured + Markdown | ❌ None | ❌ None | ❌ None | ❌ None | ❌ None | ❌ None |
+| 1-Command IDE MCP Auto-Setup | ✅ 7 IDEs (Cursor, Claude, VS Code…) | ❌ None | ❌ None | ❌ None | ❌ None | ❌ None | ❌ None |
 | Offline 4xx/5xx Diagnose & Fix + NL Search | ✅ Built-in offline | ❌ Cloud AI | ❌ Basic search | ⚠️ Fuzzy search | ❌ Basic search | ❌ Basic search | ❌ Basic search |
-| **Import & Migration** | | | | | | | |
-| Postman v2.1 Import & Export | ✅ Full scripts, auth, vars | ✅ Native | ⚠️ Partial scripts | ⚠️ Partial | ✅ Yes | ✅ Yes | ⚠️ Partial |
-| Non-Destructive OpenAPI 3.0 Sync | ✅ Live Disk Watch (keeps tests & auth) | ⚠️ Manual / Cloud | ⚠️ Import only | ⚠️ Import only | ✅ Yes | ✅ Yes | ⚠️ Import only |
-| Browser HAR 1.2 + Raw cURL Import | ✅ Both built-in | ✅ Both | ⚠️ cURL only | ⚠️ cURL only | ✅ Both | ✅ Both | ⚠️ cURL only |
-| Postman Environment JSON Impex | ✅ Import + Export | ✅ Native | ⚠️ Import | ⚠️ Import | ✅ Yes | ⚠️ Partial | ✅ Yes |
-| **Speed & Engine** | | | | | | | |
+| Response & Env Drift Diffing | ✅ Local vs Staging + Env diff | ❌ Manual | ❌ None | ❌ None | ❌ None | ❌ None | ❌ None |
+| **Speed & Privacy** | | | | | | | |
 | Zero Electron Bloat | ✅ Pure Rust + Dioxus | ❌ Electron | ❌ Electron | ✅ Tauri | ⚠️ Web / Tauri | ❌ Electron | ⚠️ VS Code ext |
 | CLI / MCP Startup Time | ✅ `< 20 ms` | ❌ ~3,500 ms | ❌ ~1,200 ms | ⚠️ ~450 ms | ❌ ~800 ms | ❌ ~1,500 ms | ❌ Tied to IDE |
-| Memory Footprint | ✅ ~10 MB CLI · ~200 MB GUI | ❌ 800 MB–1.5 GB | ⚠️ 150–300 MB | ✅ ~120 MB | ⚠️ 150–400 MB | ❌ 300–600 MB | ⚠️ VS Code RAM |
-| **Privacy, Git & Secrets** | | | | | | | |
 | Zero Account / 100% Offline | ✅ Never required | ❌ Mandatory cloud | ✅ Offline | ✅ Offline | ⚠️ Cloud-first | ❌ Cloud-pushed | ✅ Local |
-| Free Git-Native Team Sync (Any Repo) | ✅ JSON · branch-per-env | ❌ $19+/user/mo | ✅ `.bru` files | ⚠️ Paid/Git | ❌ Paid/self-host | ❌ Paid tier | ❌ Paid tier |
+| **Git, Secrets & Migration** | | | | | | | |
+| Free Git-Native Team Sync | ✅ JSON · branch-per-env | ❌ $19+/user/mo | ✅ `.bru` files | ⚠️ Paid/Git | ❌ Paid/self-host | ❌ Paid tier | ❌ Paid tier |
 | OS Keychain Vault + Git Leak Guard | ✅ macOS Keychain + auto-strip | ❌ Cloud/local | ❌ Plaintext `.env` | ⚠️ SQLite | ❌ Browser/cloud | ⚠️ Local/cloud | ❌ IDE settings |
-| Collection Health Linter | ✅ `blitz_lint_collection` | ⚠️ Enterprise | ❌ None | ❌ None | ❌ None | ⚠️ Spec lint | ❌ None |
-| **Protocols & Auth** | | | | | | | |
+| Lossless Migration (Postman v2.1, OpenAPI Sync, HAR, cURL) | ✅ Full scripts + live OpenAPI sync | ✅ Native | ⚠️ Partial / import | ⚠️ Partial / import | ✅ Yes | ✅ Yes | ⚠️ Partial |
+| **Protocols, Mocks & Testing** | | | | | | | |
 | 8 Protocols Free (REST, GQL, gRPC, WS, SSE, MQTT, Socket.IO, MCP) | ✅ All 8 included | ✅ Most | ⚠️ gRPC paid | ⚠️ No MQTT/SIO | ⚠️ No gRPC/SIO | ⚠️ No MQTT/SIO | ❌ REST/GQL only |
-| 10+ Auth Schemes (OAuth1/2, AWS SigV4, Hawk, Digest, EdgeGrid) | ✅ All built-in | ✅ Yes | ⚠️ Subset | ⚠️ Subset | ⚠️ Subset | ✅ Yes | ⚠️ Subset |
-| Interactive Socket Deck & Presets | ✅ WS / SSE / MQTT / Socket.IO | ✅ Yes | ❌ Limited | ⚠️ WS/SSE | ✅ Yes | ⚠️ WS/SSE | ❌ None |
-| **Testing, Mocks & Docs** | | | | | | | |
 | Localhost Mock Server (`127.0.0.1`) + Header Scenarios | ✅ Free & local | ❌ Cloud-only | ❌ None | ❌ None | ❌ None | ⚠️ Paid/cloud | ❌ None |
-| Built-in Load / Perf Benchmarking (Concurrent VUs) | ✅ GUI + MCP (`blitz_perf_test`) | ⚠️ Paid/limited | ❌ None | ❌ None | ❌ None | ❌ None | ❌ None |
-| Headless CI Runner + CSV/JSON Data-Driven Runs | ✅ `blitz run` (free) | ⚠️ Newman | ✅ Bruno CLI | ❌ None | ✅ Hopp CLI | ✅ Inso CLI | ❌ Paid CLI |
-| Standalone HTML / Swagger UI Docs Export | ✅ 1-click static export | ❌ Cloud-only | ❌ None | ❌ None | ❌ Cloud-only | ❌ None | ❌ None |
-| Code Snippets (cURL, JS, Python, Rust, Go, Java, C#) | ✅ 7 languages | ✅ Yes | ✅ Yes | ⚠️ Fewer | ✅ Yes | ✅ Yes | ✅ Yes |
-| Capture Proxy + Cookie Jar + `pm.visualizer` | ✅ All 3 built-in | ✅ Yes | ❌ No proxy/vis | ❌ No proxy/vis | ⚠️ Ext proxy | ❌ No proxy/vis | ❌ No proxy/vis |
-| **Pricing & License** | | | | | | | |
-| 100% Open Source (MIT) | ✅ Full MIT | ❌ Proprietary | ⚠️ Paid Golden Ed. | ❌ Fair-Core | ✅ MIT | ⚠️ Apache + Paid | ❌ Closed source |
-| Zero Feature Paywalls (Team, CLI, gRPC, Mocks) | ✅ Everything free | ❌ Seat pricing | ⚠️ Golden paywall | ❌ Commercial | ⚠️ Cloud tiers | ❌ Paid tiers | ❌ Paid tiers |
+| Built-in Load Testing (VUs) + Headless CI (`blitz run`) | ✅ GUI + CLI + MCP (free) | ⚠️ Paid / Newman | ⚠️ CLI only (no load) | ❌ None | ⚠️ CLI only (no load) | ⚠️ CLI only (no load) | ❌ Paid CLI |
+| **Docs & Pricing** | | | | | | | |
+| 1-Click Static HTML / Swagger UI Docs Export | ✅ Offline static export | ❌ Cloud-only | ❌ None | ❌ None | ❌ Cloud-only | ❌ None | ❌ None |
+| 100% MIT Open Source · Zero Feature Paywalls | ✅ Full MIT · everything free | ❌ Proprietary / seats | ⚠️ Golden paywall | ❌ Fair-Core / paid | ⚠️ MIT + cloud tiers | ⚠️ Apache + paid | ❌ Closed / paid |
