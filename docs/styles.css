@@ -1,4 +1,8 @@
 /* Shared design tokens, surfaces & accessibility defaults for Blitz web pages */
+html {
+  font-size: 14px;
+}
+
 :root {
   --surface-void: #0b0c10;
   --surface-panel: #12141a;
