@@ -18,7 +18,7 @@
   <meta property="og:title" content="Blitz (Beta) — Local-First API Client with Built-in MCP Server">
   <meta property="og:description"
     content="Let AI coding agents like Cursor and Claude drive a local API client over stdio MCP. Open-source MIT beta built with Rust and Dioxus.">
-  <meta property="og:image" content="https://h3ma209.github.io/Blitz/app-screenshot.png">
+  <meta property="og:image" content="https://h3ma209.github.io/Blitz/screenshots/1.landing.png">
   <meta property="og:site_name" content="Blitz API Client">
 
   <!-- Twitter / X -->
@@ -27,7 +27,7 @@
   <meta name="twitter:title" content="Blitz (Beta) — Local-First API Client with Built-in MCP Server">
   <meta name="twitter:description"
     content="42-tool stdio MCP server for Cursor and Claude inside a local-first Rust/Dioxus API client (v0.2.15-beta).">
-  <meta name="twitter:image" content="https://h3ma209.github.io/Blitz/app-screenshot.png">
+  <meta name="twitter:image" content="https://h3ma209.github.io/Blitz/screenshots/1.landing.png">
 
   <!-- Schema.org JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -194,11 +194,47 @@
                 <span class="w-2 h-2 rounded-full bg-[#27c93f]"></span>
                 <span class="ml-1.5 font-mono text-slate-300">Blitz v0.2.15-beta</span>
               </div>
-              <span class="font-mono text-spot-bright">Desktop GUI (OS WebView)</span>
+              <span id="hero-sc-label" class="font-mono text-spot-bright">HTTP Workbench</span>
             </div>
-            <img src="app-screenshot.png" alt="Blitz desktop API client showing collections, request editor, and response"
+            <img id="hero-sc-img" src="screenshots/1.landing.png" alt="Blitz desktop API client showing collections, request editor, and response"
               class="w-full h-auto block" loading="eager" width="1200" height="720">
+            <div class="bg-spot-elevated border-t border-white/5 px-2.5 py-2 grid grid-cols-5 gap-1.5">
+              <button type="button" onclick="selectHeroShot('screenshots/1.landing.png','HTTP Workbench',this)"
+                class="hero-sc-tab text-[11px] font-medium px-2 py-1.5 rounded-md bg-spot-bright/15 text-spot-bright border border-spot-bright/40 truncate transition-colors">
+                Workbench
+              </button>
+              <button type="button" onclick="selectHeroShot('screenshots/2.websocket-console.png','WebSocket Socket Deck',this)"
+                class="hero-sc-tab text-[11px] font-medium px-2 py-1.5 rounded-md bg-white/[0.03] text-slate-300 border border-white/10 hover:bg-white/10 truncate transition-colors">
+                Socket Deck
+              </button>
+              <button type="button" onclick="selectHeroShot('screenshots/3.team-view.png','Git Team Collaboration',this)"
+                class="hero-sc-tab text-[11px] font-medium px-2 py-1.5 rounded-md bg-white/[0.03] text-slate-300 border border-white/10 hover:bg-white/10 truncate transition-colors">
+                Team Git
+              </button>
+              <button type="button" onclick="selectHeroShot('screenshots/4.env-inspector.png','Environments &amp; Vault',this)"
+                class="hero-sc-tab text-[11px] font-medium px-2 py-1.5 rounded-md bg-white/[0.03] text-slate-300 border border-white/10 hover:bg-white/10 truncate transition-colors">
+                Environments
+              </button>
+              <button type="button" onclick="selectHeroShot('screenshots/5.collection-runner.png','Collection Runner',this)"
+                class="hero-sc-tab text-[11px] font-medium px-2 py-1.5 rounded-md bg-white/[0.03] text-slate-300 border border-white/10 hover:bg-white/10 truncate transition-colors">
+                Runner
+              </button>
+            </div>
           </div>
+          <script>
+            function selectHeroShot(src, label, btn) {
+              var img = document.getElementById('hero-sc-img');
+              var lbl = document.getElementById('hero-sc-label');
+              if (img) img.src = src;
+              if (lbl) lbl.textContent = label;
+              document.querySelectorAll('.hero-sc-tab').forEach(function (el) {
+                el.className = 'hero-sc-tab text-[11px] font-medium px-2 py-1.5 rounded-md bg-white/[0.03] text-slate-300 border border-white/10 hover:bg-white/10 truncate transition-colors';
+              });
+              if (btn) {
+                btn.className = 'hero-sc-tab text-[11px] font-medium px-2 py-1.5 rounded-md bg-spot-bright/15 text-spot-bright border border-spot-bright/40 truncate transition-colors';
+              }
+            }
+          </script>
 
           <div id="how-it-works" class="scroll-mt-24 rounded-xl glass-strong p-4 sm:p-5 border border-white/10">
             <p class="text-[11px] font-mono font-bold text-spot-bright uppercase tracking-wider mb-3">How Blitz Fits Your Workflow</p>

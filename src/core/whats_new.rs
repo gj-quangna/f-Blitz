@@ -86,6 +86,23 @@ pub fn release_notes() -> &'static [ReleaseEntry] {
 
 static RELEASE_NOTES: &[ReleaseEntry] = &[
     ReleaseEntry {
+        version: "0.2.28",
+        date: "2026-11-29",
+        headline: "Light Mode Polish, Slash-Path Command Palette & Hover Fixes",
+        summary: "Fixed light-mode console & empty-state contrast, Send button hover specificity, URL variable hover bounds, and added slash-path request search in Command Palette.",
+        sections: &[
+            ReleaseSection {
+                title: "UI & UX Improvements",
+                items: &[
+                    "Command Palette (Cmd/Ctrl+K): type a slash path like col/folder/request (e.g. hakki/admin/login) to search and jump straight to matching requests",
+                    "Light mode fixes: theme-aware Console bar/body/log levels and .app-shell alias propagation for Ready to Send & keyboard shortcut chips",
+                    "Fixed Send/Primary button hover specificity and light-mode hover contrast across Theme Menu, Runner, Code Actions, and Team tabs",
+                    "Fixed URL bar variable hover popover so it only opens when hovering over the {{variable}} text itself",
+                ],
+            },
+        ],
+    },
+    ReleaseEntry {
         version: "0.2.27",
         date: "2026-11-29",
         headline: "UI Polish: Crisp Lucide Icons & Button Contrast Fixes",

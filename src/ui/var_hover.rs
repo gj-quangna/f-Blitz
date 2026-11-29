@@ -323,20 +323,25 @@ pub fn VarHoverInput(
                             }
                             let cx = f64::from_bits(hover_x.load(Ordering::Relaxed));
                             let seq_before = hover_seq.load(Ordering::Relaxed);
-                            if let Some((idx, left, top)) =
-                                read_hover_index_and_anchor(&input_id, cx).await
-                            {
-                                if hover_seq.load(Ordering::Relaxed) != seq_before
-                                    || var_suggest.peek().is_some()
-                                {
-                                    return;
+                            match read_hover_index_and_anchor(&input_id, cx).await {
+                                Some((idx, left, top)) => {
+                                    if hover_seq.load(Ordering::Relaxed) != seq_before
+                                        || var_suggest.peek().is_some()
+                                    {
+                                        return;
+                                    }
+                                    if find_var_at(&value, idx).is_some() {
+                                        try_open_popover(
+                                            &value, &vars, idx, left, top, popover, draft, dismiss_gen,
+                                        );
+                                    } else if popover.peek().is_some() {
+                                        schedule_dismiss(popover, dismiss_gen, editing, over_popover);
+                                    }
                                 }
-                                if find_var_at(&value, idx).is_some() {
-                                    try_open_popover(
-                                        &value, &vars, idx, left, top, popover, draft, dismiss_gen,
-                                    );
-                                } else if popover.peek().is_some() {
-                                    schedule_dismiss(popover, dismiss_gen, editing, over_popover);
+                                None => {
+                                    if popover.peek().is_some() {
+                                        schedule_dismiss(popover, dismiss_gen, editing, over_popover);
+                                    }
                                 }
                             }
                         });
@@ -609,10 +614,13 @@ async fn read_hover_index_and_anchor(input_id: &str, client_x: f64) -> Option<(u
         const padL = parseFloat(style.paddingLeft) || 0;
         const rect = el.getBoundingClientRect();
         const x = {client_x} - rect.left - padL + (el.scrollLeft || 0);
+        const text = el.value || '';
+        if (!text) return null;
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
         ctx.font = (style.fontWeight || '400') + ' ' + (style.fontSize || '13px') + ' ' + (style.fontFamily || 'monospace');
-        const text = el.value || '';
+        const totalWidth = ctx.measureText(text).width;
+        if (x < 0 || x > totalWidth) return null;
         let lo = 0, hi = text.length;
         while (lo < hi) {{
             const mid = (lo + hi + 1) >> 1;

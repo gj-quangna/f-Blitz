@@ -43,6 +43,91 @@ pub struct PaletteEntry {
     pub action: PaletteAction,
 }
 
+/// Score a `Request` entry against a slash-separated path query (e.g. `hakki/admin/login`).
+/// Matches query segments in order against `collection / folder / ... / request_name`,
+/// preferring exact/prefix segment matches, matching the final segment to `req_name`,
+/// and fewer skipped intermediate folders. Falls back to URL matching.
+pub fn score_request_path(
+    query: &str,
+    folder_path: &str,
+    req_name: &str,
+    req_url: &str,
+) -> Option<i32> {
+    let q_segs: Vec<&str> = query
+        .split('/')
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .collect();
+    if q_segs.is_empty() {
+        return Some(0);
+    }
+
+    let mut p_segs: Vec<&str> = folder_path
+        .split(" / ")
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .collect();
+    let req_trimmed = req_name.trim();
+    if !req_trimmed.is_empty() {
+        p_segs.push(req_trimmed);
+    }
+
+    fn seg_score(q: &str, p: &str) -> Option<i32> {
+        let base = fuzzy_score(q, p)?;
+        let ql = q.to_lowercase();
+        let pl = p.to_lowercase();
+        let bonus = if ql == pl {
+            60
+        } else if pl.starts_with(&ql) {
+            30
+        } else {
+            0
+        };
+        Some(base + bonus)
+    }
+
+    fn best_subseq(
+        qi: usize,
+        pi: usize,
+        q_segs: &[&str],
+        p_segs: &[&str],
+    ) -> Option<i32> {
+        if qi == q_segs.len() {
+            return Some(0);
+        }
+        if pi == p_segs.len() || q_segs.len() - qi > p_segs.len() - pi {
+            return None;
+        }
+        let mut best: Option<i32> = None;
+        for j in pi..=(p_segs.len() - (q_segs.len() - qi)) {
+            if let Some(s) = seg_score(q_segs[qi], p_segs[j]) {
+                if let Some(rest) = best_subseq(qi + 1, j + 1, q_segs, p_segs) {
+                    let skipped = if qi == 0 { 0 } else { ((j - pi) as i32) * 6 };
+                    let req_bonus = if qi + 1 == q_segs.len() && j + 1 == p_segs.len() {
+                        120
+                    } else {
+                        0
+                    };
+                    let total = s + rest + req_bonus - skipped;
+                    best = Some(best.map_or(total, |b| b.max(total)));
+                }
+            }
+        }
+        best
+    }
+
+    if let Some(path_score) = best_subseq(0, 0, &q_segs, &p_segs) {
+        return Some(path_score + 100);
+    }
+
+    if !req_url.is_empty() {
+        if let Some(us) = fuzzy_score(query.trim(), req_url) {
+            return Some(us - 40);
+        }
+    }
+    None
+}
+
 /// Fast subsequence fuzzy matcher with zero-allocation ASCII fast path.
 /// Returns `Some(score)` when every char of `query` appears in `hay` in order (case-insensitive).
 /// Higher scores indicate tighter, earlier, or word-boundary matches.
@@ -457,6 +542,21 @@ pub fn CommandPalette(
     let entries = all_entries.read();
     let filtered: Vec<PaletteEntry> = if q.is_empty() {
         entries.iter().take(40).cloned().collect()
+    } else if q.contains('/') {
+        let mut scored: Vec<(i32, &PaletteEntry)> = entries
+            .iter()
+            .filter(|entry| entry.category == "Request")
+            .filter_map(|entry| {
+                let (folder_path, req_url) = entry
+                    .subtitle
+                    .split_once(" · ")
+                    .unwrap_or((&entry.subtitle, ""));
+                score_request_path(q, folder_path, &entry.title, req_url)
+                    .map(|s| (s, entry))
+            })
+            .collect();
+        scored.sort_by_key(|b| std::cmp::Reverse(b.0));
+        scored.into_iter().take(40).map(|(_, e)| e.clone()).collect()
     } else {
         let mut scored: Vec<(i32, &PaletteEntry)> = entries
             .iter()
@@ -465,6 +565,12 @@ pub fn CommandPalette(
                     Some((ts + 25, entry))
                 } else if let Some(ss) = fuzzy_score(q, &entry.subtitle) {
                     Some((ss + 5, entry))
+                } else if entry.category == "Request" {
+                    let folder_path = entry.subtitle.split(" · ").next().unwrap_or(&entry.subtitle);
+                    let full_path = format!("{folder_path} / {}", entry.title);
+                    fuzzy_score(q, &full_path)
+                        .map(|ps| (ps + 10, entry))
+                        .or_else(|| fuzzy_score(q, entry.category).map(|cs| (cs, entry)))
                 } else if let Some(cs) = fuzzy_score(q, entry.category) {
                     Some((cs, entry))
                 } else {
@@ -632,7 +738,7 @@ pub fn CommandPalette(
                     input {
                         class: "palette-search-input",
                         r#type: "text",
-                        placeholder: "Type a command, request name, URL, environment, or theme…",
+                        placeholder: "Type a command, request name, path (e.g. col/folder/req), or theme…",
                         value: "{query()}",
                         oninput: move |evt: Event<FormData>| {
                             query.set(evt.value());
@@ -710,5 +816,43 @@ mod tests {
     fn fuzzy_score_handles_unicode_safely() {
         assert!(fuzzy_score("api", "İstanbul API Gateway").is_some());
         assert!(fuzzy_score("dracula", "Theme: Dracula").is_some());
+    }
+
+    #[test]
+    fn score_request_path_matches_nested_and_skipped_folders() {
+        let exact = score_request_path(
+            "hakki/admin/login",
+            "Hakki / Admin",
+            "Login",
+            "{{endpoint}}/auth/login",
+        )
+        .expect("exact path should match");
+        let skipped = score_request_path(
+            "hakki/admin/login",
+            "Hakki / Admin / Auth",
+            "Login",
+            "{{endpoint}}/auth/login",
+        )
+        .expect("skipped intermediate folder should still match");
+        assert!(exact > skipped);
+
+        let url_only = score_request_path(
+            "hakki/admin/login",
+            "Other / Folder",
+            "Health",
+            "https://example.com/hakki/admin/login",
+        )
+        .expect("url fallback should match");
+        assert!(skipped > url_only);
+
+        assert!(score_request_path(
+            "hakki/admin/login",
+            "Hakki / Admin",
+            "Blocked Words",
+            "{{endpoint}}/blocked",
+        )
+        .is_none());
+
+        assert_eq!(score_request_path("/", "Hakki", "Login", ""), Some(0));
     }
 }

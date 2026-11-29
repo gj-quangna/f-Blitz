@@ -46,8 +46,14 @@ Blitz is a **lightweight, open-source API development and testing client** writt
 ## 📸 Interface Preview
 
 <p align="center">
-  <img src="docs/app-screenshot.png" alt="Blitz Desktop Interface" width="900" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);" />
+  <img src="docs/screenshots/1.landing.png" alt="Blitz Desktop Workbench — HTTP Request & Response Viewer" width="900" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);" />
 </p>
+
+| WebSocket Socket Deck | Git-Native Team Collaboration |
+| :---: | :---: |
+| <img src="docs/screenshots/2.websocket-console.png" alt="WebSocket Socket Deck & Live Frame Timeline" width="440" /> | <img src="docs/screenshots/3.team-view.png" alt="Team Collaboration & Inline Git Diffs" width="440" /> |
+| **Environments & Local-Only Secrets** | **Collection Runner & Sequence Builder** |
+| <img src="docs/screenshots/4.env-inspector.png" alt="Environments, Initial vs Current Values & Drift Inspector" width="440" /> | <img src="docs/screenshots/5.collection-runner.png" alt="Collection Runner with Drag-to-Reorder & Test Presets" width="440" /> |
 
 ---
 

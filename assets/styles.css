@@ -2874,8 +2874,8 @@ button.env-menu-row:hover,
 }
 
 .theme-menu-row:hover {
-  background: rgba(255, 255, 255, 0.07);
-  color: #fff;
+  background: var(--bg-hover);
+  color: var(--text);
 }
 
 .theme-menu-row-active {
@@ -3631,7 +3631,7 @@ textarea:focus {
   transition: all 140ms ease;
 }
 
-.btn:hover:not(:disabled) {
+:where(.btn:hover:not(:disabled)) {
   background: var(--surface-raised);
   border-color: var(--border-strong);
 }
@@ -4013,11 +4013,11 @@ textarea:focus {
 .empty-shortcut-chip kbd {
   padding: 1px 4px;
   border-radius: 3px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-elevated);
+  border: 1px solid var(--surface-border);
   font-family: var(--mono);
   font-size: 10px;
-  color: var(--spot-green-bright);
+  color: var(--accent);
 }
 
 @keyframes hero-bolt-float {
@@ -6158,15 +6158,15 @@ details.json-fold:not([open]) > summary .json-fold-close-comma {
 }
 
 .runner-retry-btn {
-  background: rgba(239, 68, 68, 0.16);
-  color: #fca5a5;
-  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: var(--err-soft);
+  color: var(--err);
+  border: 1px solid color-mix(in srgb, var(--err) 35%, transparent);
   font-weight: 600;
 }
 
 .runner-retry-btn:hover {
-  background: rgba(239, 68, 68, 0.26);
-  color: #fff;
+  background: color-mix(in srgb, var(--err) 22%, transparent);
+  color: var(--err);
 }
 
 .runner-detail-top {
@@ -6494,8 +6494,8 @@ details.json-fold:not([open]) > summary .json-fold-close-comma {
 
 .console-wrap {
   position: relative;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: #0d0e12;
+  border-top: 1px solid var(--surface-border);
+  background: var(--surface-panel);
   backdrop-filter: none;
   flex-shrink: 0;
 }
@@ -6519,14 +6519,14 @@ details.json-fold:not([open]) > summary .json-fold-close-comma {
   left: 0;
   right: 0;
   height: 2px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hairline);
   transition: background 150ms ease, box-shadow 150ms ease;
 }
 
 .console-resize:hover::after,
 .console-resize.active::after {
-  background: var(--spot-green, #1db954);
-  box-shadow: 0 0 8px rgba(29, 185, 84, 0.7);
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--focus-ring);
 }
 
 .console-bar {
@@ -6535,8 +6535,8 @@ details.json-fold:not([open]) > summary .json-fold-close-comma {
   justify-content: space-between;
   padding: 0 var(--space-2);
   gap: var(--space-2);
-  background: #14151b;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-panel);
+  border-top: 1px solid var(--surface-border);
   min-height: 28px;
 }
 
@@ -6576,15 +6576,15 @@ details.json-fold:not([open]) > summary .json-fold-close-comma {
   padding: 2px 7px;
   border-radius: 4px;
   background: transparent;
-  color: var(--gray-4);
+  color: var(--text-muted);
   border: 1px solid transparent;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .console-filter-pill:hover {
-  color: var(--gray-2);
-  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  background: var(--bg-hover);
 }
 
 .console-filter-pill.active {
@@ -6622,9 +6622,9 @@ details.json-fold:not([open]) > summary .json-fold-close-comma {
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 4px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #f0f0f0;
+  background: var(--bg-input);
+  border: 1px solid var(--surface-border);
+  color: var(--text);
   width: 130px;
   transition: all 0.15s ease;
 }
@@ -6680,17 +6680,17 @@ details.json-fold:not([open]) > summary .json-fold-close-comma {
   font-family: var(--mono);
   font-size: var(--fs-caption);
   line-height: var(--lh-loose);
-  background: #090a0d;
-  color: #e8e8e8;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-input);
+  color: var(--text);
+  border-top: 1px solid var(--surface-border);
 }
 
 .console-ts {
-  color: var(--gray-4);
+  color: var(--text-faint);
 }
 
 .console-err {
-  color: #ff8a80;
+  color: var(--err);
 }
 
 .console-err::before {
@@ -6698,11 +6698,11 @@ details.json-fold:not([open]) > summary .json-fold-close-comma {
   font-size: 9px;
   letter-spacing: 0.08em;
   font-weight: 700;
-  color: #ff5252;
+  color: var(--err);
 }
 
 .console-warn {
-  color: #ffd54f;
+  color: var(--warn);
 }
 
 .console-warn::before {
@@ -6710,11 +6710,11 @@ details.json-fold:not([open]) > summary .json-fold-close-comma {
   font-size: 9px;
   letter-spacing: 0.08em;
   font-weight: 700;
-  color: #ffca28;
+  color: var(--warn);
 }
 
 .console-script {
-  color: #80cbc4;
+  color: var(--ok);
   font-style: italic;
 }
 
@@ -6724,11 +6724,11 @@ details.json-fold:not([open]) > summary .json-fold-close-comma {
   letter-spacing: 0.08em;
   font-weight: 700;
   font-style: normal;
-  color: #4db6ac;
+  color: var(--ok);
 }
 
 .console-network {
-  color: #81d4fa;
+  color: var(--info);
 }
 
 .console-network::before {
@@ -6736,11 +6736,11 @@ details.json-fold:not([open]) > summary .json-fold-close-comma {
   font-size: 9px;
   letter-spacing: 0.08em;
   font-weight: 700;
-  color: #29b6f6;
+  color: var(--info);
 }
 
 .console-cloud {
-  color: #ce93d8;
+  color: var(--method-patch);
 }
 
 .console-cloud::before {
@@ -6748,11 +6748,11 @@ details.json-fold:not([open]) > summary .json-fold-close-comma {
   font-size: 9px;
   letter-spacing: 0.08em;
   font-weight: 700;
-  color: #ab47bc;
+  color: var(--method-patch);
 }
 
 .console-info {
-  color: #e0e0e0;
+  color: var(--text);
 }
 
 .console-info::before {
@@ -6760,7 +6760,7 @@ details.json-fold:not([open]) > summary .json-fold-close-comma {
   font-size: 9px;
   letter-spacing: 0.08em;
   font-weight: 700;
-  color: var(--spot-green-bright);
+  color: var(--accent);
 }
 
 .protocol-pane-label {
@@ -8861,8 +8861,8 @@ html {
 }
 
 .code-action-btn:hover:not(:disabled) {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+  background: var(--bg-hover);
 }
 
 .code-action-btn:disabled {
@@ -10266,10 +10266,6 @@ html:has(.app-shell.theme-solarized-light) body {
   color: #8250df;
 }
 
-.app-shell:is(.theme-github-light, .theme-solarized-light) .console-body {
-  background: var(--surface-editor);
-}
-
 /* —— 9. GitHub Dark High Contrast (WCAG AAA Accessibility) —— */
 .app-shell.theme-github-dark-hc,
 .app-shell.theme-github-dark-hc.accent-soft,
@@ -10369,6 +10365,31 @@ html:has(.app-shell.theme-github-dark-hc) body {
 .app-shell.theme-github-dark-hc.accent-strong {
   --accent-soft: rgba(113, 183, 255, 0.34);
   --bg-active: rgba(113, 183, 255, 0.36);
+}
+
+/* Re-evaluate compatibility aliases on .app-shell so theme overrides of --text / --bg / --accent propagate */
+.app-shell {
+  --bg-primary: var(--bg);
+  --bg-secondary: var(--bg-panel);
+  --bg-surface-elevated: var(--bg-elevated);
+  --border-color: var(--border);
+  --border-subtle: var(--border);
+  --text-primary: var(--text);
+  --text-bright: var(--text);
+  --text-secondary: var(--text-muted);
+  --text-dim: var(--text-muted);
+  --primary: var(--accent);
+  --bg-surface: var(--bg-panel);
+  --bg-card: var(--surface-editor);
+  --card-bg: var(--surface-editor);
+  --bg-alt: var(--surface-panel);
+  --surface-2: var(--surface-raised);
+  --panel-bg: var(--bg-panel);
+  --panel-header-bg: var(--surface-editor);
+  --hover-bg: var(--bg-hover);
+  --text-base: var(--text);
+  --accent-fg: var(--accent-ink);
+  --accent-border: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 /* =========================================================================
@@ -10476,8 +10497,8 @@ html:has(.app-shell.theme-github-dark-hc) body {
 }
 
 .team-tab:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  background: var(--bg-hover);
+  color: var(--text);
 }
 
 .team-tab.active {
@@ -11907,14 +11928,14 @@ mark.search-match {
 }
 
 .workbench-hero-btn.btn-secondary {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text-bright, #f8fafc);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
 }
 
 .workbench-hero-btn.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.28);
+  background: var(--bg-hover);
+  border-color: var(--line-strong);
 }
 
 .workbench-hero-btn kbd {
@@ -11943,8 +11964,8 @@ mark.search-match {
   flex-direction: column;
   text-align: left;
   padding: 14px 16px;
-  background: rgba(22, 27, 34, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-editor);
+  border: 1px solid var(--surface-border);
   border-radius: 10px;
   cursor: pointer;
   transition: all 140ms ease;
@@ -11953,10 +11974,10 @@ mark.search-match {
 }
 
 .workbench-empty-card:hover {
-  background: rgba(29, 185, 84, 0.08);
-  border-color: rgba(29, 185, 84, 0.35);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
 }
 
 .empty-card-head {
@@ -11979,9 +12000,9 @@ mark.search-match {
   font-size: 10.5px;
   padding: 2px 6px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--text-bright, #f1f5f9);
+  background: var(--bg-hover);
+  border: 1px solid var(--surface-border);
+  color: var(--text-bright);
 }
 
 .empty-card-title {
@@ -12000,8 +12021,8 @@ mark.search-match {
 /* Cheatsheet Row Container */
 .workbench-empty-cheatsheet {
   width: 100%;
-  background: rgba(18, 22, 29, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--surface-panel);
+  border: 1px solid var(--surface-border);
   border-radius: 10px;
   padding: 16px 20px;
   text-align: left;
@@ -12039,9 +12060,9 @@ mark.search-match {
   font-size: 11px;
   padding: 2px 7px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--text-bright, #f8fafc);
+  background: var(--bg-hover);
+  border: 1px solid var(--surface-border);
+  color: var(--text-bright);
 }
 
 .cs-doc-link {
@@ -12647,11 +12668,11 @@ kbd,
   font-size: 10px;
   font-weight: 600;
   line-height: 1.2;
-  color: var(--text-muted, #999);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-muted);
+  background: var(--surface-raised);
+  border: 1px solid var(--surface-border);
   border-radius: 3px;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 0 var(--hairline);
   vertical-align: middle;
 }
 
