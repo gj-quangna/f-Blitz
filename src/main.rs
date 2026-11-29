@@ -52,6 +52,7 @@ fn main() {
     // (or CARGO_MANIFEST_DIR). Plain cargo + Finder-launched .app gets "Dioxus App"
     // and broken stylesheet URLs otherwise.
     let cfg = Config::new()
+        .with_background_color((30, 32, 33, 255))
         .with_window(
             WindowBuilder::new()
                 .with_title(window_title)
@@ -59,6 +60,9 @@ fn main() {
                 .with_min_inner_size(dioxus::desktop::tao::dpi::LogicalSize::new(840.0, 560.0))
         )
         .with_custom_head(format!("<style>{}</style>", brand::STYLES_CSS.as_str()));
+
+    #[cfg(not(target_os = "macos"))]
+    let cfg = cfg.with_menu(None);
 
     dioxus::LaunchBuilder::desktop()
         .with_cfg(cfg)

@@ -4,6 +4,7 @@
 /*@FONTS@*/
 
 :root {
+  color-scheme: dark;
   /* —— Modular type scale (major second 1.125; driven by --fs-base) —— */
   --ratio: 1.125;
   --fs-base: 15px;
@@ -3577,6 +3578,12 @@ textarea {
   color: var(--text);
 }
 
+select option,
+select optgroup {
+  background: var(--spot-elevated);
+  color: var(--text);
+}
+
 select:focus,
 input:focus,
 textarea:focus {
@@ -3819,6 +3826,8 @@ textarea:focus {
 
 .builder-tab {
   position: relative;
+  flex-shrink: 0;
+  white-space: nowrap;
   background: transparent;
   border: none;
   color: var(--text-muted);
@@ -3901,6 +3910,11 @@ textarea:focus {
   letter-spacing: var(--track-mono);
   line-height: var(--lh-loose);
   resize: vertical;
+}
+
+.builder-pane:has(.url-input) .body-editor {
+  height: 160px;
+  min-height: 120px;
 }
 
 .response-pane {
@@ -4191,7 +4205,8 @@ details.json-fold > summary.json-fold-summary {
   align-items: center;
   cursor: pointer;
   list-style: none;
-  user-select: none;
+  user-select: text;
+  -webkit-user-select: text;
   outline: none;
   white-space: pre;
   border-radius: 4px;
@@ -4220,6 +4235,8 @@ details.json-fold > summary.json-fold-summary:hover {
   color: #94a3b8;
   border-radius: 2px;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
   transition: color 0.12s ease, background 0.12s ease;
   vertical-align: middle;
 }
@@ -8818,6 +8835,13 @@ html {
   position: relative;
 }
 
+.code-editor-host > textarea {
+  display: block;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
 .code-editor-quick-actions {
   position: absolute;
   top: 8px;
@@ -10193,6 +10217,10 @@ html:has(.app-shell.theme-solarized-light) body {
 }
 
 /* —— Shared Light-Theme Contrast Layer (GitHub Light & Solarized Light) —— */
+.app-shell:is(.theme-github-light, .theme-solarized-light) {
+  color-scheme: light;
+}
+
 .app-shell:is(.theme-github-light, .theme-solarized-light) .btn-send {
   background: linear-gradient(180deg, var(--accent), var(--accent-dim));
   color: #ffffff !important;
