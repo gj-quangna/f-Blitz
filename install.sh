@@ -8,13 +8,18 @@ VERSION="${1:-latest}"
 
 if [ "$VERSION" = "latest" ]; then
   echo "⚡ Fetching latest release tag of Blitz..."
-  VERSION=$(curl -fsSL -H "User-Agent: Blitz-Installer" "https://api.github.com/repos/${REPO}/releases/latest" 2>/dev/null | grep '"tag_name":' | head -1 | sed -E 's/.*"([^"]+)".*/\1/' || true)
-  if [ -z "$VERSION" ]; then
-    VERSION="v0.2.6"
+  LATEST_URL=$(curl -fsSLI -o /dev/null -w '%{url_effective}' -H "User-Agent: Blitz-Installer" "https://github.com/${REPO}/releases/latest" 2>/dev/null || true)
+  TAG="${LATEST_URL##*/}"
+  if [[ "$TAG" == v* ]]; then
+    VERSION="$TAG"
+    BASE_URL="https://github.com/${REPO}/releases/download/${VERSION}"
+  else
+    BASE_URL="https://github.com/${REPO}/releases/latest/download"
   fi
+else
+  BASE_URL="https://github.com/${REPO}/releases/download/${VERSION}"
 fi
 
-BASE_URL="https://github.com/${REPO}/releases/download/${VERSION}"
 echo "⚡ Installing Blitz ${VERSION}..."
 
 OS="$(uname -s)"
@@ -39,10 +44,7 @@ case "$OS" in
     fi
     DMG_URL="${BASE_URL}/Blitz-macos-arm64.dmg"
     echo "Downloading ${DMG_URL}..."
-    if ! curl -fsSL --retry 3 --retry-delay 2 --progress-bar -o "${TMP_DIR}/Blitz.dmg" "$DMG_URL"; then
-      echo "CDN gateway error. Retrying directly via API stream..."
-      curl -fsSL --retry 3 --retry-delay 2 -H "Accept: application/octet-stream" -H "User-Agent: Blitz-Installer" --progress-bar -o "${TMP_DIR}/Blitz.dmg" "https://api.github.com/repos/${REPO}/releases/assets/723604328"
-    fi
+    curl -fsSL --retry 3 --retry-delay 2 --progress-bar -o "${TMP_DIR}/Blitz.dmg" "$DMG_URL"
     
     echo "Mounting DMG..."
     MOUNT_DIR=$(mktemp -d)
@@ -76,7 +78,8 @@ case "$OS" in
     INSTALL_DIR="${HOME}/.local/bin"
     mkdir -p "$INSTALL_DIR"
     echo "Downloading ${TAR_URL}..."
-    curl -fL --progress-bar "$TAR_URL" | tar -xz -C "$INSTALL_DIR"
+    curl -fsSL --retry 3 --retry-delay 2 --progress-bar -o "${TMP_DIR}/blitz.tar.gz" "$TAR_URL"
+    tar -xzf "${TMP_DIR}/blitz.tar.gz" -C "$INSTALL_DIR"
     
     echo "Configuring permissions..."
     chmod +x "${INSTALL_DIR}/blitz"
