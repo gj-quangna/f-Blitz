@@ -387,11 +387,11 @@ Sync team workspaces directly through Git without cloud intermediaries:
 
 Blitz is 100% open source under the **MIT License** — free, local-first, and no paywalled core features.
 
-If Blitz saves your team time or replaces paid API client seats, you can support development directly:
-- **Solana (SOL / USDC):** `8E2zXE8Azhnc3Q1vGLeJ9ZHCScjxixStz61aZkyJ6RXX`
-- **Phantom Handle:** `@h3ma209`
-- **Donation Page:** [h3ma209.github.io/Blitz/#support](https://h3ma209.github.io/Blitz/#support)
-- Star the repo, share feedback, or open issues/PRs
+| Scan to Donate (SOL / USDC) | Wallet Details |
+| :---: | :--- |
+| <img src="docs/solana-qr.png" alt="Solana QR Code" width="140" /> | **Solana (SOL / USDC-SPL):**<br/>`8E2zXE8Azhnc3Q1vGLeJ9ZHCScjxixStz61aZkyJ6RXX`<br/><br/>**Phantom Handle:** `@h3ma209`<br/>**Donation Page:** [h3ma209.github.io/Blitz/#support](https://h3ma209.github.io/Blitz/#support) |
+
+- Star the repo, share feedback, or open issues/PRs!
 
 ---
 

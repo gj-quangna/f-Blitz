@@ -815,34 +815,65 @@ make run</code></pre>
     <!-- SECTION: SUPPORT / DONATE -->
     <!-- ================================================================= -->
     <section id="support" class="mt-24 pt-12 border-t border-white/[0.06] scroll-mt-24">
-      <div class="max-w-3xl mx-auto rounded-2xl glass p-6 sm:p-8 border border-white/10 text-left space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span class="text-xs font-bold text-spot-bright tracking-widest uppercase block mb-1">OPEN SOURCE · MIT LICENSE</span>
-            <h2 class="text-2xl font-bold tracking-tight text-white">Support Blitz Development</h2>
-          </div>
-          <span class="text-xs font-mono text-purple-300 bg-purple-500/15 border border-purple-400/30 px-2.5 py-1 rounded-md">Solana · SOL / USDC</span>
-        </div>
+      <div class="max-w-4xl mx-auto relative overflow-hidden rounded-2xl glass p-6 sm:p-10 border border-white/10 text-left shadow-2xl shadow-black/40">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-purple-500/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-spot-bright/10 blur-3xl"></div>
 
-        <p class="text-sm text-spot-muted leading-relaxed">
-          Blitz is free, local-first, and has zero paywalled core features. If Blitz saves you or your team time, you can support ongoing development directly via Solana (SOL or USDC):
-        </p>
-
-        <div class="rounded-xl bg-black/60 border border-white/10 p-4 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="text-[11px] font-mono text-spot-faint uppercase mb-1">Solana Address (SOL / USDC-SPL)</div>
-              <code id="sol-donate-addr" class="text-xs sm:text-sm font-mono text-spot-bright break-all select-all">8E2zXE8Azhnc3Q1vGLeJ9ZHCScjxixStz61aZkyJ6RXX</code>
+        <div class="relative grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 items-center">
+          <div class="space-y-5 min-w-0">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="text-[11px] font-mono font-bold text-spot-bright tracking-widest uppercase bg-spot-bright/10 border border-spot-bright/25 px-2.5 py-0.5 rounded-full">
+                Open Source · MIT
+              </span>
+              <span class="text-[11px] font-mono font-semibold text-purple-300 bg-purple-500/15 border border-purple-400/30 px-2.5 py-0.5 rounded-full">
+                Solana · SOL / USDC
+              </span>
             </div>
-            <button type="button" id="sol-copy-btn"
-              onclick="navigator.clipboard.writeText('8E2zXE8Azhnc3Q1vGLeJ9ZHCScjxixStz61aZkyJ6RXX').then(function(){var b=document.getElementById('sol-copy-btn');if(b){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy Address';},2000);}})"
-              class="shrink-0 bg-spot-bright hover:bg-emerald-400 text-slate-950 font-semibold text-xs px-4 py-2 rounded-lg transition-colors cursor-pointer">
-              Copy Address
-            </button>
+
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
+                Support Blitz Development
+              </h2>
+              <p class="text-sm sm:text-base text-spot-muted leading-relaxed">
+                Blitz is free, local-first, and has zero paywalled core features. If Blitz saves your team time or replaces paid API client seats, you can fuel development directly via Solana (SOL or USDC).
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-black/65 border border-white/10 p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono text-spot-faint uppercase tracking-wider">Solana Wallet Address (SOL / USDC-SPL)</span>
+                <span class="text-[11px] font-mono text-slate-300">Phantom: <strong class="text-white">@h3ma209</strong></span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+                <code id="sol-donate-addr"
+                  class="flex-1 text-xs sm:text-[13px] font-mono text-spot-bright bg-white/[0.04] border border-white/10 rounded-lg px-3 py-2 break-all select-all">8E2zXE8Azhnc3Q1vGLeJ9ZHCScjxixStz61aZkyJ6RXX</code>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" id="sol-copy-btn"
+                    onclick="navigator.clipboard.writeText('8E2zXE8Azhnc3Q1vGLeJ9ZHCScjxixStz61aZkyJ6RXX').then(function(){var b=document.getElementById('sol-copy-btn');if(b){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy Address';},2000);}})"
+                    class="bg-spot-bright hover:bg-emerald-400 text-slate-950 font-semibold text-xs px-4 py-2 rounded-lg transition-colors cursor-pointer">
+                    Copy Address
+                  </button>
+                  <a href="solana:8E2zXE8Azhnc3Q1vGLeJ9ZHCScjxixStz61aZkyJ6RXX"
+                    class="border border-white/15 hover:bg-white/10 text-white font-medium text-xs px-3.5 py-2 rounded-lg transition-colors">
+                    Open Wallet
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 text-[11px] text-spot-muted">
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10">Works with Phantom, Solflare &amp; Backpack</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10">Exchange withdrawals supported</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10">~0.01¢ network fee</span>
+            </div>
           </div>
-          <div class="text-xs text-spot-muted border-t border-white/5 pt-2.5 flex flex-wrap items-center justify-between gap-2">
-            <span>Phantom Username: <code class="text-slate-200 font-mono">@h3ma209</code></span>
-            <span class="text-spot-faint">Works with Phantom, Solflare, Backpack, Trust Wallet, and exchanges</span>
+
+          <div class="flex flex-col items-center justify-center mx-auto md:mx-0">
+            <div class="bg-white p-3.5 rounded-2xl shadow-xl shadow-black/50 ring-1 ring-white/20">
+              <img src="solana-qr.svg" alt="Solana QR Code for 8E2zXE8Azhnc3Q1vGLeJ9ZHCScjxixStz61aZkyJ6RXX"
+                width="176" height="176" class="w-44 h-44 block" loading="lazy">
+            </div>
+            <span class="text-[11px] font-mono text-spot-muted mt-2.5">Scan to send SOL or USDC</span>
           </div>
         </div>
       </div>
