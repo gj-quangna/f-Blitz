@@ -13,10 +13,12 @@ pub mod codegen;
 pub mod collection;
 pub mod console;
 pub mod cookies;
+pub mod diagnose;
 pub mod digest;
 pub mod doc_gen;
 pub mod env_diff;
 pub mod environment;
+pub mod graphql_schema;
 pub mod history;
 pub mod impex;
 pub mod import_formats;
@@ -152,6 +154,13 @@ pub use updater::{
     install_update_and_restart, is_newer_version, open_browser_url, platform_asset_name,
     reveal_or_open_installer, verify_sha256_manifest, UpdateInfo, UpdateProgress, UpdateStage,
     CURRENT_VERSION,
+};
+pub use diagnose::{
+    apply_diagnosis_fix, diagnose_response, DiagnosisFix, DiagnosisFixAction, DiagnosisReport,
+};
+pub use graphql_schema::{
+    build_operation_snippet, fetch_introspection_schema, parse_introspection_json, GraphqlField,
+    GraphqlSchema, GraphqlType,
 };
 pub use whats_new::{
     fetch_github_release_notes, release_notes, should_open_whats_new, ReleaseEntry,

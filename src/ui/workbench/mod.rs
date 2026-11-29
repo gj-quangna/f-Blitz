@@ -3806,10 +3806,22 @@ pub fn Workbench() -> Element {
                                             response: response(),
                                             prev_response: prev_responses().get(&draft().id).cloned(),
                                             examples: draft().examples,
+                                            draft: Some(draft()),
                                             sending: cur_sending,
                                             default_tab: app_settings().ui.default_response_tab,
                                             on_save_example: on_save_example,
                                             on_auto_assert: on_auto_assert,
+                                            on_apply_fix: move |fix: crate::core::DiagnosisFix| {
+                                                let mut d = draft();
+                                                let msg = crate::core::apply_diagnosis_fix(&mut d, &fix.action);
+                                                let mut tabs = open_tabs();
+                                                if let Some(slot) = tabs.iter_mut().find(|t| t.id == d.id) {
+                                                    *slot = d.clone();
+                                                    open_tabs.set(tabs);
+                                                }
+                                                draft.set(d);
+                                                status_msg.set(msg);
+                                            },
                                             on_set_variable: move |(name, value): (String, String)| {
                                                 let mut st = st;
                                                 if let Some(id) = active_env_id() {

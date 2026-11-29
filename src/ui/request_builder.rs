@@ -628,6 +628,13 @@ pub fn RequestBuilder(
                         formdata: draft.body_formdata.clone(),
                         graphql_query: draft.graphql_query.clone(),
                         graphql_variables: draft.graphql_variables.clone(),
+                        endpoint_url: vars.resolve_string(&draft.url),
+                        request_headers: draft
+                            .headers
+                            .iter()
+                            .filter(|h| h.enabled && !h.key.trim().is_empty())
+                            .map(|h| (vars.resolve_string(&h.key), vars.resolve_string(&h.value)))
+                            .collect(),
                         vars: vars.clone(),
                         data_root: data_root.clone(),
                         on_var_edit,
@@ -2894,11 +2901,19 @@ fn BodyEditor(
     formdata: Vec<FormDataField>,
     graphql_query: String,
     graphql_variables: String,
+    #[props(default)] endpoint_url: String,
+    #[props(default)] request_headers: Vec<(String, String)>,
     vars: VariableContext,
     #[props(default)] data_root: String,
     on_var_edit: EventHandler<VarEditEvent>,
     on_change: EventHandler<BodyChangePayload>,
 ) -> Element {
+    let mut gql_schema = use_signal(|| None::<crate::core::GraphqlSchema>);
+    let mut gql_loading = use_signal(|| false);
+    let mut gql_error = use_signal(|| None::<String>);
+    let mut gql_explorer_open = use_signal(|| false);
+    let mut gql_filter = use_signal(String::new);
+    let mut gql_tab = use_signal(|| "query");
     let mut live_body = use_signal(|| (
         mode,
         body.clone(),
@@ -3085,6 +3100,177 @@ fn BodyEditor(
                 }
             }
         } else if mode == BodyMode::Graphql {
+            div { class: "gql-toolbar",
+                button {
+                    class: "btn btn-secondary btn-sm",
+                    r#type: "button",
+                    disabled: gql_loading(),
+                    onclick: {
+                        let url = endpoint_url.clone();
+                        let hdrs = request_headers.clone();
+                        move |_| {
+                            if gql_loading() {
+                                return;
+                            }
+                            let url = url.clone();
+                            let hdrs = hdrs.clone();
+                            gql_loading.set(true);
+                            gql_error.set(None);
+                            spawn(async move {
+                                match crate::core::fetch_introspection_schema(url, hdrs).await {
+                                    Ok(schema) => {
+                                        gql_schema.set(Some(schema));
+                                        gql_explorer_open.set(true);
+                                    }
+                                    Err(e) => {
+                                        gql_error.set(Some(e));
+                                    }
+                                }
+                                gql_loading.set(false);
+                            });
+                        }
+                    },
+                    super::icons::ActionIcon { name: "refresh", size: 13 }
+                    span { if gql_loading() { "Introspecting…" } else { "Fetch Schema" } }
+                }
+                if let Some(schema) = gql_schema() {
+                    button {
+                        class: if gql_explorer_open() { "btn btn-ghost btn-sm active" } else { "btn btn-ghost btn-sm" },
+                        r#type: "button",
+                        onclick: move |_| gql_explorer_open.set(!gql_explorer_open()),
+                        span { "Schema Explorer ({schema.types.len()} types)" }
+                    }
+                }
+                button {
+                    class: "btn btn-ghost btn-sm",
+                    r#type: "button",
+                    onclick: move |_| {
+                        let mut cur = live_body.peek().clone();
+                        if let Some(pretty) = crate::core::beautify_json_body(&cur.6) {
+                            cur.0 = BodyMode::Graphql;
+                            cur.6 = pretty;
+                            live_body.set(cur.clone());
+                            on_change.call(cur);
+                        }
+                    },
+                    span { "Beautify Variables" }
+                }
+            }
+            if let Some(err) = gql_error() {
+                p { class: "hint", style: "color: var(--err); margin: 4px 0;", "{err}" }
+            }
+            if gql_explorer_open() {
+                if let Some(schema) = gql_schema() {
+                    div { class: "gql-schema-panel",
+                        div { class: "gql-schema-head",
+                            div { class: "gql-schema-tabs",
+                                button {
+                                    class: if gql_tab() == "query" { "btn btn-ghost btn-sm active" } else { "btn btn-ghost btn-sm" },
+                                    r#type: "button",
+                                    onclick: move |_| gql_tab.set("query"),
+                                    "Queries ({schema.root_fields(\"query\").len()})"
+                                }
+                                button {
+                                    class: if gql_tab() == "mutation" { "btn btn-ghost btn-sm active" } else { "btn btn-ghost btn-sm" },
+                                    r#type: "button",
+                                    onclick: move |_| gql_tab.set("mutation"),
+                                    "Mutations ({schema.root_fields(\"mutation\").len()})"
+                                }
+                                button {
+                                    class: if gql_tab() == "types" { "btn btn-ghost btn-sm active" } else { "btn btn-ghost btn-sm" },
+                                    r#type: "button",
+                                    onclick: move |_| gql_tab.set("types"),
+                                    "Types ({schema.types.len()})"
+                                }
+                            }
+                            input {
+                                class: "gql-schema-search",
+                                placeholder: "Filter fields or types…",
+                                value: "{gql_filter()}",
+                                oninput: move |evt: Event<FormData>| gql_filter.set(evt.value()),
+                            }
+                        }
+                        div { class: "gql-schema-list",
+                            if gql_tab() == "types" {
+                                {
+                                    let q = gql_filter().trim().to_lowercase();
+                                    let items: Vec<_> = schema
+                                        .types
+                                        .iter()
+                                        .filter(|t| q.is_empty() || t.name.to_lowercase().contains(&q))
+                                        .take(60)
+                                        .cloned()
+                                        .collect();
+                                    rsx! {
+                                        for ty in items {
+                                            div { key: "{ty.name}", class: "gql-schema-row",
+                                                div { class: "gql-schema-row-main",
+                                                    span { class: "gql-kind-badge", "{ty.kind}" }
+                                                    span { class: "gql-field-name", "{ty.name}" }
+                                                    span { class: "hint", "{ty.fields.len()} fields" }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                {
+                                    let op = gql_tab();
+                                    let q = gql_filter().trim().to_lowercase();
+                                    let fields: Vec<_> = schema
+                                        .root_fields(op)
+                                        .iter()
+                                        .filter(|f| q.is_empty() || f.name.to_lowercase().contains(&q))
+                                        .take(80)
+                                        .cloned()
+                                        .collect();
+                                    rsx! {
+                                        if fields.is_empty() {
+                                            p { class: "hint", "No matching {op} fields." }
+                                        } else {
+                                            for field in fields {
+                                                {
+                                                    let f_c = field.clone();
+                                                    let s_c = schema.clone();
+                                                    let args_str = if field.args.is_empty() {
+                                                        String::new()
+                                                    } else {
+                                                        let parts: Vec<String> = field.args.iter().map(|a| format!("{}: {}", a.name, a.type_name)).collect();
+                                                        format!("({})", parts.join(", "))
+                                                    };
+                                                    rsx! {
+                                                        div { key: "{field.name}", class: "gql-schema-row",
+                                                            div { class: "gql-schema-row-main",
+                                                                span { class: "gql-field-name", "{field.name}{args_str}" }
+                                                                span { class: "gql-field-ret", "→ {field.return_type}" }
+                                                            }
+                                                            button {
+                                                                class: "btn btn-primary btn-sm",
+                                                                r#type: "button",
+                                                                onclick: move |_| {
+                                                                    let (q_str, v_str) = crate::core::build_operation_snippet(op, &f_c, &s_c);
+                                                                    let mut cur = live_body.peek().clone();
+                                                                    cur.0 = BodyMode::Graphql;
+                                                                    cur.5 = q_str;
+                                                                    cur.6 = v_str;
+                                                                    live_body.set(cur.clone());
+                                                                    on_change.call(cur);
+                                                                },
+                                                                super::icons::ActionIcon { name: "add", size: 12 }
+                                                                span { "Insert" }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
             label { class: "hint", "Query" }
             CommentableTextarea {
                 class: "body-editor".to_string(),

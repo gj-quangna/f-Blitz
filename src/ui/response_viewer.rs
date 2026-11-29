@@ -3,7 +3,10 @@ use std::sync::Arc;
 use dioxus::prelude::*;
 use uuid::Uuid;
 
-use crate::core::{diff_bodies, DefaultResponseTab, DiffLine, ResponseView, SavedExample};
+use crate::core::{
+    diagnose_response, diff_bodies, DefaultResponseTab, DiagnosisFix, DiffLine, RequestDraft,
+    ResponseView, SavedExample,
+};
 use super::json_highlight::{
     highlight_json_fragment, json_paint_range, render_json_highlight_html,
     render_json_highlight_html_with_fold, render_json_value_html, should_highlight_json,
@@ -43,11 +46,13 @@ pub fn ResponseViewer(
     response: Option<Arc<ResponseView>>,
     #[props(default)] prev_response: Option<Arc<ResponseView>>,
     #[props(default)] examples: Vec<SavedExample>,
+    #[props(default)] draft: Option<RequestDraft>,
     sending: bool,
     #[props(default)] default_tab: DefaultResponseTab,
     on_save_example: EventHandler<()>,
     #[props(default)] on_auto_assert: EventHandler<()>,
     #[props(default)] on_set_variable: EventHandler<(String, String)>,
+    #[props(default)] on_apply_fix: EventHandler<DiagnosisFix>,
 ) -> Element {
     let mut tab = use_signal(|| resp_tab_from_default(default_tab));
     let mut search_query = use_signal(String::new);
@@ -56,6 +61,8 @@ pub fn ResponseViewer(
     let mut copied_body = use_signal(|| false);
     let mut copied_extract = use_signal(|| false);
     let mut bound_feedback = use_signal(|| None::<String>);
+    let mut show_diagnosis = use_signal(|| false);
+    let mut applied_fix_msg = use_signal(|| None::<String>);
     let render_mode = use_signal(|| true);
     let mut diff_baseline = use_signal(|| DiffBaseline::PreviousRun);
     let mut json_filter = use_signal(String::new);
@@ -225,6 +232,62 @@ pub fn ResponseViewer(
                             onclick: move |_| on_save_example.call(()),
                             super::icons::ActionIcon { name: "bolt", size: 15 }
                             span { "Save to Mock" }
+                        }
+                        if resp.error.is_some() || resp.status >= 400 {
+                            button {
+                                class: if show_diagnosis() { "btn btn-ghost active response-diagnose-btn" } else { "btn btn-ghost response-diagnose-btn" },
+                                title: "Diagnose failure & suggest 1-click fixes",
+                                onclick: move |_| {
+                                    applied_fix_msg.set(None);
+                                    show_diagnosis.set(!show_diagnosis());
+                                },
+                                super::icons::ActionIcon { name: "bolt", size: 15 }
+                                span { "Diagnose & Fix" }
+                            }
+                        }
+                    }
+                }
+
+                if show_diagnosis() {
+                    if let Some(diag) = draft.as_ref().and_then(|d| diagnose_response(d, resp)) {
+                        div { class: "response-diagnose-panel",
+                            div { class: "response-diagnose-head",
+                                span { class: "response-diagnose-title", "{diag.summary}" }
+                                button {
+                                    class: "btn btn-ghost btn-sm",
+                                    title: "Dismiss diagnosis",
+                                    onclick: move |_| show_diagnosis.set(false),
+                                    super::icons::ActionIcon { name: "close", size: 13 }
+                                }
+                            }
+                            ul { class: "response-diagnose-hints",
+                                for h in &diag.hints {
+                                    li { "{h}" }
+                                }
+                            }
+                            if !diag.fixes.is_empty() {
+                                div { class: "response-diagnose-fixes",
+                                    for fix in diag.fixes {
+                                        {
+                                            let fix_c = fix.clone();
+                                            let lbl = fix.label.clone();
+                                            rsx! {
+                                                button {
+                                                    class: "btn btn-primary btn-sm",
+                                                    onclick: move |_| {
+                                                        on_apply_fix.call(fix_c.clone());
+                                                        applied_fix_msg.set(Some(format!("Applied: {}", lbl)));
+                                                    },
+                                                    "{fix.label}"
+                                                }
+                                            }
+                                        }
+                                    }
+                                    if let Some(msg) = applied_fix_msg() {
+                                        span { class: "response-diagnose-applied", "{msg}" }
+                                    }
+                                }
+                            }
                         }
                     }
                 }

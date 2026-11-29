@@ -1,8 +1,10 @@
+use std::collections::{HashMap, HashSet};
+
 use dioxus::prelude::*;
 use uuid::Uuid;
 
 use crate::core::{
-    find_request_across, Collection, CollectionItem, HttpMethod, RequestProtocol,
+    find_request_across, Collection, CollectionItem, HttpMethod, RequestDraft, RequestProtocol,
     UiTheme,
 };
 use crate::ui::workbench::cloud::switch_to_env;
@@ -41,6 +43,272 @@ pub struct PaletteEntry {
     pub shortcut: Option<&'static str>,
     pub badge: Option<(&'static str, &'static str)>,
     pub action: PaletteAction,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RequestSearchMeta {
+    pub method: &'static str,
+    pub protocol: &'static str,
+    pub description: String,
+    pub fields: String,
+}
+
+fn extract_request_fields(r: &RequestDraft) -> String {
+    let mut keys: Vec<String> = Vec::new();
+    let mut seen: HashSet<String> = HashSet::new();
+    let mut push_key = |k: &str| {
+        let trimmed = k.trim();
+        if trimmed.is_empty() || keys.len() >= 48 {
+            return;
+        }
+        let lower = trimmed.to_lowercase();
+        if seen.insert(lower.clone()) {
+            keys.push(lower);
+        }
+    };
+
+    for kv in r.params.iter().chain(r.path_params.iter()).chain(r.headers.iter()) {
+        push_key(&kv.key);
+    }
+
+    let body_trimmed = r.body.trim();
+    if body_trimmed.len() <= 32_768
+        && (body_trimmed.starts_with('{') || body_trimmed.starts_with('['))
+    {
+        if let Ok(val) = serde_json::from_str::<serde_json::Value>(body_trimmed) {
+            fn walk_json(v: &serde_json::Value, depth: usize, push: &mut impl FnMut(&str)) {
+                if depth > 4 {
+                    return;
+                }
+                match v {
+                    serde_json::Value::Object(map) => {
+                        for (k, child) in map {
+                            push(k);
+                            walk_json(child, depth + 1, push);
+                        }
+                    }
+                    serde_json::Value::Array(arr) => {
+                        for item in arr.iter().take(4) {
+                            walk_json(item, depth + 1, push);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            walk_json(&val, 0, &mut push_key);
+        }
+    }
+
+    keys.join(" ")
+}
+
+fn is_nl_stop_word(w: &str) -> bool {
+    matches!(
+        w,
+        "a" | "an"
+            | "the"
+            | "me"
+            | "my"
+            | "to"
+            | "for"
+            | "of"
+            | "in"
+            | "on"
+            | "at"
+            | "by"
+            | "with"
+            | "from"
+            | "that"
+            | "which"
+            | "who"
+            | "where"
+            | "what"
+            | "how"
+            | "find"
+            | "show"
+            | "give"
+            | "open"
+            | "endpoint"
+            | "endpoints"
+            | "request"
+            | "requests"
+            | "api"
+            | "apis"
+            | "route"
+            | "routes"
+            | "url"
+            | "call"
+            | "calls"
+            | "sends"
+            | "send"
+            | "does"
+            | "is"
+            | "are"
+            | "do"
+            | "please"
+            | "all"
+            | "any"
+    )
+}
+
+fn synonyms_for(tok: &str) -> &'static [&'static str] {
+    match tok {
+        "auth" | "authn" | "authz" => &["login", "signin", "token", "oauth", "jwt", "session", "bearer"],
+        "login" | "signin" => &["auth", "token", "session", "password", "otp"],
+        "otp" | "2fa" | "mfa" => &["verify", "code", "sms", "pin", "token", "auth"],
+        "user" | "users" | "account" => &["profile", "member", "me", "auth"],
+        "pay" | "payment" | "billing" => &["checkout", "invoice", "charge", "card", "stripe", "subscription"],
+        "msg" | "message" | "chat" => &["sms", "notify", "notification", "mail", "email", "room"],
+        "pwd" | "password" => &["reset", "forgot", "change", "auth", "login"],
+        "health" | "ping" | "status" => &["ready", "live", "version", "heartbeat"],
+        "err" | "error" => &["fail", "blocked", "invalid", "report"],
+        "file" | "upload" => &["media", "attachment", "image", "doc", "multipart"],
+        "page" | "pagination" => &["limit", "offset", "cursor", "next"],
+        _ => &[],
+    }
+}
+
+fn intent_boost(raw_tokens: &[&str], meta: &RequestSearchMeta) -> i32 {
+    let mut boost = 0;
+    for &t in raw_tokens {
+        match t {
+            "create" | "add" | "new" | "send" | "sends" | "submit" | "post" | "register"
+            | "signup" | "login" | "signin" | "verify" | "upload"
+                if meta.method == "post" =>
+            {
+                boost = boost.max(35);
+            }
+            "get" | "fetch" | "list" | "read" | "show" | "find" | "search" | "check"
+            | "view" | "all"
+                if meta.method == "get" =>
+            {
+                boost = boost.max(30);
+            }
+            "update" | "edit" | "modify" | "replace" | "put" if meta.method == "put" => {
+                boost = boost.max(35);
+            }
+            "patch" | "partial" if meta.method == "patch" => {
+                boost = boost.max(35);
+            }
+            "delete" | "remove" | "destroy" | "revoke" | "cancel" | "drop"
+                if meta.method == "delete" =>
+            {
+                boost = boost.max(35);
+            }
+            "websocket" | "ws" | "socket" | "realtime" | "frame"
+                if meta.protocol == "ws" || meta.protocol == "socket.io" =>
+            {
+                boost = boost.max(45);
+            }
+            "graphql" | "gql" | "query" | "mutation" | "subscription"
+                if meta.protocol == "graphql" || meta.protocol == "graphql-ws" =>
+            {
+                boost = boost.max(45);
+            }
+            "grpc" | "proto" | "protobuf" if meta.protocol == "grpc" => {
+                boost = boost.max(45);
+            }
+            "sse" | "eventsource" | "stream" if meta.protocol == "sse" => {
+                boost = boost.max(45);
+            }
+            "mqtt" | "broker" | "topic" | "publish" | "subscribe" if meta.protocol == "mqtt" => {
+                boost = boost.max(45);
+            }
+            _ => {}
+        }
+    }
+    boost
+}
+
+fn score_token_in_text(
+    tok: &str,
+    hay_lower: &str,
+    base_weight: i32,
+    allow_fuzzy: bool,
+) -> Option<i32> {
+    if hay_lower.is_empty() {
+        return None;
+    }
+    if hay_lower.split(|c: char| !c.is_alphanumeric()).any(|w| w == tok) {
+        return Some(base_weight + 35);
+    }
+    if hay_lower.contains(tok) {
+        return Some(base_weight + 15);
+    }
+    if allow_fuzzy && tok.len() >= 4 {
+        if let Some(fs) = fuzzy_score(tok, hay_lower) {
+            return Some(base_weight + (fs / 6).min(15));
+        }
+    }
+    None
+}
+
+/// Pure-Rust local natural-language & multi-field search for `Request` entries.
+/// Strips stop words, applies verb->method/protocol boosts, expands common API synonyms,
+/// and scores across title, URL, folder path, query/path/header/JSON-body keys, and description.
+pub fn score_natural_request_query(
+    query: &str,
+    title: &str,
+    folder_path: &str,
+    url: &str,
+    meta: &RequestSearchMeta,
+) -> Option<i32> {
+    let q_lower = query.to_lowercase();
+    let raw_tokens: Vec<&str> = q_lower
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|s| !s.is_empty())
+        .collect();
+    if raw_tokens.is_empty() {
+        return None;
+    }
+
+    let mut core: Vec<&str> = raw_tokens
+        .iter()
+        .copied()
+        .filter(|t| !is_nl_stop_word(t))
+        .collect();
+    if core.is_empty() {
+        core = raw_tokens.clone();
+    }
+
+    let title_l = title.to_lowercase();
+    let url_l = url.to_lowercase();
+    let folder_l = folder_path.to_lowercase();
+
+    let score_single = |tok: &str, allow_fuzzy: bool| -> Option<i32> {
+        let mut best: Option<i32> = None;
+        let mut consider = |s: Option<i32>| {
+            if let Some(v) = s {
+                best = Some(best.map_or(v, |b| b.max(v)));
+            }
+        };
+        consider(score_token_in_text(tok, &title_l, 60, allow_fuzzy));
+        consider(score_token_in_text(tok, &url_l, 45, allow_fuzzy));
+        consider(score_token_in_text(tok, &folder_l, 35, allow_fuzzy));
+        consider(score_token_in_text(tok, &meta.fields, 30, false));
+        consider(score_token_in_text(tok, &meta.description, 22, false));
+        consider(score_token_in_text(tok, meta.method, 25, false));
+        consider(score_token_in_text(tok, meta.protocol, 25, false));
+        best
+    };
+
+    let mut total = 0i32;
+    for &tok in &core {
+        if let Some(s) = score_single(tok, true) {
+            total += s;
+        } else {
+            let mut syn_best: Option<i32> = None;
+            for &syn in synonyms_for(tok) {
+                if let Some(ss) = score_single(syn, false) {
+                    let discounted = (ss * 2) / 3;
+                    syn_best = Some(syn_best.map_or(discounted, |b| b.max(discounted)));
+                }
+            }
+            total += syn_best?;
+        }
+    }
+
+    Some(total + intent_boost(&raw_tokens, meta))
 }
 
 /// Score a `Request` entry against a slash-separated path query (e.g. `hakki/admin/login`).
@@ -253,14 +521,25 @@ fn fuzzy_score_unicode(query: &str, hay: &str) -> Option<i32> {
     }
 }
 
-/// O(N) single-pass request collection without cloning RequestDraft bodies or repeated tree searches.
-fn collect_requests(cols: &[Collection]) -> Vec<(Uuid, String, Uuid, String, String, HttpMethod, RequestProtocol)> {
+/// O(N) single-pass request collection without cloning RequestDraft bodies.
+type CollectedRequest = (
+    Uuid,
+    String,
+    Uuid,
+    String,
+    String,
+    HttpMethod,
+    RequestProtocol,
+    RequestSearchMeta,
+);
+
+fn collect_requests(cols: &[Collection]) -> Vec<CollectedRequest> {
     fn walk_items(
         col_id: Uuid,
         col_name: &str,
         items: &[CollectionItem],
         cur_folder: &str,
-        out: &mut Vec<(Uuid, String, Uuid, String, String, HttpMethod, RequestProtocol)>,
+        out: &mut Vec<CollectedRequest>,
     ) {
         for item in items {
             match item {
@@ -270,7 +549,42 @@ fn collect_requests(cols: &[Collection]) -> Vec<(Uuid, String, Uuid, String, Str
                     } else {
                         format!("{col_name} / {cur_folder}")
                     };
-                    out.push((col_id, path, r.id, r.name.clone(), r.url.clone(), r.method, r.protocol));
+                    let method_str: &'static str = match r.method {
+                        HttpMethod::Get => "get",
+                        HttpMethod::Post => "post",
+                        HttpMethod::Put => "put",
+                        HttpMethod::Patch => "patch",
+                        HttpMethod::Delete => "delete",
+                        HttpMethod::Head => "head",
+                        HttpMethod::Options => "options",
+                    };
+                    let proto_str: &'static str = match r.protocol {
+                        RequestProtocol::Http => "http",
+                        RequestProtocol::WebSocket => "ws",
+                        RequestProtocol::GraphqlWs => "graphql-ws",
+                        RequestProtocol::Grpc => "grpc",
+                        RequestProtocol::Sse => "sse",
+                        RequestProtocol::Mqtt => "mqtt",
+                        RequestProtocol::SocketIo => "socket.io",
+                        RequestProtocol::Mcp => "mcp",
+                    };
+                    let desc_cap: String = r.description.chars().take(512).collect();
+                    let meta = RequestSearchMeta {
+                        method: method_str,
+                        protocol: proto_str,
+                        description: desc_cap.to_lowercase(),
+                        fields: extract_request_fields(r),
+                    };
+                    out.push((
+                        col_id,
+                        path,
+                        r.id,
+                        r.name.clone(),
+                        r.url.clone(),
+                        r.method,
+                        r.protocol,
+                        meta,
+                    ));
                 }
                 CollectionItem::Folder(f) => {
                     let next = if cur_folder.is_empty() {
@@ -291,7 +605,7 @@ fn collect_requests(cols: &[Collection]) -> Vec<(Uuid, String, Uuid, String, Str
     out
 }
 
-fn build_entries(st: &WorkbenchState) -> Vec<PaletteEntry> {
+fn build_entries(st: &WorkbenchState) -> (Vec<PaletteEntry>, HashMap<Uuid, RequestSearchMeta>) {
     // 1. Core Actions
     let mut entries = vec![
         PaletteEntry {
@@ -400,10 +714,12 @@ fn build_entries(st: &WorkbenchState) -> Vec<PaletteEntry> {
         },
     ];
 
-    // 2. Requests across all collections (zero clone of body/params/scripts)
-    for (col_id, folder_path, req_id, req_name, req_url, req_method, req_proto) in
+    // 2. Requests across all collections
+    let mut req_meta: HashMap<Uuid, RequestSearchMeta> = HashMap::new();
+    for (col_id, folder_path, req_id, req_name, req_url, req_method, req_proto, meta) in
         collect_requests(&(st.collections)())
     {
+        req_meta.insert(req_id, meta);
         let subtitle = if req_url.is_empty() {
             folder_path
         } else {
@@ -467,7 +783,7 @@ fn build_entries(st: &WorkbenchState) -> Vec<PaletteEntry> {
         });
     }
 
-    entries
+    (entries, req_meta)
 }
 
 /// Restore window and keyboard focus to the main workbench when palette closes.
@@ -509,7 +825,7 @@ pub fn CommandPalette(
     let mut query = use_signal(String::new);
     let mut selected_idx = use_signal(|| 0usize);
     // Cached once on modal open — avoids rebuilding/cloning entries on every keystroke/hover
-    let all_entries = use_signal(|| build_entries(&st));
+    let all_data = use_signal(|| build_entries(&st));
 
     // Restore desktop & webview focus on unmount regardless of exit path
     use_drop(move || {
@@ -539,7 +855,9 @@ pub fn CommandPalette(
 
     let q_raw = query();
     let q = q_raw.trim();
-    let entries = all_entries.read();
+    let data_guard = all_data.read();
+    let (entries, req_meta) = (&data_guard.0, &data_guard.1);
+    let has_whitespace = q.contains(char::is_whitespace);
     let filtered: Vec<PaletteEntry> = if q.is_empty() {
         entries.iter().take(40).cloned().collect()
     } else if q.contains('/') {
@@ -561,16 +879,36 @@ pub fn CommandPalette(
         let mut scored: Vec<(i32, &PaletteEntry)> = entries
             .iter()
             .filter_map(|entry| {
-                if let Some(ts) = fuzzy_score(q, &entry.title) {
-                    Some((ts + 25, entry))
-                } else if let Some(ss) = fuzzy_score(q, &entry.subtitle) {
-                    Some((ss + 5, entry))
-                } else if entry.category == "Request" {
-                    let folder_path = entry.subtitle.split(" · ").next().unwrap_or(&entry.subtitle);
+                if let PaletteAction::OpenRequest { request_id, .. } = entry.action {
+                    let (folder_path, req_url) = entry
+                        .subtitle
+                        .split_once(" · ")
+                        .unwrap_or((&entry.subtitle, ""));
+                    let nl_score = req_meta.get(&request_id).and_then(|meta| {
+                        score_natural_request_query(q, &entry.title, folder_path, req_url, meta)
+                    });
+                    if has_whitespace {
+                        if let Some(ns) = nl_score {
+                            return Some((ns + 30, entry));
+                        }
+                    }
+                    if let Some(ts) = fuzzy_score(q, &entry.title) {
+                        return Some((ts + 25 + nl_score.unwrap_or(0) / 4, entry));
+                    }
+                    if let Some(ss) = fuzzy_score(q, &entry.subtitle) {
+                        return Some((ss + 5 + nl_score.unwrap_or(0) / 4, entry));
+                    }
+                    if let Some(ns) = nl_score {
+                        return Some((ns, entry));
+                    }
                     let full_path = format!("{folder_path} / {}", entry.title);
                     fuzzy_score(q, &full_path)
                         .map(|ps| (ps + 10, entry))
                         .or_else(|| fuzzy_score(q, entry.category).map(|cs| (cs, entry)))
+                } else if let Some(ts) = fuzzy_score(q, &entry.title) {
+                    Some((ts + 25, entry))
+                } else if let Some(ss) = fuzzy_score(q, &entry.subtitle) {
+                    Some((ss + 5, entry))
                 } else if let Some(cs) = fuzzy_score(q, entry.category) {
                     Some((cs, entry))
                 } else {
@@ -854,5 +1192,116 @@ mod tests {
         .is_none());
 
         assert_eq!(score_request_path("/", "Hakki", "Login", ""), Some(0));
+    }
+
+    #[test]
+    fn natural_language_request_search_combinations() {
+        let meta_otp_post = RequestSearchMeta {
+            method: "post",
+            protocol: "http",
+            description: "verify one-time sms code for user".into(),
+            fields: "phone otp code".into(),
+        };
+        let meta_login_post = RequestSearchMeta {
+            method: "post",
+            protocol: "http",
+            description: "authenticate user with email and password".into(),
+            fields: "username password".into(),
+        };
+        let meta_users_get = RequestSearchMeta {
+            method: "get",
+            protocol: "http",
+            description: "list paginated users".into(),
+            fields: "page limit".into(),
+        };
+        let meta_user_del = RequestSearchMeta {
+            method: "delete",
+            protocol: "http",
+            description: "remove blocked user account".into(),
+            fields: "user_id".into(),
+        };
+        let meta_ws_room = RequestSearchMeta {
+            method: "get",
+            protocol: "ws",
+            description: "realtime chat room socket".into(),
+            fields: "channel action".into(),
+        };
+
+        // 1. "find endpoint that sends otp" -> hits Verify OTP via title/URL/fields + POST boost
+        let otp_hit = score_natural_request_query(
+            "find endpoint that sends otp",
+            "Verify Code",
+            "Hakki / Account",
+            "{{endpoint}}/auth/verify-otp",
+            &meta_otp_post,
+        )
+        .expect("should match OTP endpoint");
+        let non_otp = score_natural_request_query(
+            "find endpoint that sends otp",
+            "List Users",
+            "Hakki / User",
+            "{{endpoint}}/users",
+            &meta_users_get,
+        );
+        assert!(non_otp.is_none());
+        assert!(otp_hit > 0);
+
+        // 2. "delete user" -> DELETE beats GET list users
+        let del_score = score_natural_request_query(
+            "delete user",
+            "Remove Account",
+            "Hakki / User",
+            "{{endpoint}}/users/delete",
+            &meta_user_del,
+        )
+        .unwrap();
+        let get_score = score_natural_request_query(
+            "delete user",
+            "List Users",
+            "Hakki / User",
+            "{{endpoint}}/users",
+            &meta_users_get,
+        );
+        assert!(get_score.is_none() || del_score > get_score.unwrap());
+
+        // 3. "signin" synonym -> matches Login
+        assert!(score_natural_request_query(
+            "signin",
+            "Login",
+            "Hakki / Auth",
+            "{{endpoint}}/auth/login",
+            &meta_login_post,
+        )
+        .is_some());
+
+        // 4. "list users with pagination" -> matches query param fields `page limit` + GET boost
+        assert!(score_natural_request_query(
+            "list users with pagination",
+            "Users",
+            "Admin",
+            "{{endpoint}}/users",
+            &meta_users_get,
+        )
+        .is_some());
+
+        // 5. "websocket join room" -> matches WS protocol + fields/description
+        assert!(score_natural_request_query(
+            "websocket join room",
+            "join-room",
+            "Hakki / websocket",
+            "{{ws_dev_endpoint}}",
+            &meta_ws_room,
+        )
+        .is_some());
+
+        // 6. Garbage query returns None
+        assert!(score_natural_request_query(
+            "zzzzqqqq nonexistent",
+            "Login",
+            "Hakki / Auth",
+            "{{endpoint}}/auth/login",
+            &meta_login_post,
+        )
+        .is_none());
     }
 }
