@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/CLI%2FMCP-~10MB%20RAM-blueviolet" alt="~10MB CLI/MCP RAM">
   <img src="https://img.shields.io/badge/MCP-42%20AI%20Tools-brightgreen" alt="Model Context Protocol">
   <a href="Cargo.toml"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+  <a href="https://github.com/sponsors/h3ma209"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors" alt="Sponsor on GitHub"></a>
 </p>
 
 <p align="center">
@@ -377,8 +378,18 @@ Sync team workspaces directly through Git without cloud intermediaries:
 4. **Leak Prevention:** Passwords, tokens, and local secret variables are kept local and excluded from commits.
 
 <p align="center">
-  <img src="docs/screenshot-team-sync.png" alt="Blitz Team Collaboration & Git Cloud Activity" width="900" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);" />
+  <img src="docs/screenshots/3.team-view.png" alt="Blitz Team Collaboration & Git Cloud Activity" width="900" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);" />
 </p>
+
+---
+
+## 💖 Sponsor & Support Blitz
+
+Blitz is 100% open source under the **MIT License** — free, local-first, and no paywalled core features.
+
+If Blitz saves your team time or replaces paid API client seats:
+- **[Sponsor on GitHub](https://github.com/sponsors/h3ma209)** (monthly or one-time)
+- Star the repo, share feedback, or open issues/PRs
 
 ---
 
