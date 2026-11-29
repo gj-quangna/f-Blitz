@@ -415,11 +415,18 @@
           </thead>
           <tbody class="divide-y divide-white/5 text-spot-muted">
             <tr>
-              <td class="py-3 px-4 font-medium text-white">Stack</td>
+              <td class="py-3 px-4 font-medium text-white">Language &amp; Engine</td>
               <td class="py-3 px-4 text-center">Electron + Node</td>
               <td class="py-3 px-4 text-center">Electron + Node</td>
               <td class="py-3 px-4 text-center">Tauri + React</td>
               <td class="py-3 px-4 text-center font-semibold text-white bg-spot-bright/5">Pure Rust + Dioxus</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-white">Startup &amp; Footprint</td>
+              <td class="py-3 px-4 text-center">~3,500 ms · 800 MB–1.5 GB</td>
+              <td class="py-3 px-4 text-center">~1,200 ms · 150–300 MB</td>
+              <td class="py-3 px-4 text-center">~450 ms · ~120 MB</td>
+              <td class="py-3 px-4 text-center font-semibold text-spot-bright bg-spot-bright/5">&lt;20 ms CLI · ~24 MB bin (~10 MB CLI RSS)</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-medium text-white">Account Required</td>
@@ -433,21 +440,56 @@
               <td class="py-3 px-4 text-center">Cloud AI add-on</td>
               <td class="py-3 px-4 text-center">None</td>
               <td class="py-3 px-4 text-center">None</td>
-              <td class="py-3 px-4 text-center font-semibold text-spot-bright bg-spot-bright/5">53-Tool Stdio MCP</td>
+              <td class="py-3 px-4 text-center font-semibold text-spot-bright bg-spot-bright/5">Built-in 53-Tool Stdio MCP</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-medium text-white">Team Sync</td>
-              <td class="py-3 px-4 text-center">Paid ($19+/mo)</td>
+              <td class="py-3 px-4 text-center">Paid Cloud ($19+/mo)</td>
               <td class="py-3 px-4 text-center">Git (.bru)</td>
               <td class="py-3 px-4 text-center">Git / Cloud</td>
-              <td class="py-3 px-4 text-center font-semibold text-white bg-spot-bright/5">Git-Native (JSON)</td>
+              <td class="py-3 px-4 text-center font-semibold text-white bg-spot-bright/5">Git-Native (JSON · branch-per-env · diffs)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-white">Wire Protocols</td>
+              <td class="py-3 px-4 text-center">REST / WS / gRPC</td>
+              <td class="py-3 px-4 text-center">REST / GraphQL</td>
+              <td class="py-3 px-4 text-center">REST / WS / gRPC</td>
+              <td class="py-3 px-4 text-center font-semibold text-white bg-spot-bright/5">HTTP/2 · WS Deck · gRPC · GraphQL · SSE · MQTT · Socket.IO · MCP</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-white">Secret Storage</td>
+              <td class="py-3 px-4 text-center">Cloud or Plaintext</td>
+              <td class="py-3 px-4 text-center">Plaintext .env</td>
+              <td class="py-3 px-4 text-center">SQLite</td>
+              <td class="py-3 px-4 text-center font-semibold text-white bg-spot-bright/5">macOS Keychain Vault + Local-only Env Values</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-white">Mock Server &amp; Docs</td>
+              <td class="py-3 px-4 text-center">Cloud-only</td>
+              <td class="py-3 px-4 text-center">No</td>
+              <td class="py-3 px-4 text-center">No</td>
+              <td class="py-3 px-4 text-center font-semibold text-spot-bright bg-spot-bright/5">Localhost 127.0.0.1 Mock + HTML / Swagger Export</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-white">OpenAPI Sync</td>
+              <td class="py-3 px-4 text-center">Manual / Cloud</td>
+              <td class="py-3 px-4 text-center">Manual import</td>
+              <td class="py-3 px-4 text-center">Manual import</td>
+              <td class="py-3 px-4 text-center font-semibold text-white bg-spot-bright/5">Live Disk Watch (preserves tests &amp; scripts)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-white">Offline Diagnostics &amp; Search</td>
+              <td class="py-3 px-4 text-center">Basic search</td>
+              <td class="py-3 px-4 text-center">Basic search</td>
+              <td class="py-3 px-4 text-center">Fuzzy search</td>
+              <td class="py-3 px-4 text-center font-semibold text-spot-bright bg-spot-bright/5">4xx/5xx Diagnose &amp; Fix + Slash-Path &amp; NL Search</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-medium text-white">License</td>
               <td class="py-3 px-4 text-center">Proprietary</td>
               <td class="py-3 px-4 text-center">MIT</td>
               <td class="py-3 px-4 text-center">Fair-Core / Paid</td>
-              <td class="py-3 px-4 text-center font-semibold text-spot-bright bg-spot-bright/5">MIT</td>
+              <td class="py-3 px-4 text-center font-semibold text-spot-bright bg-spot-bright/5">MIT (100% Open Source)</td>
             </tr>
           </tbody>
         </table>
