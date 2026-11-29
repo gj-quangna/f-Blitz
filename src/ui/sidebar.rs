@@ -494,7 +494,7 @@ pub fn Sidebar(
                                         evt.stop_propagation();
                                         selected_ids.set(HashSet::new());
                                     },
-                                    "✕"
+                                    super::icons::ActionIcon { name: "close", size: 13 }
                                 }
                             }
                         }
@@ -1184,7 +1184,15 @@ pub fn Sidebar(
                                                     ));
                                                 }
                                             },
-                                            "{glyph}"
+                                            if is_folder || is_col {
+                                                if is_collapsed {
+                                                    super::icons::ActionIcon { name: "chevron-right", size: 14 }
+                                                } else {
+                                                    super::icons::ActionIcon { name: "chevron-down", size: 14 }
+                                                }
+                                            } else {
+                                                "{glyph}"
+                                            }
                                         }
                                         if is_col {
                                             super::icons::CollectionIcon {
@@ -1450,7 +1458,11 @@ pub fn Sidebar(
                         None,
                     )),
                     span { class: "sidebar-history-chevron",
-                        if history_collapsed { "▸" } else { "▾" }
+                        if history_collapsed {
+                            super::icons::ActionIcon { name: "chevron-right", size: 14 }
+                        } else {
+                            super::icons::ActionIcon { name: "chevron-down", size: 14 }
+                        }
                     }
                     span { class: "type-label", "History" }
                 }

@@ -161,7 +161,7 @@ pub fn EnvDiffView(
                         button {
                             class: "btn btn-ghost btn-sm",
                             onclick: move |_| search_query.set(String::new()),
-                            "✕"
+                            super::icons::ActionIcon { name: "close", size: 13 }
                         }
                     }
                     button {
@@ -189,7 +189,8 @@ pub fn EnvDiffView(
                                     environments.set(cur_envs);
                                 }
                             },
-                            span { "+ Sync All Missing ({report.missing_in_target_count})" }
+                            super::icons::ActionIcon { name: "add", size: 14 }
+                            span { "Sync All Missing ({report.missing_in_target_count})" }
                         }
                     }
                     button {
@@ -221,7 +222,8 @@ pub fn EnvDiffView(
                         class: "btn btn-ghost btn-sm",
                         title: "Close comparison",
                         onclick: move |_| on_done.call(()),
-                        "✕ Close"
+                        super::icons::ActionIcon { name: "close", size: 13 }
+                        span { "Close" }
                     }
                 }
             }
@@ -232,7 +234,7 @@ pub fn EnvDiffView(
                     button {
                         class: "env-diff-flash-close",
                         onclick: move |_| action_flash.set(None),
-                        "✕"
+                        super::icons::ActionIcon { name: "close", size: 13 }
                     }
                 }
             }
@@ -412,7 +414,8 @@ pub fn EnvDiffView(
                                                                         environments.set(cur_envs);
                                                                     }
                                                                 },
-                                                                "+ Copy"
+                                                                super::icons::ActionIcon { name: "add", size: 13 }
+                                                                span { "Copy" }
                                                             }
                                                         }
                                                     }
@@ -452,7 +455,8 @@ pub fn EnvDiffView(
                                                                         environments.set(cur_envs);
                                                                     }
                                                                 },
-                                                                "+ To Base"
+                                                                super::icons::ActionIcon { name: "add", size: 13 }
+                                                                span { "To Base" }
                                                             }
                                                         }
                                                     }

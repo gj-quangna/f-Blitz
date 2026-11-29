@@ -38,7 +38,8 @@ pub fn PerformanceModal(
                     r#type: "button",
                     title: "Close (Esc)",
                     onclick: move |_| on_close.call(()),
-                    "✕ Close (Esc)"
+                    ActionIcon { name: "close", size: 14 }
+                    span { "Close (Esc)" }
                 }
             }
             div { class: "stage-page-body perf-modal-body",
@@ -299,7 +300,8 @@ pub fn PerformanceModal(
                             r#type: "button",
                             onclick: move |_| on_cancel.call(()),
                             span { class: "loading-spinner-cancel" }
-                            span { "⏹ Stop Benchmark" }
+                            ActionIcon { name: "stop", size: 13 }
+                            span { "Stop Benchmark" }
                         }
                     } else {
                         button {
@@ -310,10 +312,11 @@ pub fn PerformanceModal(
                                     on_run.call((col_id, selected_req_id(), vus(), duration_secs()));
                                 }
                             },
+                            ActionIcon { name: "bolt", size: 14 }
                             if report.is_some() {
-                                span { "⚡ Rerun Benchmark" }
+                                span { "Rerun Benchmark" }
                             } else {
-                                span { "⚡ Start Benchmark" }
+                                span { "Start Benchmark" }
                             }
                         }
                     }

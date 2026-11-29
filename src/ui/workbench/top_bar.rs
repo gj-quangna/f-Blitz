@@ -97,7 +97,7 @@ pub fn TopBar(st: WorkbenchState) -> Element {
                             file_menu_open.set(!file_menu_open());
                         },
                         "File"
-                        span { class: "top-caret", "▾" }
+                        crate::ui::icons::ActionIcon { name: "chevron-down", size: 13, class: "top-caret".to_string() }
                     }
                     if file_menu_open() {
                         div { class: "menu-dropdown menu-dropdown-wide",
@@ -446,7 +446,7 @@ pub fn TopBar(st: WorkbenchState) -> Element {
                             tools_menu_open.set(!tools_menu_open());
                         },
                         "Tools"
-                        span { class: "top-caret", "▾" }
+                        crate::ui::icons::ActionIcon { name: "chevron-down", size: 13, class: "top-caret".to_string() }
                     }
                     if tools_menu_open() {
                         div { class: "menu-dropdown menu-dropdown-wide",
@@ -637,7 +637,7 @@ pub fn TopBar(st: WorkbenchState) -> Element {
                             view_menu_open.set(!view_menu_open());
                         },
                         "View"
-                        span { class: "top-caret", "▾" }
+                        crate::ui::icons::ActionIcon { name: "chevron-down", size: 13, class: "top-caret".to_string() }
                     }
                     if view_menu_open() {
                         div { class: "menu-dropdown menu-dropdown-wide",
@@ -769,7 +769,7 @@ pub fn TopBar(st: WorkbenchState) -> Element {
                             cloud_menu_open.set(!cloud_menu_open());
                         },
                         "Cloud"
-                        span { class: "top-caret", "▾" }
+                        crate::ui::icons::ActionIcon { name: "chevron-down", size: 13, class: "top-caret".to_string() }
                     }
                     if cloud_menu_open() {
                         div { class: "menu-dropdown menu-dropdown-wide",
@@ -964,18 +964,6 @@ pub fn TopBar(st: WorkbenchState) -> Element {
                     }
                 }
                 div { class: "top-nav-cluster",
-                    button {
-                        class: "top-icon top-icon-only",
-                        title: "New isolated session window (separate auth tokens, cookies & WS for 2nd user)",
-                        aria_label: "New Session Window",
-                        onclick: move |_| {
-                            match spawn_new_blitz_window(true) {
-                                Ok(label) => status_msg.set(format!("opened isolated window: {label}")),
-                                Err(e) => status_msg.set(format!("new window error: {e}")),
-                            }
-                        },
-                        crate::ui::icons::ActionIcon { name: "users", size: 17 }
-                    }
                     button {
                         class: if show_team() { "top-icon top-icon-only top-icon-on" } else { "top-icon top-icon-only" },
                         title: "Team collaboration · Members, recent git commits & edited files",

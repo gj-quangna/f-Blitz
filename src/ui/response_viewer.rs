@@ -68,8 +68,8 @@ pub fn ResponseViewer(
         section { class: "response-pane",
             if sending {
                 div { class: "response-sending",
-                    super::icons::ActionIcon { name: "bolt", size: 28, class: "bolt-flight-pulse".to_string(), style: "color: var(--spot-green-bright); margin-bottom: 8px;".to_string() }
-                    p { class: "hint", style: "font-weight: 600; font-size: 13px; color: var(--text); margin-bottom: 12px;", "Sending request…" }
+                    super::icons::ActionIcon { name: "bolt", size: 28, class: "bolt-flight-pulse response-sending-bolt".to_string() }
+                    p { class: "hint response-sending-label", "Sending request…" }
                     SkeletonBars { n: 4 }
                 }
             } else if let Some(resp) = response.as_ref() {
@@ -264,7 +264,7 @@ pub fn ResponseViewer(
                                             onclick: move |_| {
                                                 current_match_idx.set((current_match_idx() + count - 1) % count);
                                             },
-                                            "▲"
+                                            super::icons::ActionIcon { name: "chevron-up", size: 14 }
                                         }
                                         button {
                                             class: "btn btn-ghost",
@@ -273,7 +273,7 @@ pub fn ResponseViewer(
                                             onclick: move |_| {
                                                 current_match_idx.set((current_match_idx() + 1) % count);
                                             },
-                                            "▼"
+                                            super::icons::ActionIcon { name: "chevron-down", size: 14 }
                                         }
                                     }
                                 }
@@ -286,7 +286,7 @@ pub fn ResponseViewer(
                                         current_match_idx.set(0);
                                         search_open.set(false);
                                     },
-                                    "✕"
+                                    super::icons::ActionIcon { name: "close", size: 14 }
                                 }
                             }
                         }
@@ -344,8 +344,7 @@ pub fn ResponseViewer(
                         rsx! {
                             if let Some(msg) = bound_feedback() {
                                 div {
-                                    class: "jsonpath-status status-ok",
-                                    style: "display: flex; align-items: center; justify-content: space-between; padding: 4px 10px;",
+                                    class: "jsonpath-status status-ok jsonpath-status-row",
                                     span { "✓ Bound {{{{{msg}}}}} to variables" }
                                 }
                             }
@@ -364,7 +363,7 @@ pub fn ResponseViewer(
                                                 class: "jsonpath-clear-btn",
                                                 title: "Clear filter",
                                                 onclick: move |_| json_filter.set(String::new()),
-                                                "✕"
+                                                super::icons::ActionIcon { name: "close", size: 13 }
                                             }
                                         }
                                     }
@@ -389,8 +388,7 @@ pub fn ResponseViewer(
                                 }
                             } else if is_json && !scalar_root_pairs.is_empty() {
                                 div {
-                                    class: "response-jsonpath-bar",
-                                    style: "padding: 4px 10px; gap: 6px; flex-wrap: wrap;",
+                                    class: "response-jsonpath-bar response-jsonpath-bind-bar",
                                     span { class: "jsonpath-label", "Quick → {{var}}" }
                                     div { class: "jsonpath-pills",
                                         for (si, (k, v)) in scalar_root_pairs.into_iter().enumerate() {
@@ -442,10 +440,9 @@ pub fn ResponseViewer(
                                         let bind_var = suggested_var.clone();
                                         rsx! {
                                             div {
-                                                class: "jsonpath-status status-ok",
-                                                style: "display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;",
+                                                class: "jsonpath-status status-ok jsonpath-status-row",
                                                 span { "✓ Matched '{filter_text}' ({item_count})" }
-                                                div { style: "display: flex; align-items: center; gap: 6px;",
+                                                div { class: "jsonpath-status-actions",
                                                     button {
                                                         class: "btn btn-sm btn-ghost",
                                                         r#type: "button",
@@ -463,9 +460,11 @@ pub fn ResponseViewer(
                                                             copied_extract.set(true);
                                                         },
                                                         if copied_extract() {
-                                                            "✓ Copied"
+                                                            super::icons::ActionIcon { name: "check", size: 13 }
+                                                            span { "Copied" }
                                                         } else {
-                                                            "📋 Copy Value"
+                                                            super::icons::ActionIcon { name: "copy", size: 13 }
+                                                            span { "Copy Value" }
                                                         }
                                                     }
                                                     button {
@@ -624,16 +623,14 @@ pub fn ResponseViewer(
                         div { class: "response-body",
                             if let Some(msg) = bound_feedback() {
                                 div {
-                                    class: "jsonpath-status status-ok",
-                                    style: "margin-bottom: 8px; padding: 4px 10px;",
+                                    class: "jsonpath-status status-ok jsonpath-status-row",
                                     "✓ Bound {{{{{msg}}}}} to variables"
                                 }
                             }
                             if resp.headers.is_empty() {
                                 "(no headers)"
                             } else {
-                                div {
-                                    style: "display: flex; flex-direction: column; gap: 4px;",
+                                div { class: "resp-hdr-list",
                                     for (hi, (k, v)) in resp.headers.iter().enumerate() {
                                         {
                                             let hk = k.clone();
@@ -651,14 +648,12 @@ pub fn ResponseViewer(
                                             rsx! {
                                                 div {
                                                     key: "resp-hdr-{hi}-{hk}",
-                                                    style: "display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 8px; border-radius: 4px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.05);",
-                                                    div {
-                                                        style: "min-width: 0; flex: 1; font-family: var(--mono); font-size: 11.5px; word-break: break-all;",
-                                                        span { style: "color: #93c5fd; font-weight: 600;", "{hk}: " }
-                                                        span { style: "color: var(--text);", "{hv}" }
+                                                    class: "resp-hdr-row",
+                                                    div { class: "resp-hdr-kv",
+                                                        span { class: "resp-hdr-key", "{hk}: " }
+                                                        span { class: "resp-hdr-val", "{hv}" }
                                                     }
-                                                    div {
-                                                        style: "display: flex; align-items: center; gap: 4px; flex-shrink: 0;",
+                                                    div { class: "resp-hdr-actions",
                                                         button {
                                                             class: "btn btn-sm btn-ghost",
                                                             r#type: "button",
@@ -870,7 +865,7 @@ pub fn ResponseViewer(
                                                         }
                                                     }
                                                     if total_lines > max_diff_lines {
-                                                        div { class: "hint", style: "padding: 8px;", "… showing first {max_diff_lines} of {total_lines} diff lines" }
+                                                        div { class: "hint resp-diff-truncated", "… showing first {max_diff_lines} of {total_lines} diff lines" }
                                                     }
                                                 }
                                             }
@@ -892,10 +887,9 @@ pub fn ResponseViewer(
                                         "No visualizer output. In Tests: blitz.visualizer.set(\"<h1>{{{{title}}}}</h1>\", {{title:\"Hello\"}}) — or return HTML body."
                                     }
                                 } else {
-                                    div { class: "visualizer-toolbar", style: "display: flex; gap: 8px; margin-bottom: 8px; align-items: center;",
+                                    div { class: "visualizer-toolbar",
                                         button {
-                                            class: if render_mode() { "btn-ghost active" } else { "btn-ghost" },
-                                            style: "padding: 2px 8px; font-size: 11px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);",
+                                            class: if render_mode() { "btn-ghost visualizer-mode-btn active" } else { "btn-ghost visualizer-mode-btn" },
                                             onclick: {
                                                 let mut rm = render_mode;
                                                 move |_| rm.set(true)
@@ -903,8 +897,7 @@ pub fn ResponseViewer(
                                             "Rendered View"
                                         }
                                         button {
-                                            class: if !render_mode() { "btn-ghost active" } else { "btn-ghost" },
-                                            style: "padding: 2px 8px; font-size: 11px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);",
+                                            class: if !render_mode() { "btn-ghost visualizer-mode-btn active" } else { "btn-ghost visualizer-mode-btn" },
                                             onclick: {
                                                 let mut rm = render_mode;
                                                 move |_| rm.set(false)
@@ -917,7 +910,6 @@ pub fn ResponseViewer(
                                             class: "visualizer-rendered",
                                             "sandbox": "",
                                             srcdoc: "{resp.visualizer_html}",
-                                            style: "width: 100%; min-height: 360px; border: none; border-radius: 6px; background: #fff; color: #111;",
                                         }
                                     } else {
                                         pre { class: "response-body", "{resp.visualizer_html}" }
@@ -1037,12 +1029,14 @@ fn paint_controls(
     rsx! {
         div { class: "json-large-warning",
             button {
+                class: "btn btn-ghost btn-sm",
                 disabled: start == 0,
                 onclick: move |_| paint_off.set((paint_key, earlier)),
                 "Earlier"
             }
             " bytes {start}–{end} of {len}. Stored body is complete. "
             button {
+                class: "btn btn-ghost btn-sm",
                 disabled: end == len,
                 onclick: move |_| paint_off.set((paint_key, later)),
                 "Later"

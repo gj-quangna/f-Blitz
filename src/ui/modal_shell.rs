@@ -32,7 +32,7 @@ pub fn ModalShell(
                         title: "Close",
                         aria_label: "Close",
                         onclick: move |_| on_close.call(()),
-                        "✕"
+                        super::icons::ActionIcon { name: "close", size: 16 }
                     }
                 }
                 {children}

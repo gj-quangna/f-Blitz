@@ -142,9 +142,9 @@ pub fn ConflictResolver(
                     }
                     button {
                         class: "btn btn-ghost",
-                        style: "font-size: 14px; padding: 4px 10px;",
+                        style: "padding: 4px 10px;",
                         onclick: move |_| on_close.call(()),
-                        "✕"
+                        super::icons::ActionIcon { name: "close", size: 15 }
                     }
                 }
             }

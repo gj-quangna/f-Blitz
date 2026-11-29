@@ -69,7 +69,7 @@ pub fn EnvSelector(
                 },
                 EnvIcon { icon: active_icon.clone(), color: active_color.clone(), tier: active_tier, size: 15 }
                 span { class: "env-select-label", "{active_name}" }
-                span { class: "env-select-caret", "▾" }
+                crate::ui::icons::ActionIcon { name: "chevron-down", size: 13, class: "env-select-caret".to_string() }
             }
             // Sync only for team/git envs — hide for No Environment and Local.
             if active_id.is_some()
@@ -260,7 +260,7 @@ pub fn EnvSelector(
                                 on_manage.call(());
                             },
                             span { "Manage" }
-                            span { "→" }
+                            crate::ui::icons::ActionIcon { name: "arrow-right", size: 13 }
                         }
                     }
                 }

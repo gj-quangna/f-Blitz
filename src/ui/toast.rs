@@ -72,17 +72,19 @@ pub fn ToastContainer(toasts: Signal<Vec<Toast>>) -> Element {
             for t in active_toasts {
                 {
                     let tid = t.id;
-                    let (icon, cls) = match t.level {
-                        ToastLevel::Success => ("✓", "toast-success"),
-                        ToastLevel::Info => ("ℹ", "toast-info"),
-                        ToastLevel::Warn => ("⚠", "toast-warn"),
-                        ToastLevel::Error => ("✕", "toast-error"),
+                    let (icon_name, cls) = match t.level {
+                        ToastLevel::Success => ("check", "toast-success"),
+                        ToastLevel::Info => ("info", "toast-info"),
+                        ToastLevel::Warn => ("warn", "toast-warn"),
+                        ToastLevel::Error => ("close", "toast-error"),
                     };
                     rsx! {
                         div {
                             key: "{tid}",
                             class: "toast {cls}",
-                            span { class: "toast-icon", "{icon}" }
+                            span { class: "toast-icon",
+                                super::icons::ActionIcon { name: icon_name, size: 15 }
+                            }
                             span { class: "toast-message", "{t.message}" }
                             button {
                                 class: "toast-close",
@@ -92,7 +94,7 @@ pub fn ToastContainer(toasts: Signal<Vec<Toast>>) -> Element {
                                     list.retain(|item| item.id != tid);
                                     toasts.set(list);
                                 },
-                                "×"
+                                super::icons::ActionIcon { name: "close", size: 14 }
                             }
                         }
                     }

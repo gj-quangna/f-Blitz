@@ -1,10 +1,11 @@
 use dioxus::prelude::*;
 use lucide_dioxus::{
-    Activity, Anchor, Archive, ArrowLeftRight, ArrowUpDown, Atom, AudioWaveform, Award, BadgeCheck,
+    Activity, Anchor, Archive, ArrowDown, ArrowLeft, ArrowLeftRight, ArrowRight, ArrowUp,
+    ArrowUpDown, ArrowUpRight, Atom, AudioWaveform, Award, BadgeCheck,
     Banknote, Barcode, BatteryCharging, Bell, Binary, Blocks, Bluetooth, BookOpen, Bookmark, Bot,
     Boxes, Braces, Brackets, Brain, Briefcase, Brush, Bug, Building, Cable, Calculator, Calendar,
     Camera, Car, ChartArea, ChartBar, ChartLine, ChartNetwork, ChartPie, Check, ChevronDown,
-    ChevronRight, ChevronsDownUp, ChevronsUpDown, CircleDollarSign, CircuitBoard, ClipboardCheck,
+    ChevronLeft, ChevronRight, ChevronUp, ChevronsDownUp, ChevronsUpDown, CircleDollarSign, CircuitBoard, ClipboardCheck,
     ClipboardList, Clock, Cloud, CloudCog, CloudDownload, CloudLightning, CloudUpload, Code,
     CodeXml, Coffee, Coins, Columns2, Command, Compass, Component, Container, Cookie, Copy, Cpu,
     CreditCard, Crown, Database, DatabaseBackup, DatabaseZap, Download, Eye, FileArchive,
@@ -13,16 +14,16 @@ use lucide_dioxus::{
     Folder, FolderCode, FolderGit2, FolderKey, FolderPlus, FolderSync, Funnel, Gamepad2, Gauge,
     Gift, GitBranch, GitCommitHorizontal, GitCompare, GitFork, GitMerge, GitPullRequest, Globe,
     GlobeLock, GraduationCap, Hammer, Handshake, HardDrive, Heart, HeartPulse, Hospital, House,
-    IdCard, Image, Inbox, Kanban, KeyRound, KeySquare, Landmark, Languages, Laptop, Layers,
+    IdCard, Image, Inbox, Info, Kanban, KeyRound, KeySquare, Landmark, Languages, Laptop, Layers,
     LayoutGrid, Leaf, Lightbulb, Link, ListChecks, ListMusic, ListTree, Lock, LockKeyhole,
     LockOpen, Magnet, Mail, MapPin, Megaphone, MemoryStick, MessageSquare, MessagesSquare, Mic,
     Microchip, Microscope, Monitor, MonitorSmartphone, Moon, Navigation, Network, Newspaper, Nfc,
-    Orbit, Package, Palette, PenTool, Pencil, Percent, Phone, PiggyBank, Plane, Plug, PlugZap,
+    Orbit, Package, Palette, PenTool, Pencil, Percent, Phone, PiggyBank, Plane, Play, Plug, PlugZap,
     Plus, Puzzle, QrCode, Radar, Radio, RadioTower, Receipt, Redo2, RefreshCw, Regex, Repeat,
     Rocket, RotateCcwClock, Route, Router, Rows2, Rss, Satellite, Save, Scale, ScanFace, ScanLine,
-    Search, Send, Server, ServerCog, ServerCrash, Settings, Share2, ShieldAlert, ShieldBan,
-    ShieldCheck, ShieldUser, Ship, ShoppingBag, ShoppingCart, Signal, Siren, SlidersHorizontal,
-    Smartphone, Sparkles, SquareCode, SquareFunction, SquareTerminal, Star, Stethoscope, Store,
+    Scissors, Search, Send, Server, ServerCog, ServerCrash, Settings, Share2, ShieldAlert,
+    ShieldBan, ShieldCheck, ShieldUser, Ship, ShoppingBag, ShoppingCart, Signal, Siren,
+    SlidersHorizontal, Smartphone, Sparkles, Square, SquareCode, SquareFunction, SquareTerminal, Star, Stethoscope, Store,
     Sun, Table2, Tablet, Tag, Target, Telescope, Terminal, TestTubes, Ticket, Timer, Trash,
     TrendingUp, TriangleAlert, Trophy, Truck, Umbrella, Undo2, Upload, Usb, User, UserCheck,
     UserCog, UserLock, Users, Utensils, Variable, Vault, Video, Wallet, WandSparkles, Warehouse,
@@ -101,7 +102,19 @@ pub fn ActionIcon(
         "braces" => rsx! { Braces { size, stroke_width, class: cls, style } },
         "layers" => rsx! { Layers { size, stroke_width, class: cls, style } },
         "chevron-right" => rsx! { ChevronRight { size, stroke_width, class: cls, style } },
+        "chevron-left" => rsx! { ChevronLeft { size, stroke_width, class: cls, style } },
         "chevron-down" => rsx! { ChevronDown { size, stroke_width, class: cls, style } },
+        "chevron-up" => rsx! { ChevronUp { size, stroke_width, class: cls, style } },
+        "arrow-up" => rsx! { ArrowUp { size, stroke_width, class: cls, style } },
+        "arrow-down" => rsx! { ArrowDown { size, stroke_width, class: cls, style } },
+        "arrow-left" => rsx! { ArrowLeft { size, stroke_width, class: cls, style } },
+        "arrow-right" => rsx! { ArrowRight { size, stroke_width, class: cls, style } },
+        "arrow-up-right" => rsx! { ArrowUpRight { size, stroke_width, class: cls, style } },
+        "play" => rsx! { Play { size, stroke_width, class: cls, style } },
+        "stop" => rsx! { Square { size, stroke_width, class: cls, style } },
+        "info" => rsx! { Info { size, stroke_width, class: cls, style } },
+        "warn" => rsx! { TriangleAlert { size, stroke_width, class: cls, style } },
+        "scissors" => rsx! { Scissors { size, stroke_width, class: cls, style } },
         "close" => rsx! { X { size, stroke_width, class: cls, style } },
         _ => rsx! { Zap { size, stroke_width, class: cls, style } },
     }
@@ -272,7 +285,7 @@ pub fn EnvIconPicker(
                 aria_label: "Customize environment icon & color",
                 onclick: move |_| open.set(!open()),
                 EnvIcon { icon: cur_icon.clone(), color: cur_color.clone(), tier, size: 16 }
-                span { class: "env-icon-picker-caret", "▾" }
+                ActionIcon { name: "chevron-down", size: 14, class: "env-icon-picker-caret".to_string() }
             }
             if open() {
                 IconColorPopover {
@@ -852,7 +865,7 @@ pub fn CollectionIconPicker(
                 aria_label: "Customize collection icon & color",
                 onclick: move |_| open.set(!open()),
                 CollectionIcon { icon: cur_icon.clone(), color: cur_color.clone(), size: 17 }
-                span { class: "env-icon-picker-caret", "▾" }
+                ActionIcon { name: "chevron-down", size: 14, class: "env-icon-picker-caret".to_string() }
             }
             if open() {
                 IconColorPopover {

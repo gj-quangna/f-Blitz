@@ -63,17 +63,18 @@ pub fn WhatsNewPanel(
                 }
                 div { class: "modal-actions",
                     button {
-                        class: "btn btn-sm",
+                        class: "btn btn-secondary btn-sm",
                         disabled: remote_loading(),
                         onclick: fetch_remote,
                         if remote_loading() { "Loading GitHub…" } else { "Load GitHub Releases" }
                     }
                     button {
-                        class: "btn btn-sm",
+                        class: "btn btn-secondary btn-sm",
                         onclick: move |_| {
                             open_browser_url("https://github.com/h3ma209/Blitz/releases");
                         },
-                        "GitHub Releases ↗"
+                        span { "GitHub Releases" }
+                        super::icons::ActionIcon { name: "arrow-up-right", size: 14 }
                     }
                     button {
                         class: "btn btn-sm btn-primary",
@@ -150,22 +151,22 @@ pub fn WhatsNewPanel(
                                 p { class: "whats-new-summary", "{entry.summary}" }
                                 div { class: "whats-new-quick-links",
                                     button {
-                                        class: "btn btn-sm",
+                                        class: "btn btn-secondary btn-sm",
                                         onclick: move |_| on_action.call(WhatsNewAction::OpenSettings),
                                         "Open Settings"
                                     }
                                     button {
-                                        class: "btn btn-sm",
+                                        class: "btn btn-secondary btn-sm",
                                         onclick: move |_| on_action.call(WhatsNewAction::OpenEnvironments),
                                         "Open Environments"
                                     }
                                     button {
-                                        class: "btn btn-sm",
+                                        class: "btn btn-secondary btn-sm",
                                         onclick: move |_| on_action.call(WhatsNewAction::OpenRunner),
                                         "Open Runner"
                                     }
                                     button {
-                                        class: "btn btn-sm",
+                                        class: "btn btn-secondary btn-sm",
                                         onclick: move |_| on_action.call(WhatsNewAction::OpenLint),
                                         "Open Lint"
                                     }

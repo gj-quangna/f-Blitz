@@ -645,7 +645,7 @@ pub fn CommandPalette(
                         title: "Close (Esc)",
                         aria_label: "Close command palette",
                         onclick: move |_| on_close.call(()),
-                        "✕"
+                        super::icons::ActionIcon { name: "close", size: 15 }
                     }
                 }
                 div { class: "palette-list",

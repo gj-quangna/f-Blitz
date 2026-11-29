@@ -104,7 +104,12 @@ pub fn ConsolePanel(
                     button {
                         class: "builder-tab console-toggle-tab",
                         onclick: move |_| on_toggle.call(()),
-                        if open { "Console ▾" } else { "Console ▸" }
+                        span { "Console" }
+                        if open {
+                            super::icons::ActionIcon { name: "chevron-down", size: 14 }
+                        } else {
+                            super::icons::ActionIcon { name: "chevron-right", size: 14 }
+                        }
                         if !open && err_count > 0 {
                             span { class: "console-err-badge-inline", "⚠ {err_count}" }
                         }
@@ -165,7 +170,7 @@ pub fn ConsolePanel(
                                 r#type: "button",
                                 title: "Clear search query",
                                 onclick: move |_| search.set(String::new()),
-                                "✕"
+                                super::icons::ActionIcon { name: "close", size: 13 }
                             }
                         }
                         button {

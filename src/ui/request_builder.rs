@@ -174,7 +174,7 @@ pub fn RequestBuilder(
                     },
                     span { class: "picker-dot" }
                     span { class: "picker-pill-text", "{draft.protocol}" }
-                    span { class: "picker-caret", "▾" }
+                    super::icons::ActionIcon { name: "chevron-down", size: 14, class: "picker-caret".to_string() }
                 }
                 if proto_menu_open() {
                     div { class: "picker-menu protocol-menu",
@@ -223,7 +223,7 @@ pub fn RequestBuilder(
                             method_menu_open.set(!method_menu_open());
                         },
                         span { class: "picker-pill-text", "{draft.method}" }
-                        span { class: "picker-caret", "▾" }
+                        super::icons::ActionIcon { name: "chevron-down", size: 14, class: "picker-caret".to_string() }
                     }
                     if method_menu_open() {
                         div { class: "picker-menu method-menu",
@@ -530,7 +530,8 @@ pub fn RequestBuilder(
                                                     on_change.call(d);
                                                 }
                                             },
-                                            "✂ Clean ?query to Params"
+                                            super::icons::ActionIcon { name: "scissors", size: 14 }
+                                            span { "Clean ?query to Params" }
                                         }
                                     }
                                 }
@@ -821,7 +822,8 @@ fn ProtocolFields(
                                     live_draft.set(d.clone());
                                     on_change.call(d);
                                 },
-                                "⚡ Socket Deck"
+                                super::icons::ActionIcon { name: "bolt", size: 14 }
+                                span { "Socket Deck" }
                             }
                             button {
                                 class: if !draft.ws_deck_mode { "ws-mode-btn active" } else { "ws-mode-btn" },
@@ -831,7 +833,8 @@ fn ProtocolFields(
                                     live_draft.set(d.clone());
                                     on_change.call(d);
                                 },
-                                "📄 Classic (Postman)"
+                                super::icons::ActionIcon { name: "file", size: 14 }
+                                span { "Classic (Postman)" }
                             }
                         }
                         div { class: "ws-connection-bar",
@@ -953,7 +956,8 @@ fn ProtocolFields(
                                                     preset_name_input.set(String::new());
                                                 }
                                             },
-                                            "+ Preset"
+                                            super::icons::ActionIcon { name: "add", size: 14 }
+                                            span { "Preset" }
                                         }
                                     }
 
@@ -1168,7 +1172,7 @@ fn ProtocolFields(
                                                                     on_change.call(d);
                                                                     on_save.call(());
                                                                 },
-                                                                "×"
+                                                                super::icons::ActionIcon { name: "close", size: 13 }
                                                             }
                                                         }
                                                     }
@@ -2467,9 +2471,9 @@ fn KvEditor(
     };
     let auto_count = auto_headers.len();
     let toggle_label = if show_system_headers() {
-        format!("▾ Hide protocol default headers ({auto_count})")
+        format!("Hide protocol default headers ({auto_count})")
     } else {
-        format!("▸ Show protocol default headers ({auto_count})")
+        format!("Show protocol default headers ({auto_count})")
     };
 
     rsx! {
@@ -2505,15 +2509,22 @@ fn KvEditor(
                             live_rows.set(next.clone());
                             on_change.call(next);
                         },
-                        if is_headers { "+ Add Header" } else { "+ Add Row" }
+                        super::icons::ActionIcon { name: "add", size: 14 }
+                        span { if is_headers { "Add Header" } else { "Add Row" } }
                     }
                 }
                 if is_headers && auto_count > 0 {
                     button {
                         class: "system-headers-toggle",
                         r#type: "button",
+                        style: "display: inline-flex; align-items: center; gap: 5px;",
                         onclick: move |_| show_system_headers.set(!show_system_headers()),
-                        "{toggle_label}"
+                        if show_system_headers() {
+                            super::icons::ActionIcon { name: "chevron-down", size: 14 }
+                        } else {
+                            super::icons::ActionIcon { name: "chevron-right", size: 14 }
+                        }
+                        span { "{toggle_label}" }
                     }
                 }
             }
@@ -2791,7 +2802,7 @@ fn KvEditor(
                                                             ac_selected.set(0);
                                                         }
                                                     },
-                                                    "▾"
+                                                    super::icons::ActionIcon { name: "chevron-down", size: 14 }
                                                 }
                                             }
                                             if !val_suggestions.is_empty() {
@@ -2840,7 +2851,7 @@ fn KvEditor(
                                                     on_change.call(next);
                                                     ac_target.set(None);
                                                 },
-                                                "✕"
+                                                super::icons::ActionIcon { name: "close", size: 13 }
                                             }
                                         }
                                     }
@@ -3309,7 +3320,7 @@ pub(crate) fn AuthEditor(
                     option { value: "aws_sigv4", "AWS Signature" }
                     option { value: "edgegrid", "Akamai EdgeGrid" }
                 }
-                span { class: "auth-type-caret", "aria-hidden": "true", "▾" }
+                super::icons::ActionIcon { name: "chevron-down", size: 14, class: "auth-type-caret".to_string() }
             }
             span { class: "auth-type-summary", "{auth_badge_text}" }
         }
@@ -3463,7 +3474,7 @@ pub(crate) fn AuthEditor(
                     option { value: "client_creds", "Client Credentials" }
                     option { value: "auth_code", "Authorization Code" }
                 }
-                span { class: "auth-type-caret", "aria-hidden": "true", "▾" }
+                super::icons::ActionIcon { name: "chevron-down", size: 14, class: "auth-type-caret".to_string() }
             }
             if let Some(vctx) = &vctx_opt {
                 VarHoverInput {

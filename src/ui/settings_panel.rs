@@ -214,7 +214,8 @@ pub fn SettingsPanel(
                     title: "Back to workbench",
                     aria_label: "Close settings",
                     onclick: move |_| on_event.call(SettingsEvent::Close),
-                    "✕ Close"
+                    super::icons::ActionIcon { name: "close", size: 14 }
+                    span { "Close" }
                 }
             }
 
@@ -721,7 +722,7 @@ pub fn SettingsPanel(
                                                                             list.retain(|p| p != &path_rm);
                                                                             storage_roots.set(list);
                                                                         },
-                                                                        "×"
+                                                                        super::icons::ActionIcon { name: "close", size: 13 }
                                                                     }
                                                                 }
                                                             }
@@ -966,7 +967,7 @@ pub fn SettingsPanel(
                                                                                 list.retain(|e| !e.matches(&rem_rm, &cl_rm));
                                                                                 cloud_recent_repos.set(list);
                                                                             },
-                                                                            "×"
+                                                                            super::icons::ActionIcon { name: "close", size: 13 }
                                                                         }
                                                                     }
                                                                 }

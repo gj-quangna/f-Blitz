@@ -244,7 +244,8 @@ pub fn RunnerPanel(
                     r#type: "button",
                     title: "Close (Esc)",
                     onclick: move |_| on_event.call(RunnerEvent::Close),
-                    "✕ Close (Esc)"
+                    crate::ui::icons::ActionIcon { name: "close", size: 14 }
+                    span { "Close (Esc)" }
                 }
             }
             div { class: "stage-page-body runner-modal-body",
@@ -394,7 +395,7 @@ pub fn RunnerPanel(
                                         r#type: "button",
                                         title: "Clear data file",
                                         onclick: move |_| data_file.set(String::new()),
-                                        "✕"
+                                        super::icons::ActionIcon { name: "close", size: 13 }
                                     }
                                 }
                             }
@@ -804,7 +805,7 @@ pub fn RunnerPanel(
                                                                     title: "Move up",
                                                                     disabled: pos == 0,
                                                                     onclick: move_up,
-                                                                    "↑"
+                                                                    super::icons::ActionIcon { name: "arrow-up", size: 13 }
                                                                 }
                                                                 button {
                                                                     class: "runner-row-btn",
@@ -812,7 +813,7 @@ pub fn RunnerPanel(
                                                                     title: "Move down",
                                                                     disabled: pos + 1 >= total_len,
                                                                     onclick: move_dn,
-                                                                    "↓"
+                                                                    super::icons::ActionIcon { name: "arrow-down", size: 13 }
                                                                 }
                                                                 button {
                                                                     class: "runner-row-btn",
@@ -825,7 +826,7 @@ pub fn RunnerPanel(
                                                                             request_id: rid,
                                                                         });
                                                                     },
-                                                                    "↗"
+                                                                    super::icons::ActionIcon { name: "arrow-up-right", size: 13 }
                                                                 }
                                                             }
                                                         }
@@ -1236,7 +1237,13 @@ pub fn RunnerResultsView(
                                             }
                                             expanded_rows.set(set);
                                         },
-                                        span { class: "runner-chevron", if is_open { "▾" } else { "▸" } }
+                                        span { class: "runner-chevron",
+                                            if is_open {
+                                                super::icons::ActionIcon { name: "chevron-down", size: 14 }
+                                            } else {
+                                                super::icons::ActionIcon { name: "chevron-right", size: 14 }
+                                            }
+                                        }
                                         span { class: "runner-iter-pill", "#{r.iteration}" }
                                         span {
                                             class: if r.passed { "status-chip status-ok" } else { "status-chip status-err" },

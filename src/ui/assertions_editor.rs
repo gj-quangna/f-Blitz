@@ -279,7 +279,7 @@ fn AssertionRow(
                 r#type: "button",
                 title: "Remove assertion",
                 onclick: move |_| on_remove.call(()),
-                "✕"
+                super::icons::ActionIcon { name: "close", size: 14 }
             }
         }
     }

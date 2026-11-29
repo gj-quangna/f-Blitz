@@ -384,7 +384,7 @@ pub fn VarsPage(st: WorkbenchState) -> Element {
                                                                         }
                                                                     }
                                                                 },
-                                                                "×"
+                                                                super::super::icons::ActionIcon { name: "close", size: 13 }
                                                             }
                                                         }
                                                     }
@@ -406,7 +406,8 @@ pub fn VarsPage(st: WorkbenchState) -> Element {
                                                     }
                                                     environments.set(envs);
                                                 },
-                                                "+ Add variable"
+                                                super::super::icons::ActionIcon { name: "add", size: 14 }
+                                                span { "Add variable" }
                                             }
                                         }
                                     }
@@ -1660,7 +1661,7 @@ pub fn WorkbenchModals(
                                                 cookies.set(jar);
                                                 st.persist();
                                             },
-                                            "×"
+                                            super::super::icons::ActionIcon { name: "close", size: 13 }
                                         }
                                     }
                                 }
@@ -1786,8 +1787,12 @@ pub fn WorkbenchModals(
                                                                 col_vars_open_id.set(Some(cid));
                                                             }
                                                         },
-                                                        span {
-                                                            if open { "▾ " } else { "▸ " }
+                                                        span { style: "display: inline-flex; align-items: center; gap: 6px;",
+                                                            if open {
+                                                                super::super::icons::ActionIcon { name: "chevron-down", size: 14 }
+                                                            } else {
+                                                                super::super::icons::ActionIcon { name: "chevron-right", size: 14 }
+                                                            }
                                                             "{name}"
                                                             if is_active { " · active" }
                                                         }
@@ -2044,7 +2049,7 @@ pub fn MapVarEditor(
                                     local_rows.set(next.clone());
                                     on_change.call(next);
                                 },
-                                "×"
+                                super::super::icons::ActionIcon { name: "close", size: 13 }
                             }
                         }
                     }
@@ -2060,7 +2065,8 @@ pub fn MapVarEditor(
                     local_rows.set(next.clone());
                     on_change.call(next);
                 },
-                "+ Add row"
+                super::super::icons::ActionIcon { name: "add", size: 14 }
+                span { "Add row" }
             }
         }
     }
@@ -2143,7 +2149,7 @@ pub fn ColVarEditor(
                                     }
                                     collections.set(cols);
                                 },
-                                "×"
+                                super::super::icons::ActionIcon { name: "close", size: 13 }
                             }
                         }
                     }
@@ -2175,6 +2181,7 @@ pub fn ImpexDialog(
     let mut text = use_signal(|| match &modal {
         ImpexModal::Import { text } | ImpexModal::Export { text, .. } => text.clone(),
     });
+    let mut copied = use_signal(|| false);
     let is_import = matches!(modal, ImpexModal::Import { .. });
     let title = match &modal {
         ImpexModal::Import { .. } => {
@@ -2196,6 +2203,32 @@ pub fn ImpexDialog(
                 }
             }
             div { class: "modal-actions",
+                if !is_import {
+                    button {
+                        class: if copied() { "btn btn-ghost btn-copy-curl copied" } else { "btn btn-ghost" },
+                        r#type: "button",
+                        onclick: move |_| {
+                            let val = text();
+                            let script = format!(
+                                "navigator.clipboard.writeText({});",
+                                serde_json::to_string(&val).unwrap_or_else(|_| "\"\"".into())
+                            );
+                            spawn(async move {
+                                let _ = document::eval(&script).await;
+                                tokio::time::sleep(std::time::Duration::from_millis(1600)).await;
+                                copied.set(false);
+                            });
+                            copied.set(true);
+                        },
+                        if copied() {
+                            crate::ui::icons::ActionIcon { name: "check", size: 14 }
+                            span { "Copied" }
+                        } else {
+                            crate::ui::icons::ActionIcon { name: "copy", size: 14 }
+                            span { "Copy" }
+                        }
+                    }
+                }
                 button {
                     class: "btn btn-ghost",
                     onclick: move |_| on_close.call(()),

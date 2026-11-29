@@ -22,7 +22,8 @@ pub fn LintPanel(
                     r#type: "button",
                     title: "Close (Esc)",
                     onclick: move |_| on_close.call(()),
-                    "✕ Close (Esc)"
+                    super::icons::ActionIcon { name: "close", size: 14 }
+                    span { "Close (Esc)" }
                 }
             }
             div { class: "stage-page-body",
@@ -33,7 +34,11 @@ pub fn LintPanel(
                     span { class: "lint-stat lint-stat-warn", "{warnings} warning(s)" }
                 }
                 if issues.is_empty() {
-                    p { class: "hint", "No issues found for current variables and environments." }
+                    super::EmptyState {
+                        icon: "check",
+                        title: "All Clear",
+                        description: "No issues found for current variables and environments.",
+                    }
                 } else {
                     {
                         let len = issues.len();

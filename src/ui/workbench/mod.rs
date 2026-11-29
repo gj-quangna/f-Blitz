@@ -2735,7 +2735,7 @@ pub fn Workbench() -> Element {
                                                                         evt.stop_propagation();
                                                                         do_close_tab(tid);
                                                                     },
-                                                                    "×"
+                                                                    crate::ui::icons::ActionIcon { name: "close", size: 13 }
                                                                 }
                                                             }
                                                         }
@@ -2785,7 +2785,7 @@ pub fn Workbench() -> Element {
                                             show_vars.set(false);
                                             st.persist();
                                         },
-                                        "×"
+                                        crate::ui::icons::ActionIcon { name: "close", size: 13 }
                                     }
                                 }
                             }
@@ -2809,7 +2809,9 @@ pub fn Workbench() -> Element {
                                             show_runner.set(false);
                                         }
                                     },
-                                    span { class: "tab-method method-settings", "▶" }
+                                    span { class: "tab-method method-settings",
+                                        crate::ui::icons::ActionIcon { name: "play", size: 12 }
+                                    }
                                     span { class: "tab-label", "Runner" }
                                     button {
                                         class: "tab-close",
@@ -2821,7 +2823,7 @@ pub fn Workbench() -> Element {
                                             st.runner_tab_open.set(false);
                                             show_runner.set(false);
                                         },
-                                        "×"
+                                        crate::ui::icons::ActionIcon { name: "close", size: 13 }
                                     }
                                 }
                             }
@@ -2857,7 +2859,7 @@ pub fn Workbench() -> Element {
                                             st.perf_tab_open.set(false);
                                             st.show_perf.set(false);
                                         },
-                                        "×"
+                                        crate::ui::icons::ActionIcon { name: "close", size: 13 }
                                     }
                                 }
                             }
@@ -2893,7 +2895,7 @@ pub fn Workbench() -> Element {
                                             st.team_tab_open.set(false);
                                             st.show_team.set(false);
                                         },
-                                        "×"
+                                        crate::ui::icons::ActionIcon { name: "close", size: 13 }
                                     }
                                 }
                             }
@@ -2929,7 +2931,7 @@ pub fn Workbench() -> Element {
                                             st.lint_tab_open.set(false);
                                             st.show_lint.set(false);
                                         },
-                                        "×"
+                                        crate::ui::icons::ActionIcon { name: "close", size: 13 }
                                     }
                                 }
                             }
@@ -2965,7 +2967,7 @@ pub fn Workbench() -> Element {
                                             st.whats_new_tab_open.set(false);
                                             st.show_whats_new.set(false);
                                         },
-                                        "×"
+                                        crate::ui::icons::ActionIcon { name: "close", size: 13 }
                                     }
                                 }
                             }
@@ -3002,7 +3004,7 @@ pub fn Workbench() -> Element {
                                             settings_tab_open.set(false);
                                             show_settings.set(false);
                                         },
-                                        "×"
+                                        crate::ui::icons::ActionIcon { name: "close", size: 13 }
                                     }
                                 }
                             }
@@ -3030,7 +3032,8 @@ pub fn Workbench() -> Element {
                                         selected_menu_tabs.set(std::collections::HashSet::new());
                                         show_tab_menu.set(!show_tab_menu());
                                     },
-                                    "Tabs ▾"
+                                    span { "Tabs" }
+                                    crate::ui::icons::ActionIcon { name: "chevron-down", size: 13 }
                                 }
                             }
                         }
@@ -3166,7 +3169,7 @@ pub fn Workbench() -> Element {
                                                                             evt.stop_propagation();
                                                                             do_close_tab(tid);
                                                                         },
-                                                                        "×"
+                                                                        crate::ui::icons::ActionIcon { name: "close", size: 13 }
                                                                     }
                                                                 }
                                                             }
@@ -3428,7 +3431,8 @@ pub fn Workbench() -> Element {
                                                 button {
                                                     class: "btn btn-primary workbench-hero-btn",
                                                     onclick: move |_| do_new_tab(()),
-                                                    span { "+ New Request" }
+                                                    crate::ui::icons::ActionIcon { name: "add", size: 15 }
+                                                    span { "New Request" }
                                                     kbd { "{m_pfx}T" }
                                                 }
                                                 button {

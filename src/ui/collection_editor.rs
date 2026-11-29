@@ -32,6 +32,8 @@ pub fn CollectionEditor(
     let mut tab = use_signal(|| CollectionEditorTab::Overview);
     let mut exporting_docs = use_signal(|| false);
     let mut exporting_swagger = use_signal(|| false);
+    let mut copied_docs = use_signal(|| false);
+    let mut copied_swagger = use_signal(|| false);
 
     // Runs tab runner state
     let mut runner_iterations = use_signal(|| 1usize);
@@ -233,71 +235,31 @@ pub fn CollectionEditor(
 
                             div { class: "col-doc-export-card", style: "margin-top: 16px; padding: 14px 16px; background: var(--bg-surface-elevated); border: var(--glass-border); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;",
                                 div {
-                                    h4 { style: "margin: 0 0 4px; font-size: 13px; font-weight: 600;", "🌐 Zero-Cloud Interactive Documentation" }
+                                    h4 { class: "col-doc-export-title",
+                                        super::icons::ActionIcon { name: "globe", size: 15 }
+                                        span { "Zero-Cloud Interactive Documentation" }
+                                    }
                                     p { class: "hint", style: "margin: 0;", "Export standalone, single-file HTML documentation with interactive cURL, Python, TS, and Rust code samples. Zero Postman cloud required." }
                                 }
-                                button {
-                                    class: "btn btn-primary",
-                                    style: "white-space: nowrap; margin-left: 16px;",
-                                    disabled: exporting_docs(),
-                                    onclick: move |_| {
-                                        if exporting_docs() {
-                                            return;
-                                        }
-                                        exporting_docs.set(true);
-                                        let collection = live_col.peek().clone();
-                                        spawn(async move {
-                                            let html = crate::core::generate_static_doc_html(&collection);
-                                            let safe_name: String = collection
-                                                .name
-                                                .chars()
-                                                .map(|ch| if ch.is_ascii_alphanumeric() || ch == '-' || ch == '_' { ch.to_ascii_lowercase() } else { '-' })
-                                                .collect();
-                                            let filename = format!("{safe_name}-docs.html");
-                                            let script = format!(
-                                                r#"
-                                                const blob = new Blob([{}], {{ type: 'text/html' }});
-                                                const url = URL.createObjectURL(blob);
-                                                const a = document.createElement('a');
-                                                a.href = url;
-                                                a.download = {};
-                                                document.body.appendChild(a);
-                                                a.click();
-                                                document.body.removeChild(a);
-                                                URL.revokeObjectURL(url);
-                                                "#,
-                                                serde_json::to_string(&html).unwrap_or_else(|_| "\"\"".into()),
-                                                serde_json::to_string(&filename).unwrap_or_else(|_| "\"docs.html\"".into())
-                                            );
-                                            let _ = document::eval(&script).await;
-                                            exporting_docs.set(false);
-                                        });
-                                    },
-                                    if exporting_docs() {
-                                        Spinner { class: "spinner-sm".to_string() }
-                                        span { style: "margin-left: 6px;", "Exporting…" }
-                                    } else {
-                                        "Export HTML Docs"
-                                    }
-                                }
-                                button {
-                                    class: "btn btn-secondary",
-                                    style: "white-space: nowrap; margin-left: 8px;",
-                                    disabled: exporting_swagger(),
-                                    onclick: move |_| {
-                                        if exporting_swagger() {
-                                            return;
-                                        }
-                                        exporting_swagger.set(true);
-                                        let collection = live_col.peek().clone();
-                                        spawn(async move {
-                                            if let Ok(html) = crate::core::generate_swagger_ui_html(&collection) {
+                                div { class: "col-doc-export-actions",
+                                    button {
+                                        class: "btn btn-primary",
+                                        style: "white-space: nowrap;",
+                                        disabled: exporting_docs(),
+                                        onclick: move |_| {
+                                            if exporting_docs() {
+                                                return;
+                                            }
+                                            exporting_docs.set(true);
+                                            let collection = live_col.peek().clone();
+                                            spawn(async move {
+                                                let html = crate::core::generate_static_doc_html(&collection);
                                                 let safe_name: String = collection
                                                     .name
                                                     .chars()
                                                     .map(|ch| if ch.is_ascii_alphanumeric() || ch == '-' || ch == '_' { ch.to_ascii_lowercase() } else { '-' })
                                                     .collect();
-                                                let filename = format!("{safe_name}-swagger.html");
+                                                let filename = format!("{safe_name}-docs.html");
                                                 let script = format!(
                                                     r#"
                                                     const blob = new Blob([{}], {{ type: 'text/html' }});
@@ -311,18 +273,116 @@ pub fn CollectionEditor(
                                                     URL.revokeObjectURL(url);
                                                     "#,
                                                     serde_json::to_string(&html).unwrap_or_else(|_| "\"\"".into()),
-                                                    serde_json::to_string(&filename).unwrap_or_else(|_| "\"swagger.html\"".into())
+                                                    serde_json::to_string(&filename).unwrap_or_else(|_| "\"docs.html\"".into())
                                                 );
                                                 let _ = document::eval(&script).await;
+                                                exporting_docs.set(false);
+                                            });
+                                        },
+                                        if exporting_docs() {
+                                            Spinner { class: "spinner-sm".to_string() }
+                                            span { style: "margin-left: 6px;", "Exporting…" }
+                                        } else {
+                                            "Export HTML Docs"
+                                        }
+                                    }
+                                    button {
+                                        class: if copied_docs() { "btn btn-ghost btn-copy-curl copied" } else { "btn btn-ghost" },
+                                        r#type: "button",
+                                        title: "Copy static HTML documentation to clipboard",
+                                        onclick: move |_| {
+                                            let collection = live_col.peek().clone();
+                                            let html = crate::core::generate_static_doc_html(&collection);
+                                            let script = format!(
+                                                "navigator.clipboard.writeText({});",
+                                                serde_json::to_string(&html).unwrap_or_else(|_| "\"\"".into())
+                                            );
+                                            spawn(async move {
+                                                let _ = document::eval(&script).await;
+                                                tokio::time::sleep(std::time::Duration::from_millis(1600)).await;
+                                                copied_docs.set(false);
+                                            });
+                                            copied_docs.set(true);
+                                        },
+                                        if copied_docs() {
+                                            super::icons::ActionIcon { name: "check", size: 14 }
+                                            span { "Copied" }
+                                        } else {
+                                            super::icons::ActionIcon { name: "copy", size: 14 }
+                                            span { "Copy HTML" }
+                                        }
+                                    }
+                                    button {
+                                        class: "btn btn-secondary",
+                                        style: "white-space: nowrap;",
+                                        disabled: exporting_swagger(),
+                                        onclick: move |_| {
+                                            if exporting_swagger() {
+                                                return;
                                             }
-                                            exporting_swagger.set(false);
-                                        });
-                                    },
-                                    if exporting_swagger() {
-                                        Spinner { class: "spinner-sm".to_string() }
-                                        span { style: "margin-left: 6px;", "Exporting…" }
-                                    } else {
-                                        "Export Swagger UI"
+                                            exporting_swagger.set(true);
+                                            let collection = live_col.peek().clone();
+                                            spawn(async move {
+                                                if let Ok(html) = crate::core::generate_swagger_ui_html(&collection) {
+                                                    let safe_name: String = collection
+                                                        .name
+                                                        .chars()
+                                                        .map(|ch| if ch.is_ascii_alphanumeric() || ch == '-' || ch == '_' { ch.to_ascii_lowercase() } else { '-' })
+                                                        .collect();
+                                                    let filename = format!("{safe_name}-swagger.html");
+                                                    let script = format!(
+                                                        r#"
+                                                        const blob = new Blob([{}], {{ type: 'text/html' }});
+                                                        const url = URL.createObjectURL(blob);
+                                                        const a = document.createElement('a');
+                                                        a.href = url;
+                                                        a.download = {};
+                                                        document.body.appendChild(a);
+                                                        a.click();
+                                                        document.body.removeChild(a);
+                                                        URL.revokeObjectURL(url);
+                                                        "#,
+                                                        serde_json::to_string(&html).unwrap_or_else(|_| "\"\"".into()),
+                                                        serde_json::to_string(&filename).unwrap_or_else(|_| "\"swagger.html\"".into())
+                                                    );
+                                                    let _ = document::eval(&script).await;
+                                                }
+                                                exporting_swagger.set(false);
+                                            });
+                                        },
+                                        if exporting_swagger() {
+                                            Spinner { class: "spinner-sm".to_string() }
+                                            span { style: "margin-left: 6px;", "Exporting…" }
+                                        } else {
+                                            "Export Swagger UI"
+                                        }
+                                    }
+                                    button {
+                                        class: if copied_swagger() { "btn btn-ghost btn-copy-curl copied" } else { "btn btn-ghost" },
+                                        r#type: "button",
+                                        title: "Copy Swagger UI HTML to clipboard",
+                                        onclick: move |_| {
+                                            let collection = live_col.peek().clone();
+                                            if let Ok(html) = crate::core::generate_swagger_ui_html(&collection) {
+                                                let script = format!(
+                                                    "navigator.clipboard.writeText({});",
+                                                    serde_json::to_string(&html).unwrap_or_else(|_| "\"\"".into())
+                                                );
+                                                spawn(async move {
+                                                    let _ = document::eval(&script).await;
+                                                    tokio::time::sleep(std::time::Duration::from_millis(1600)).await;
+                                                    copied_swagger.set(false);
+                                                });
+                                                copied_swagger.set(true);
+                                            }
+                                        },
+                                        if copied_swagger() {
+                                            super::icons::ActionIcon { name: "check", size: 14 }
+                                            span { "Copied" }
+                                        } else {
+                                            super::icons::ActionIcon { name: "copy", size: 14 }
+                                            span { "Copy Swagger" }
+                                        }
                                     }
                                 }
                             }
@@ -444,7 +504,7 @@ pub fn CollectionEditor(
                                                                 live_col.set(c.clone());
                                                                 on_change.call(c);
                                                             },
-                                                            "×"
+                                                            super::icons::ActionIcon { name: "close", size: 13 }
                                                         }
                                                     }
                                                 }
@@ -466,7 +526,8 @@ pub fn CollectionEditor(
                                         live_col.set(c.clone());
                                         on_change.call(c);
                                     },
-                                    "+ Add variable"
+                                    super::icons::ActionIcon { name: "add", size: 14 }
+                                    span { "Add variable" }
                                 }
                             }
                         }

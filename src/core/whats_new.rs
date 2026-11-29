@@ -86,6 +86,23 @@ pub fn release_notes() -> &'static [ReleaseEntry] {
 
 static RELEASE_NOTES: &[ReleaseEntry] = &[
     ReleaseEntry {
+        version: "0.2.27",
+        date: "2026-11-29",
+        headline: "UI Polish: Crisp Lucide Icons & Button Contrast Fixes",
+        summary: "Replaced tiny Unicode glyphs with crisp Lucide icon pack icons, fixed light-on-light secondary/disabled button contrast, and cleaned up the top bar.",
+        sections: &[
+            ReleaseSection {
+                title: "UI & Styling Fixes",
+                items: &[
+                    "Fixed global .btn, .btn-secondary, .btn-sm, .btn-tag, and :disabled button styling & contrast (OpenAPI Sync, Swagger UI export, Settings, What's New, Response viewer)",
+                    "Added missing CSS compatibility variables (--bg-surface, --surface-2, --accent-fg, etc.) for consistent dark/theme rendering",
+                    "Replaced tiny inline +, ×, ✕, arrow, and chevron glyphs across Console, Tabs, Sidebar, Top Bar, Modals, Request Builder, Runner, and Env Diff with Lucide ActionIcons",
+                    "Removed misplaced New Session Window icon button next to Vars (remains available in the File menu)",
+                ],
+            },
+        ],
+    },
+    ReleaseEntry {
         version: "0.2.26",
         date: "2026-11-24",
         headline: "Post-Update What's New Stage Tab",
