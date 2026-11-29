@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/CLI%2FMCP-~10MB%20RAM-blueviolet" alt="~10MB CLI/MCP RAM">
   <img src="https://img.shields.io/badge/MCP-42%20AI%20Tools-brightgreen" alt="Model Context Protocol">
   <a href="Cargo.toml"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-  <a href="https://github.com/sponsors/h3ma209"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors" alt="Sponsor on GitHub"></a>
+  <a href="https://h3ma209.github.io/Blitz/#support"><img src="https://img.shields.io/badge/Sponsor-SOL%20%2F%20USDC-9945FF?logo=solana" alt="Support via Solana"></a>
 </p>
 
 <p align="center">
@@ -387,8 +387,10 @@ Sync team workspaces directly through Git without cloud intermediaries:
 
 Blitz is 100% open source under the **MIT License** — free, local-first, and no paywalled core features.
 
-If Blitz saves your team time or replaces paid API client seats:
-- **[Sponsor on GitHub](https://github.com/sponsors/h3ma209)** (monthly or one-time)
+If Blitz saves your team time or replaces paid API client seats, you can support development directly:
+- **Solana (SOL / USDC):** `8E2zXE8Azhnc3Q1vGLeJ9ZHCScjxixStz61aZkyJ6RXX`
+- **Phantom Handle:** `@h3ma209`
+- **Donation Page:** [h3ma209.github.io/Blitz/#support](https://h3ma209.github.io/Blitz/#support)
 - Star the repo, share feedback, or open issues/PRs
 
 ---

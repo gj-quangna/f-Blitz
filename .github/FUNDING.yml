@@ -1,5 +1,2 @@
-# GitHub Sponsors & community funding links shown via the repo "Sponsor" button
-github: [h3ma209]
-# open_collective: blitz-api
-# ko_fi: h3ma209
-# buy_me_a_coffee: h3ma209
+# GitHub "Sponsor" button link (works globally without Stripe)
+custom: ['https://h3ma209.github.io/Blitz/#support']
