@@ -21,3 +21,51 @@ tailwind.config = {
     }
   }
 };
+
+(function () {
+  function formatStars(n) {
+    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+    return String(n);
+  }
+
+  function applyStars(count) {
+    if (typeof count !== 'number' || Number.isNaN(count)) return;
+    var text = formatStars(count);
+    document.querySelectorAll('[data-gh-stars]').forEach(function (el) {
+      var target = el.querySelector('[data-gh-stars-count]') || el;
+      target.textContent = text;
+      el.classList.remove('hidden');
+      el.classList.add('inline-flex');
+    });
+  }
+
+  function loadBlitzStars() {
+    var cacheKey = 'blitz_gh_stars';
+    try {
+      var cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+      if (cached && Date.now() - cached.ts < 600000) {
+        applyStars(cached.count);
+        return;
+      }
+    } catch (_) {}
+
+    fetch('https://api.github.com/repos/h3ma209/Blitz', {
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || typeof data.stargazers_count !== 'number') return;
+        applyStars(data.stargazers_count);
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({ count: data.stargazers_count, ts: Date.now() }));
+        } catch (_) {}
+      })
+      .catch(function () {});
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadBlitzStars);
+  } else {
+    loadBlitzStars();
+  }
+})();

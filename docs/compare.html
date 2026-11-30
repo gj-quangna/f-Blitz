@@ -54,7 +54,8 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
           </svg>
-          GitHub
+          <span>GitHub</span>
+          <span data-gh-stars class="hidden items-center gap-1 px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 font-mono text-[11px] border border-amber-400/25">★ <span data-gh-stars-count></span></span>
         </a>
         <a href="index.html#install" class="bg-spot-bright text-slate-950 hover:bg-emerald-400 font-semibold text-xs px-4 py-1.5 rounded-lg transition-all">
           Download
@@ -73,7 +74,7 @@
     </nav>
   </header>
 
-  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12">
+  <main class="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-8 pt-8 pb-14">
     <!-- Hero -->
     <section class="text-center max-w-3xl mx-auto mb-8 hero-glow pt-2">
       <a href="index.html#compare" class="inline-flex items-center gap-1.5 text-xs text-spot-muted hover:text-white mb-4 transition-colors">
@@ -146,183 +147,183 @@
 
     <!-- Full Comparison Table -->
     <div class="overflow-x-auto panel rounded-2xl border border-white/10 mb-14">
-      <table class="w-full text-left text-xs sm:text-[13px] border-collapse min-w-[960px]">
+      <table class="w-full text-left text-xs sm:text-[13px] border-collapse min-w-[1180px]">
         <thead>
           <tr class="border-b border-white/10 bg-spot-elevated text-slate-300">
-            <th class="py-4 px-4 font-semibold text-slate-200 w-[24%] sticky left-0 bg-spot-elevated z-20 border-r border-white/10">Feature</th>
-            <th class="py-4 px-4 font-bold text-white bg-emerald-500/15 border-x border-emerald-400/25 text-center w-[18%]">⚡ Blitz</th>
-            <th class="py-3.5 px-3 font-semibold text-center">Postman</th>
-            <th class="py-3.5 px-3 font-semibold text-center">Bruno</th>
-            <th class="py-3.5 px-3 font-semibold text-center">Yaak</th>
-            <th class="py-3.5 px-3 font-semibold text-center">Hoppscotch</th>
-            <th class="py-3.5 px-3 font-semibold text-center">Insomnia</th>
-            <th class="py-3.5 px-3 font-semibold text-center">Thunder Client</th>
+            <th class="py-4 px-5 font-semibold text-slate-200 w-[23%] sticky left-0 bg-spot-elevated z-20 border-r border-white/10">Feature</th>
+            <th class="py-4 px-4 font-bold text-white bg-emerald-500/15 border-x border-emerald-400/25 text-center w-[17%]">⚡ Blitz</th>
+            <th class="py-4 px-4 font-semibold text-center whitespace-nowrap">Postman</th>
+            <th class="py-4 px-4 font-semibold text-center whitespace-nowrap">Bruno</th>
+            <th class="py-4 px-4 font-semibold text-center whitespace-nowrap">Yaak</th>
+            <th class="py-4 px-4 font-semibold text-center whitespace-nowrap">Hoppscotch</th>
+            <th class="py-4 px-4 font-semibold text-center whitespace-nowrap">Insomnia</th>
+            <th class="py-4 px-4 font-semibold text-center whitespace-nowrap">Thunder Client</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-white/[0.07] text-slate-300" id="cmp-body">
           <!-- AI & MCP -->
-          <tr data-cat="ai" class="bg-spot-elevated/90 border-y border-white/10"><td colspan="8" class="py-2.5 px-4 text-[11px] font-bold uppercase tracking-widest text-emerald-300">AI Agents, MCP &amp; Smart Diagnostics</td></tr>
+          <tr data-cat="ai" class="bg-spot-elevated/90 border-y border-white/10"><td colspan="8" class="py-3 px-5 text-[11px] font-bold uppercase tracking-widest text-emerald-300">AI Agents, MCP &amp; Smart Diagnostics</td></tr>
           <tr data-cat="ai" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Built-in MCP Server</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>53 MCP tools</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Cloud AI only</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Beta AI</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Built-in MCP Server</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>53 MCP tools</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Cloud AI only</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Beta AI</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
           </tr>
           <tr data-cat="ai" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">1-Command IDE MCP Auto-Setup</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>7 IDEs (Cursor, Claude, VS Code…)</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">1-Command IDE MCP Auto-Setup</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>7 IDEs (Cursor, Claude, VS Code…)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
           </tr>
           <tr data-cat="ai" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Offline 4xx/5xx Diagnose &amp; Fix + NL Search</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Built-in offline</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud AI</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Fuzzy search</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Offline 4xx/5xx Diagnose &amp; Fix + NL Search</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Built-in offline</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud AI</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Fuzzy search</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
           </tr>
           <tr data-cat="ai" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Response &amp; Env Drift Diffing</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Local vs Staging + Env diff</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Manual</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Response &amp; Env Drift Diffing</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Local vs Staging + Env diff</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Manual</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
           </tr>
 
           <!-- Speed & Privacy -->
-          <tr data-cat="speed" class="bg-spot-elevated/90 border-y border-white/10"><td colspan="8" class="py-2.5 px-4 text-[11px] font-bold uppercase tracking-widest text-emerald-300">Speed &amp; Privacy</td></tr>
+          <tr data-cat="speed" class="bg-spot-elevated/90 border-y border-white/10"><td colspan="8" class="py-3 px-5 text-[11px] font-bold uppercase tracking-widest text-emerald-300">Speed &amp; Privacy</td></tr>
           <tr data-cat="speed" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Zero Electron Bloat</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Pure Rust + Dioxus</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Electron</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Electron</td>
-            <td class="py-3.5 px-3 text-center text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Tauri</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Web / Tauri</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Electron</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>VS Code ext</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Zero Electron Bloat</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Pure Rust + Dioxus</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Electron</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Electron</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Tauri</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Web / Tauri</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Electron</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>VS Code ext</td>
           </tr>
           <tr data-cat="speed" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">CLI / MCP Startup Time</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>&lt; 20 ms</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>~3,500 ms</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>~1,200 ms</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>~450 ms</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>~800 ms</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>~1,500 ms</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Tied to IDE</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">CLI / MCP Startup Time</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>&lt; 20 ms</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>~3,500 ms</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>~1,200 ms</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>~450 ms</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>~800 ms</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>~1,500 ms</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Tied to IDE</td>
           </tr>
           <tr data-cat="speed" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Zero Account / 100% Offline</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Never required</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Mandatory cloud</td>
-            <td class="py-3.5 px-3 text-center text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Offline</td>
-            <td class="py-3.5 px-3 text-center text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Offline</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Cloud-first</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud-pushed</td>
-            <td class="py-3.5 px-3 text-center text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Local</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Zero Account / 100% Offline</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Never required</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Mandatory cloud</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Offline</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Offline</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Cloud-first</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud-pushed</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Local</td>
           </tr>
 
           <!-- Git & Migration -->
-          <tr data-cat="git" class="bg-spot-elevated/90 border-y border-white/10"><td colspan="8" class="py-2.5 px-4 text-[11px] font-bold uppercase tracking-widest text-emerald-300">Git, Secrets &amp; Migration</td></tr>
+          <tr data-cat="git" class="bg-spot-elevated/90 border-y border-white/10"><td colspan="8" class="py-3 px-5 text-[11px] font-bold uppercase tracking-widest text-emerald-300">Git, Secrets &amp; Migration</td></tr>
           <tr data-cat="git" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Free Git-Native Team Sync</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>JSON · branch-per-env</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>$19+/user/mo</td>
-            <td class="py-3.5 px-3 text-center text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span><code class="font-mono text-[11px] text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded">.bru</code> files</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Paid/Git</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Paid/self-host</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Paid tier</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Paid tier</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Free Git-Native Team Sync</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>JSON · branch-per-env</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>$19+/user/mo</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span><code class="font-mono text-[11px] text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded">.bru</code> files</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Paid/Git</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Paid/self-host</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Paid tier</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Paid tier</td>
           </tr>
           <tr data-cat="git" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">OS Keychain Vault + Git Leak Guard</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>macOS Keychain + auto-strip</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud/local</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Plaintext <code class="font-mono text-[11px] text-slate-400 bg-white/5 px-1.5 py-0.5 rounded">.env</code></td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>SQLite</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Browser/cloud</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Local/cloud</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>IDE settings</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">OS Keychain Vault + Git Leak Guard</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>macOS Keychain + auto-strip</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud/local</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Plaintext <code class="font-mono text-[11px] text-slate-400 bg-white/5 px-1.5 py-0.5 rounded">.env</code></td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>SQLite</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Browser/cloud</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Local/cloud</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>IDE settings</td>
           </tr>
           <tr data-cat="git" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Lossless Migration (Postman v2.1, OpenAPI Sync, HAR, cURL)</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Full scripts + live OpenAPI sync</td>
-            <td class="py-3.5 px-3 text-center text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Native</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Partial / import</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Partial / import</td>
-            <td class="py-3.5 px-3 text-center text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Yes</td>
-            <td class="py-3.5 px-3 text-center text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Yes</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Partial</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Lossless Migration (Postman v2.1, OpenAPI Sync, HAR, cURL)</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Full scripts + live OpenAPI sync</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Native</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Partial / import</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Partial / import</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Yes</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Yes</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Partial</td>
           </tr>
 
           <!-- Protocols & Testing -->
-          <tr data-cat="protocols" class="bg-spot-elevated/90 border-y border-white/10"><td colspan="8" class="py-2.5 px-4 text-[11px] font-bold uppercase tracking-widest text-emerald-300">Protocols, Mocks &amp; Testing</td></tr>
+          <tr data-cat="protocols" class="bg-spot-elevated/90 border-y border-white/10"><td colspan="8" class="py-3 px-5 text-[11px] font-bold uppercase tracking-widest text-emerald-300">Protocols, Mocks &amp; Testing</td></tr>
           <tr data-cat="protocols" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">8 Protocols Free (REST, GQL, gRPC, WS, SSE, MQTT, Socket.IO, MCP)</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>All 8 included</td>
-            <td class="py-3.5 px-3 text-center text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Most</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>gRPC paid</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>No MQTT/SIO</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>No gRPC/SIO</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>No MQTT/SIO</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>REST/GQL only</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">8 Protocols Free (REST, GQL, gRPC, WS, SSE, MQTT, Socket.IO, MCP)</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>All 8 included</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Most</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>gRPC paid</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>No MQTT/SIO</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>No gRPC/SIO</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>No MQTT/SIO</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>REST/GQL only</td>
           </tr>
           <tr data-cat="protocols" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Localhost Mock Server (<code class="font-mono text-[11px] text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded">127.0.0.1</code>) + Header Scenarios</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Free &amp; local</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud-only</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Paid/cloud</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Localhost Mock Server (<code class="font-mono text-[11px] text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded">127.0.0.1</code>) + Header Scenarios</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Free &amp; local</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud-only</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Paid/cloud</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
           </tr>
           <tr data-cat="protocols" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Built-in Load Testing (VUs) + Headless CI (<code class="font-mono text-[11px] text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded">blitz run</code>)</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>GUI + CLI + MCP (free)</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Paid / Newman</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>CLI only (no load)</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>CLI only (no load)</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>CLI only (no load)</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Paid CLI</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Built-in Load Testing (VUs) + Headless CI (<code class="font-mono text-[11px] text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded">blitz run</code>)</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>GUI + CLI + MCP (free)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Paid / Newman</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>CLI only (no load)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>CLI only (no load)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>CLI only (no load)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Paid CLI</td>
           </tr>
 
           <!-- Docs & Pricing -->
-          <tr data-cat="pricing" class="bg-spot-elevated/90 border-y border-white/10"><td colspan="8" class="py-2.5 px-4 text-[11px] font-bold uppercase tracking-widest text-emerald-300">Docs &amp; Pricing</td></tr>
+          <tr data-cat="pricing" class="bg-spot-elevated/90 border-y border-white/10"><td colspan="8" class="py-3 px-5 text-[11px] font-bold uppercase tracking-widest text-emerald-300">Docs &amp; Pricing</td></tr>
           <tr data-cat="pricing" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">1-Click Static HTML / Swagger UI Docs Export</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Offline static export</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud-only</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud-only</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">1-Click Static HTML / Swagger UI Docs Export</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Offline static export</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud-only</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud-only</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
           </tr>
           <tr data-cat="pricing" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-3.5 px-4 font-medium text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">100% MIT Open Source · Zero Feature Paywalls</td>
-            <td class="py-3.5 px-3.5 text-center font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Full MIT · everything free</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Proprietary / seats</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Golden paywall</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Fair-Core / paid</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>MIT + cloud tiers</td>
-            <td class="py-3.5 px-3 text-center text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Apache + paid</td>
-            <td class="py-3.5 px-3 text-center text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Closed / paid</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">100% MIT Open Source · Zero Feature Paywalls</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Full MIT · everything free</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Proprietary / seats</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Golden paywall</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Fair-Core / paid</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>MIT + cloud tiers</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Apache + paid</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Closed / paid</td>
           </tr>
         </tbody>
       </table>

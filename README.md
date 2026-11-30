@@ -1,23 +1,32 @@
-# ⚡ Blitz — AI-Native API Client with Built-in MCP Server
+<div align="center">
 
-<p align="center">
-  <img src="assets/logo.png" alt="Blitz Logo" width="120" />
+<img src="assets/logo.png" alt="Blitz Logo" width="112" />
+
+# ⚡ Blitz
+
+### **AI-Native, Local-First API Client Built in Pure Rust**
+
+*Debug REST, GraphQL, gRPC, WebSockets, SSE, MQTT, Socket.IO & MCP in one fast window —<br/>zero accounts, Git-native sync, macOS Keychain secrets, and a 53-tool MCP server.*
+
+<p>
+  <a href="https://github.com/h3ma209/Blitz/stargazers"><img src="https://img.shields.io/github/stars/h3ma209/Blitz?style=for-the-badge&logo=github&color=facc15&labelColor=12141a" alt="GitHub Stars"></a>
+  <a href="https://github.com/h3ma209/Blitz/releases/latest"><img src="https://img.shields.io/github/v/release/h3ma209/Blitz?include_prereleases&style=for-the-badge&logo=rocket&color=22c55e&labelColor=12141a" alt="Latest Release"></a>
+  <img src="https://img.shields.io/badge/Pure_Rust-Dioxus_0.7-ea580c?style=for-the-badge&logo=rust&labelColor=12141a" alt="Pure Rust + Dioxus">
+  <img src="https://img.shields.io/badge/MCP_Server-53_AI_Tools-10b981?style=for-the-badge&logo=anthropic&labelColor=12141a" alt="53 MCP Tools">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge&labelColor=12141a" alt="MIT License"></a>
+  <a href="#-sponsor--support-blitz"><img src="https://img.shields.io/badge/Sponsor-SOL_%2F_USDC-9945FF?style=for-the-badge&logo=solana&labelColor=12141a" alt="Sponsor via Solana"></a>
 </p>
 
-<p align="center">
-  <strong>Let Cursor, Claude, and other agents call your APIs from a local Rust workbench.</strong><br/>
-  53-tool MCP server, macOS Keychain secrets, Git-native sync, zero cloud accounts — native Rust speed (~10MB CLI/MCP, ~200MB GUI + OS WebView).
+<p>
+  <a href="https://github.com/h3ma209/Blitz/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/h3ma209/Blitz/build.yml?branch=master&label=CI%20Build&style=flat-square" alt="CI Build"></a>
+  <img src="https://img.shields.io/badge/macOS_%7C_Linux_%7C_Windows-Native_Binaries-64748b?style=flat-square" alt="macOS Linux Windows">
+  <img src="https://img.shields.io/badge/CLI_%2F_MCP-~10MB_RAM_%C2%B7_%3C20ms-8b5cf6?style=flat-square" alt="10MB CLI RAM">
+  <img src="https://img.shields.io/badge/Account_Required-Never_(100%25_Offline)-22c55e?style=flat-square" alt="100% Offline">
 </p>
 
-<p align="center">
-  <a href="https://github.com/h3ma209/Blitz/releases"><img src="https://img.shields.io/github/v/release/h3ma209/Blitz?include_prereleases&label=release&color=22c55e" alt="Release"></a>
-  <a href="https://github.com/h3ma209/Blitz/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/h3ma209/Blitz/build.yml?branch=master&label=build" alt="CI Build"></a>
-  <img src="https://img.shields.io/badge/rust-1.83%2B-orange.svg?logo=rust" alt="Rust 1.83+">
-  <img src="https://img.shields.io/badge/CLI%2FMCP-~10MB%20RAM-blueviolet" alt="~10MB CLI/MCP RAM">
-  <img src="https://img.shields.io/badge/MCP-53%20AI%20Tools-brightgreen" alt="Model Context Protocol">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-  <a href="https://h3ma209.github.io/Blitz/#support"><img src="https://img.shields.io/badge/Sponsor-SOL%20%2F%20USDC-9945FF?logo=solana" alt="Support via Solana"></a>
-</p>
+**[🌐 Website](https://h3ma209.github.io/Blitz/)** · **[📦 Install](#-downloads--installation)** · **[💖 Sponsor](#-sponsor--support-blitz)** · **[⚖️ Compare](#-blitz-vs-alternatives)** · **[📚 Docs](https://h3ma209.github.io/Blitz/docs.html)**
+
+</div>
 
 ---
 
@@ -26,13 +35,13 @@
 | Section / Link | Where It Leads |
 | :--- | :--- |
 | [⚡ What is Blitz?](#-what-is-blitz) | Core architecture, Rust speed, offline privacy, and protocol overview |
+| [💖 Sponsor & Support Blitz](#-sponsor--support-blitz) | Solana (`SOL` / `USDC`) QR code & wallet address |
 | [📸 Interface Preview](#-interface-preview) | Screenshots of Workbench, WebSocket Socket Deck, Team Git, Environments & Runner |
 | [📦 Downloads & Installation](#-downloads--installation) | 1-line macOS/Linux/Windows installers, Homebrew, and direct release archives |
 | [🎯 Core Features & Capabilities](#-core-features--capabilities) | Protocols, Boa JS scripting, GraphQL Explorer, Diagnose & Fix, and Vault |
 | [🚀 Quick Start](#quick-start) | Launch the GUI or run collections headlessly from CLI |
 | [🤖 CI/CD & AI Agent Integration (MCP)](#cicd-automation--ai-agent-integration) | `blitz run` CI runner, `blitz mcp setup`, and full 53-tool MCP reference |
 | [🐙 Team Collaboration via Git](#team-collaboration-via-git) | Branch-per-environment Git sync, inline diffs, and leak protection |
-| [💖 Sponsor & Support Blitz](#-sponsor--support-blitz) | Solana (`SOL` / `USDC`) QR code & wallet address |
 | [📄 License](#license) | MIT open-source license details |
 | [⚖️ Full Comparison: Blitz vs Alternatives](#-blitz-vs-alternatives) | Bottom section: 15 key advantages vs Postman, Bruno, Yaak, Hoppscotch, Insomnia & Thunder Client |
 | [🌐 Interactive Comparison Page](https://h3ma209.github.io/Blitz/compare.html) | External web showcase (`docs/compare.html`) with filterable comparison cards |
@@ -45,11 +54,23 @@
 
 Blitz is a **lightweight, open-source API development and testing client** written in pure Rust (Dioxus). It replaces heavy Electron-based tools with a native desktop application that respects your hardware and privacy:
 
-- **🤖 Built-in MCP server (42 tools):** Cursor, Claude, Antigravity, and Windsurf can list collections, send requests, sync OpenAPI, run perf tests, and diff responses — locally, over stdio.
+- **🤖 Built-in MCP server (53 tools):** Cursor, Claude, Antigravity, and Windsurf can list collections, send requests, sync OpenAPI, run perf tests, and diff responses — locally, over stdio.
 - **🔒 100% Offline & Local-First:** No accounts, no logins, no cloud tracking. Your collections, tokens, and environments stay on your machine.
 - **🐙 Git-Native Collaboration:** No $19/user/month cloud workspace paywalls. Save collections right inside your Git repo and sync via `git pull` / `git push`.
 - **🚀 Native speed:** Instant CLI/MCP startup (&lt;20ms, ~8–10MB RSS) and a lightweight native desktop GUI (~200MB main app / ~350MB total w/ OS WebView across 9 open tabs, ~24MB binary). No bundled Chromium or multi-process Electron overhead.
 - **🌐 All Major Protocols:** REST, GraphQL, WebSocket, gRPC (Protobuf), SSE, Socket.IO, and MQTT in a unified, modern interface.
+
+---
+
+## 💖 Sponsor & Support Blitz
+
+Blitz is 100% open source under the **MIT License** — free, local-first, and no paywalled core features.
+
+| Scan to Donate (SOL / USDC) | Wallet Details |
+| :---: | :--- |
+| <img src="docs/solana-qr.png" alt="Solana QR Code" width="140" /> | **Solana (SOL / USDC-SPL):**<br/>`8E2zXE8Azhnc3Q1vGLeJ9ZHCScjxixStz61aZkyJ6RXX`<br/><br/>**Phantom Handle:** `@h3ma209`<br/>**Donation Page:** [h3ma209.github.io/Blitz/#support](https://h3ma209.github.io/Blitz/#support) |
+
+- ⭐ Star the repo, share feedback, or open issues/PRs!
 
 ---
 
@@ -372,18 +393,6 @@ Sync team workspaces directly through Git without cloud intermediaries:
 <p align="center">
   <img src="docs/screenshots/3.team-view.png" alt="Blitz Team Collaboration & Git Cloud Activity" width="900" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);" />
 </p>
-
----
-
-## 💖 Sponsor & Support Blitz
-
-Blitz is 100% open source under the **MIT License** — free, local-first, and no paywalled core features.
-
-| Scan to Donate (SOL / USDC) | Wallet Details |
-| :---: | :--- |
-| <img src="docs/solana-qr.png" alt="Solana QR Code" width="140" /> | **Solana (SOL / USDC-SPL):**<br/>`8E2zXE8Azhnc3Q1vGLeJ9ZHCScjxixStz61aZkyJ6RXX`<br/><br/>**Phantom Handle:** `@h3ma209`<br/>**Donation Page:** [h3ma209.github.io/Blitz/#support](https://h3ma209.github.io/Blitz/#support) |
-
-- Star the repo, share feedback, or open issues/PRs!
 
 ---
 
