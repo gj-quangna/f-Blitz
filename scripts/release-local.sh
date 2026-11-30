@@ -82,6 +82,14 @@ echo "=== Generating SHA256SUMS ==="
   cat SHA256SUMS
 )
 
+# Update packaging/homebrew/blitz.rb with new version and DMG sha256
+DMG_SHA256=$(shasum -a 256 "${DIST_DIR}/Blitz-macos-arm64.dmg" | awk '{print $1}')
+if [[ -f "${ROOT_DIR}/packaging/homebrew/blitz.rb" && -n "$DMG_SHA256" ]]; then
+  sed -i '' -E "s/^  version \".*\"/  version \"${VERSION}\"/" "${ROOT_DIR}/packaging/homebrew/blitz.rb"
+  sed -i '' -E "s/^  sha256 \".*\"/  sha256 \"${DMG_SHA256}\"/" "${ROOT_DIR}/packaging/homebrew/blitz.rb"
+  echo "Updated packaging/homebrew/blitz.rb -> v${VERSION} (${DMG_SHA256})"
+fi
+
 if [[ "$BUILD_ONLY" == true ]]; then
   echo ""
   echo "✓ Build complete (--build-only). Artifacts in ${DIST_DIR}:"

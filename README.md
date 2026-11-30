@@ -37,7 +37,7 @@
 | [⚡ What is Blitz?](#-what-is-blitz) | Core architecture, Rust speed, offline privacy, and protocol overview |
 | [💖 Sponsor & Support Blitz](#-sponsor--support-blitz) | Solana (`SOL` / `USDC`) QR code & wallet address |
 | [📸 Interface Preview](#-interface-preview) | Screenshots of Workbench, WebSocket Socket Deck, Team Git, Environments & Runner |
-| [📦 Downloads & Installation](#-downloads--installation) | 1-line macOS/Linux/Windows installers, Homebrew, and direct release archives |
+| [📦 Downloads & Installation](#-downloads--installation) | 1-line macOS/Linux/Windows installers, Cargo, and direct release archives |
 | [🎯 Core Features & Capabilities](#-core-features--capabilities) | Protocols, Boa JS scripting, GraphQL Explorer, Diagnose & Fix, and Vault |
 | [🚀 Quick Start](#quick-start) | Launch the GUI or run collections headlessly from CLI |
 | [🤖 CI/CD & AI Agent Integration (MCP)](#cicd-automation--ai-agent-integration) | `blitz run` CI runner, `blitz mcp setup`, and full 53-tool MCP reference |
@@ -119,24 +119,12 @@ curl -fsSL https://raw.githubusercontent.com/h3ma209/Blitz/master/install.sh | b
 ```
 *Installs to `%LOCALAPPDATA%\Blitz\blitz.exe`, adds to User PATH, and creates Start Menu shortcut.*
 
-### Homebrew Tap (recommended on macOS)
+### Homebrew Tap (macOS Apple Silicon)
 ```bash
-brew tap h3ma209/blitz https://github.com/h3ma209/homebrew-blitz
-brew install --cask blitz
+brew tap h3ma209/blitz
+brew trust h3ma209/blitz
+brew install --cask --no-quarantine blitz
 ```
-
-### Windows package managers
-After manifests are accepted upstream (templates in `packaging/winget/` and `packaging/scoop/`):
-
-```powershell
-winget install --id h3ma209.Blitz -e
-```
-
-```powershell
-scoop install blitz
-```
-
-Until then, use the [1-line PowerShell installer](#-1-line-quick-install) or [Releases](https://github.com/h3ma209/Blitz/releases).
 
 ### Direct Downloads
 Pre-built binaries for macOS, Linux, and Windows are available directly from the **[Releases Page](https://github.com/h3ma209/Blitz/releases)**.
@@ -151,7 +139,7 @@ Pre-built binaries for macOS, Linux, and Windows are available directly from the
 
 ### 🛡️ Install trust & OS prompts
 
-Blitz is unsigned (no Apple notarization / Windows EV cert yet). **Prefer Homebrew, winget, or Scoop** when available. For how we handle secrets, MCP, and disclosures, see **[SECURITY.md](SECURITY.md)**.
+Blitz is unsigned (no Apple notarization / Windows EV cert yet). Verify downloads against `SHA256SUMS` on the [Releases Page](https://github.com/h3ma209/Blitz/releases). For how we handle secrets, MCP, and disclosures, see **[SECURITY.md](SECURITY.md)**.
 
 <details>
 <summary><strong>macOS Gatekeeper or “damaged app”</strong> — click to expand</summary>
