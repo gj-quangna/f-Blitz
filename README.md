@@ -123,7 +123,7 @@ curl -fsSL https://raw.githubusercontent.com/h3ma209/Blitz/master/install.sh | b
 ```bash
 brew tap h3ma209/blitz
 brew trust h3ma209/blitz
-brew install --cask --no-quarantine blitz
+brew install --cask blitz
 ```
 
 ### Direct Downloads
