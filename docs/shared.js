@@ -63,9 +63,48 @@ tailwind.config = {
       .catch(function () {});
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadBlitzStars);
-  } else {
+  function applyVersion(tag) {
+    if (!tag) return;
+    document.querySelectorAll('[data-gh-version]').forEach(function (el) {
+      el.textContent = tag;
+    });
+    document.querySelectorAll('[data-gh-release-link]').forEach(function (el) {
+      el.href = 'https://github.com/h3ma209/Blitz/releases/tag/' + tag;
+    });
+  }
+
+  function loadLatestRelease() {
+    var cacheKey = 'blitz_gh_release';
+    try {
+      var cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+      if (cached && Date.now() - cached.ts < 600000) {
+        applyVersion(cached.tag);
+        return;
+      }
+    } catch (_) {}
+
+    fetch('https://api.github.com/repos/h3ma209/Blitz/releases/latest', {
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.tag_name) return;
+        applyVersion(data.tag_name);
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({ tag: data.tag_name, ts: Date.now() }));
+        } catch (_) {}
+      })
+      .catch(function () {});
+  }
+
+  function init() {
     loadBlitzStars();
+    loadLatestRelease();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();

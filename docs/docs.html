@@ -33,19 +33,20 @@
   <!-- Tailwind CSS Play CDN + Shared Config -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="shared.js"></script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="bg-spot-void text-gray-100 font-sans antialiased selection:bg-spot-green selection:text-black">
 
   <!-- TOP HEADER -->
   <header class="sticky top-0 z-50 backdrop-blur-md bg-spot-void/90 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-10 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <a href="index.html" class="flex items-center gap-2 group">
           <img src="logo-64.png" alt="Blitz Logo" class="w-8 h-8 rounded group-hover:scale-105 transition-transform" />
           <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-slate-100 to-spot-bright bg-clip-text text-transparent">Blitz</span>
         </a>
-        <span class="text-xs px-2 py-0.5 rounded bg-spot-green/10 text-spot-bright border border-spot-green/20 font-mono font-semibold">Docs v0.2.29</span>
+        <span class="text-xs px-2 py-0.5 rounded bg-spot-green/10 text-spot-bright border border-spot-green/20 font-mono font-semibold">Docs <span data-gh-version>v0.2.29</span></span>
       </div>
 
       <!-- Quick Search Bar -->
@@ -56,12 +57,14 @@
       </div>
 
       <!-- Header Links -->
-      <div class="flex items-center gap-3 sm:gap-4 text-xs font-medium">
+      <div class="flex items-center gap-3 sm:gap-5 text-xs font-medium">
         <a href="index.html" class="text-spot-muted hover:text-white transition-colors">Home</a>
+        <a href="compare.html" class="text-spot-muted hover:text-white transition-colors hidden sm:inline">Compare</a>
         <a href="#mcp-overview" class="text-spot-bright font-semibold hover:text-white transition-colors">MCP</a>
+        <a href="#smart-tools" class="text-spot-muted hover:text-white transition-colors hidden sm:inline">Tools</a>
         <a href="#sandbox-api" class="text-spot-muted hover:text-white transition-colors hidden sm:inline">Scripts</a>
         <a href="#cli-runner" class="text-spot-muted hover:text-white transition-colors hidden sm:inline">CLI</a>
-        <a href="https://github.com/h3ma209/Blitz/blob/master/SECURITY.md" class="text-spot-muted hover:text-white transition-colors hidden sm:inline">Security</a>
+        <a href="index.html#support" class="text-pink-300 hover:text-pink-200 transition-colors hidden md:inline">Support</a>
         <a href="https://github.com/h3ma209/Blitz" target="_blank" rel="noopener"
           class="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -80,101 +83,105 @@
   </header>
 
   <!-- MAIN WRAPPER -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-8 py-8 relative">
+  <div class="max-w-[1440px] mx-auto px-5 sm:px-10 flex gap-10 xl:gap-14 py-12 relative">
 
     <!-- LEFT SIDEBAR NAVIGATION -->
     <aside id="doc-sidebar"
-      class="w-64 shrink-0 hidden lg:block sticky top-24 self-start max-h-[calc(100vh-7rem)] overflow-y-auto pr-3 text-xs space-y-6">
+      class="w-64 shrink-0 hidden lg:block sticky top-24 self-start max-h-[calc(100vh-7rem)] overflow-y-auto pr-4 text-xs space-y-6 border-r border-white/5">
       
       <div>
-        <div class="font-bold uppercase tracking-wider text-emerald-300 text-[11px] mb-2 font-mono">0. Quick Start &amp; Guideflows</div>
+        <div class="font-bold uppercase tracking-wider text-spot-bright text-[11px] mb-2 font-mono">1. Getting Started</div>
         <ul class="space-y-1 text-spot-muted">
-          <li><a href="#guideflows" class="block py-1 hover:text-white transition-colors font-medium text-white/90">Step-by-Step Guideflows</a></li>
-          <li><a href="#themes-shortcuts" class="block py-1 hover:text-white transition-colors">VS Code Themes &amp; Shortcuts</a></li>
+          <li><a href="#intro" class="block py-1 hover:text-white transition-colors font-medium text-white/90">Introduction &amp; Philosophy</a></li>
+          <li><a href="#installation" class="block py-1 hover:text-white transition-colors">Installation &amp; Builds</a></li>
+          <li><a href="#guideflows" class="block py-1 hover:text-white transition-colors">First 5 Minutes (Guideflows)</a></li>
+          <li><a href="#themes-shortcuts" class="block py-1 hover:text-white transition-colors">Themes &amp; Keyboard Shortcuts</a></li>
         </ul>
       </div>
 
       <div>
-        <div class="font-bold uppercase tracking-wider text-yellow-300 text-[11px] mb-2 font-mono">1. AI Agent (MCP)</div>
+        <div class="font-bold uppercase tracking-wider text-spot-bright text-[11px] mb-2 font-mono">2. Core API Workbench</div>
         <ul class="space-y-1 text-spot-muted">
-          <li><a href="#mcp-overview" class="block py-1 hover:text-white transition-colors font-medium text-white/90">Model Context Protocol (Stdio)</a></li>
-          <li><a href="#mcp-setup" class="block py-1 hover:text-white transition-colors">blitz mcp setup (Auto-Config)</a></li>
-          <li><a href="#mcp-tools" class="block py-1 hover:text-white transition-colors">All 42 Tools Reference</a></li>
-          <li><a href="#mcp-resources" class="block py-1 hover:text-white transition-colors">MCP Resources URI Scheme</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="font-bold uppercase tracking-wider text-spot-bright text-[11px] mb-2 font-mono">2. Scripting &amp; CLI</div>
-        <ul class="space-y-1 text-spot-muted">
-          <li><a href="#sandbox-api" class="block py-1 hover:text-white transition-colors font-medium text-white/90">blitz.* Native Sandbox API</a></li>
-          <li><a href="#assertions" class="block py-1 hover:text-white transition-colors">Assertions &amp; blitz.expect</a></li>
-          <li><a href="#cli-runner" class="block py-1 hover:text-white transition-colors">Headless CLI Runner (blitz run)</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="font-bold uppercase tracking-wider text-spot-bright text-[11px] mb-2 font-mono">3. Overview</div>
-        <ul class="space-y-1 text-spot-muted">
-          <li><a href="#intro" class="block py-1 hover:text-white transition-colors">Introduction & Philosophy</a></li>
-          <li><a href="#architecture" class="block py-1 hover:text-white transition-colors">Core Architecture</a></li>
-          <li><a href="#installation" class="block py-1 hover:text-white transition-colors">Installation & Builds</a></li>
-          <li><a href="#benchmarks" class="block py-1 hover:text-white transition-colors">Performance Benchmarks</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="font-bold uppercase tracking-wider text-spot-bright text-[11px] mb-2 font-mono">4. Workspaces & Requests</div>
-        <ul class="space-y-1 text-spot-muted">
-          <li><a href="#collections" class="block py-1 hover:text-white transition-colors">Collections & Folders</a></li>
-          <li><a href="#sidebar-search" class="block py-1 hover:text-white transition-colors">Instant Search &amp; Type Filters</a></li>
-          <li><a href="#request-builder" class="block py-1 hover:text-white transition-colors">Request Builder & Bodies</a></li>
-          <li><a href="#auth" class="block py-1 hover:text-white transition-colors">Authentication (8 Schemes)</a></li>
+          <li><a href="#collections" class="block py-1 hover:text-white transition-colors">Collections &amp; Folders</a></li>
+          <li><a href="#sidebar-search" class="block py-1 hover:text-white transition-colors">Instant Search &amp; Filters</a></li>
+          <li><a href="#request-builder" class="block py-1 hover:text-white transition-colors">Request Builder &amp; Bodies</a></li>
+          <li><a href="#auth" class="block py-1 hover:text-white transition-colors">Authentication (10 Schemes)</a></li>
           <li><a href="#cookies" class="block py-1 hover:text-white transition-colors">Cookie Jar Management</a></li>
         </ul>
       </div>
 
       <div>
-        <div class="font-bold uppercase tracking-wider text-spot-bright text-[11px] mb-2 font-mono">5. Multi-Protocol Engine</div>
+        <div class="font-bold uppercase tracking-wider text-spot-bright text-[11px] mb-2 font-mono">3. Variables &amp; Secrets</div>
+        <ul class="space-y-1 text-spot-muted">
+          <li><a href="#variables-scope" class="block py-1 hover:text-white transition-colors">5-Tier Variable Scopes</a></li>
+          <li><a href="#faker-variables" class="block py-1 hover:text-white transition-colors">Dynamic Faker ($faker)</a></li>
+          <li><a href="#vault-secrets" class="block py-1 hover:text-white transition-colors">OS Keychain Vault</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="font-bold uppercase tracking-wider text-spot-bright text-[11px] mb-2 font-mono">4. Multi-Protocol Engine</div>
         <ul class="space-y-1 text-spot-muted">
           <li><a href="#proto-ws" class="block py-1 hover:text-white transition-colors">WebSockets (ws:// &amp; wss://)</a></li>
+          <li><a href="#proto-graphql" class="block py-1 hover:text-white transition-colors">GraphQL Explorer &amp; WS</a></li>
           <li><a href="#proto-grpc" class="block py-1 hover:text-white transition-colors">gRPC Unary &amp; Protobuf</a></li>
           <li><a href="#proto-sse" class="block py-1 hover:text-white transition-colors">Server-Sent Events (SSE)</a></li>
           <li><a href="#proto-mqtt" class="block py-1 hover:text-white transition-colors">MQTT Publish / Subscribe</a></li>
           <li><a href="#proto-socketio" class="block py-1 hover:text-white transition-colors">Socket.IO Client</a></li>
-          <li><a href="#proto-graphql" class="block py-1 hover:text-white transition-colors">GraphQL &amp; WS Subscriptions</a></li>
         </ul>
       </div>
 
       <div>
-        <div class="font-bold uppercase tracking-wider text-spot-bright text-[11px] mb-2 font-mono">6. Variables & Dynamic Data</div>
+        <div class="font-bold uppercase tracking-wider text-emerald-300 text-[11px] mb-2 font-mono">5. Smart Debugging &amp; Tools</div>
         <ul class="space-y-1 text-spot-muted">
-          <li><a href="#variables-scope" class="block py-1 hover:text-white transition-colors">5-Tier Variable Scopes</a></li>
-          <li><a href="#faker-variables" class="block py-1 hover:text-white transition-colors">Postman Dynamic ($faker)</a></li>
-          <li><a href="#vault-secrets" class="block py-1 hover:text-white transition-colors">OS Keychain Secrets / Vault</a></li>
+          <li><a href="#diagnose-fix" class="block py-1 hover:text-white transition-colors">4xx/5xx Diagnose &amp; Fix</a></li>
+          <li><a href="#command-palette" class="block py-1 hover:text-white transition-colors">Command Palette (NL + /)</a></li>
+          <li><a href="#mock-server" class="block py-1 hover:text-white transition-colors">Localhost Mock Server</a></li>
+          <li><a href="#diff-lint" class="block py-1 hover:text-white transition-colors">Diffs, Proxy &amp; Docs Export</a></li>
         </ul>
       </div>
 
       <div>
-        <div class="font-bold uppercase tracking-wider text-spot-bright text-[11px] mb-2 font-mono">7. Advanced Scripting</div>
+        <div class="font-bold uppercase tracking-wider text-spot-bright text-[11px] mb-2 font-mono">6. Scripting &amp; Workflows</div>
         <ul class="space-y-1 text-spot-muted">
+          <li><a href="#sandbox-api" class="block py-1 hover:text-white transition-colors">blitz.* Sandbox API</a></li>
+          <li><a href="#assertions" class="block py-1 hover:text-white transition-colors">Assertions &amp; blitz.expect</a></li>
           <li><a href="#visualizer" class="block py-1 hover:text-white transition-colors">Visualizer (blitz.visualizer)</a></li>
-          <li><a href="#workflows" class="block py-1 hover:text-white transition-colors">Workflow Control (setNextRequest)</a></li>
+          <li><a href="#workflows" class="block py-1 hover:text-white transition-colors">Workflow Control</a></li>
         </ul>
       </div>
 
       <div>
-        <div class="font-bold uppercase tracking-wider text-spot-bright text-[11px] mb-2 font-mono">8. Git Sync &amp; CI/CD</div>
+        <div class="font-bold uppercase tracking-wider text-spot-bright text-[11px] mb-2 font-mono">7. Git Sync, Load &amp; CI/CD</div>
         <ul class="space-y-1 text-spot-muted">
-          <li><a href="#git-sync" class="block py-1 hover:text-white transition-colors">Branch-Based Git Workspaces</a></li>
+          <li><a href="#git-sync" class="block py-1 hover:text-white transition-colors">Git-Native Workspaces</a></li>
+          <li><a href="#cli-runner" class="block py-1 hover:text-white transition-colors">Headless CLI (blitz run)</a></li>
           <li><a href="#load-testing" class="block py-1 hover:text-white transition-colors">Performance &amp; Load Testing</a></li>
-          <li><a href="#impex" class="block py-1 hover:text-white transition-colors">Import &amp; Export (Postman/OpenAPI/HAR)</a></li>
+          <li><a href="#impex" class="block py-1 hover:text-white transition-colors">Import &amp; Export</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="font-bold uppercase tracking-wider text-yellow-300 text-[11px] mb-2 font-mono">8. AI Agents (MCP)</div>
+        <ul class="space-y-1 text-spot-muted">
+          <li><a href="#mcp-overview" class="block py-1 hover:text-white transition-colors font-medium text-white/90">Model Context Protocol</a></li>
+          <li><a href="#mcp-setup" class="block py-1 hover:text-white transition-colors">blitz mcp setup (Auto-Config)</a></li>
+          <li><a href="#mcp-tools" class="block py-1 hover:text-white transition-colors">All 53 Tools Reference</a></li>
+          <li><a href="#mcp-resources" class="block py-1 hover:text-white transition-colors">MCP Resources URI</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="font-bold uppercase tracking-wider text-slate-400 text-[11px] mb-2 font-mono">9. Architecture</div>
+        <ul class="space-y-1 text-spot-muted">
+          <li><a href="#architecture" class="block py-1 hover:text-white transition-colors">Core Rust Architecture</a></li>
+          <li><a href="#benchmarks" class="block py-1 hover:text-white transition-colors">Performance Benchmarks</a></li>
         </ul>
       </div>
     </aside>
 
     <!-- MAIN CONTENT AREA -->
-    <main class="flex-1 min-w-0 max-w-4xl space-y-14">
+    <main class="flex-1 min-w-0 max-w-4xl space-y-20">
 
       <!-- SECTION 1: INTRO -->
       <section id="intro" class="scroll-mt-24 space-y-4">
@@ -216,10 +223,47 @@
         </div>
       </section>
 
+      <!-- SECTION: INSTALLATION -->
+      <section id="installation" class="scroll-mt-24 space-y-4">
+        <div data-part-badge class="text-[11px] font-mono font-bold uppercase tracking-widest text-spot-bright/90 mb-1">Part 1 · Getting Started</div>
+        <h2 class="text-2xl font-bold tracking-tight text-white border-b border-white/10 pb-2">
+          Installation &amp; Builds
+        </h2>
+
+        <div class="space-y-4 text-xs">
+          <div>
+            <div class="font-bold text-slate-200 mb-1.5">macOS (Apple Silicon &amp; Intel)</div>
+            <div class="p-3.5 rounded-xl bg-black/80 font-mono text-spot-bright border border-white/10 overflow-x-auto">
+              # Download prebuilt Apple Silicon DMG from GitHub Releases:<br/>
+              curl -L -O https://github.com/h3ma209/Blitz/releases/latest/download/Blitz-macos-arm64.dmg
+            </div>
+          </div>
+
+          <div>
+            <div class="font-bold text-slate-200 mb-1.5">Linux (x86_64 &amp; aarch64)</div>
+            <div class="p-3.5 rounded-xl bg-black/80 font-mono text-spot-bright border border-white/10 overflow-x-auto">
+              curl -L -O https://github.com/h3ma209/Blitz/releases/latest/download/blitz-linux-x86_64.tar.gz<br/>
+              tar -xzf blitz-linux-x86_64.tar.gz && sudo mv blitz /usr/local/bin/
+            </div>
+          </div>
+
+          <div>
+            <div class="font-bold text-slate-200 mb-1.5">Build from Source (Rust 1.83+)</div>
+            <div class="p-3.5 rounded-xl bg-black/80 font-mono text-spot-bright border border-white/10 overflow-x-auto">
+              git clone https://github.com/h3ma209/Blitz.git<br/>
+              cd Blitz<br/>
+              cargo build --release<br/>
+              # Binary available at target/release/blitz
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- SECTION: STEP-BY-STEP GUIDEFLOWS -->
       <section id="guideflows" class="scroll-mt-24 space-y-5">
         <div class="flex items-center justify-between border-b border-white/10 pb-2">
-          <h2 class="text-2xl font-bold tracking-tight text-white">
+          <div data-part-badge class="text-[11px] font-mono font-bold uppercase tracking-widest text-spot-bright/90 mb-1">Part 1 · First 5 Minutes</div>
+        <h2 class="text-2xl font-bold tracking-tight text-white">
             Step-by-Step Guideflows
           </h2>
           <span class="text-[11px] font-mono text-spot-bright bg-spot-bright/10 px-2.5 py-0.5 rounded-full">4 Core Workflows</span>
@@ -302,6 +346,7 @@
 
       <!-- SECTION: THEMES & SHORTCUTS -->
       <section id="themes-shortcuts" class="scroll-mt-24 space-y-4">
+        <div data-part-badge class="text-[11px] font-mono font-bold uppercase tracking-widest text-spot-bright/90 mb-1">Part 1 · Workspace Ergonomics</div>
         <h2 class="text-2xl font-bold tracking-tight text-white border-b border-white/10 pb-2">
           VS Code Themes &amp; Keyboard Shortcuts
         </h2>
@@ -358,102 +403,9 @@
         </div>
       </section>
 
-      <!-- SECTION: ARCHITECTURE -->
-      <section id="architecture" class="scroll-mt-24 space-y-4">
-        <h2 class="text-2xl font-bold tracking-tight text-white border-b border-white/10 pb-2">
-          Core Architecture
-        </h2>
-        <p class="text-slate-300 text-sm leading-relaxed">
-          Blitz avoids Electron entirely. It is written 100% in safe Rust, compiling to a lean native binary with zero webview overhead in headless mode.
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
-          <div class="p-4 rounded-xl glass space-y-2">
-            <div class="text-spot-bright font-bold">Frontend / GUI</div>
-            <p class="text-slate-400 font-sans">Dioxus Desktop 0.7 with native OS WebView renderer.</p>
-          </div>
-          <div class="p-4 rounded-xl glass space-y-2">
-            <div class="text-spot-bright font-bold">Execution Engine</div>
-            <p class="text-slate-400 font-sans">Tokio asynchronous runtime + Reqwest (HTTP/1.1 &amp; HTTP/2) + Hyper-util client.</p>
-          </div>
-          <div class="p-4 rounded-xl glass space-y-2">
-            <div class="text-spot-bright font-bold">JavaScript Sandbox</div>
-            <p class="text-slate-400 font-sans">Embedded Boa engine for Postman-compatible pre-request and test script execution.</p>
-          </div>
-          <div class="p-4 rounded-xl glass space-y-2">
-            <div class="text-spot-bright font-bold">Protocols &amp; MCP</div>
-            <p class="text-slate-400 font-sans">tokio-tungstenite (WS), hyper/prost (gRPC), rumqttc (MQTT), JSON-RPC 2.0 stdio (MCP).</p>
-          </div>
-        </div>
-
-        <h3 id="benchmarks" class="text-lg font-bold text-white pt-2">Performance Footprint</h3>
-        <div class="overflow-x-auto rounded-xl border border-white/10">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead class="bg-white/5 text-slate-300 font-mono">
-              <tr>
-                <th class="p-3 border-b border-white/10">Metric</th>
-                <th class="p-3 border-b border-white/10">Electron-Based Clients</th>
-                <th class="p-3 border-b border-white/10">Blitz (Rust + Native WebView)</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-white/5 text-slate-300">
-              <tr>
-                <td class="p-3 font-semibold text-white">Runtime Architecture</td>
-                <td class="p-3">Bundled Chromium + Node.js</td>
-                <td class="p-3 text-spot-bright">Single native Rust binary + OS WebView</td>
-              </tr>
-              <tr>
-                <td class="p-3 font-semibold text-white">Headless CI Overhead</td>
-                <td class="p-3">Separate Node CLI runtime</td>
-                <td class="p-3 text-spot-bright">Zero GUI overhead via <code>blitz run</code></td>
-              </tr>
-              <tr>
-                <td class="p-3 font-semibold text-white">Storage Format</td>
-                <td class="p-3">Proprietary cloud sync / opaque DB</td>
-                <td class="p-3 text-spot-bright">Clean Git-diffable JSON files on disk</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SECTION: INSTALLATION -->
-      <section id="installation" class="scroll-mt-24 space-y-4">
-        <h2 class="text-2xl font-bold tracking-tight text-white border-b border-white/10 pb-2">
-          Installation &amp; Builds
-        </h2>
-
-        <div class="space-y-4 text-xs">
-          <div>
-            <div class="font-bold text-slate-200 mb-1.5">macOS (Apple Silicon &amp; Intel)</div>
-            <div class="p-3.5 rounded-xl bg-black/80 font-mono text-spot-bright border border-white/10 overflow-x-auto">
-              # Download prebuilt Apple Silicon DMG from GitHub Releases:<br/>
-              curl -L -O https://github.com/h3ma209/Blitz/releases/latest/download/Blitz-macos-arm64.dmg
-            </div>
-          </div>
-
-          <div>
-            <div class="font-bold text-slate-200 mb-1.5">Linux (x86_64 &amp; aarch64)</div>
-            <div class="p-3.5 rounded-xl bg-black/80 font-mono text-spot-bright border border-white/10 overflow-x-auto">
-              curl -L -O https://github.com/h3ma209/Blitz/releases/latest/download/blitz-linux-x86_64.tar.gz<br/>
-              tar -xzf blitz-linux-x86_64.tar.gz && sudo mv blitz /usr/local/bin/
-            </div>
-          </div>
-
-          <div>
-            <div class="font-bold text-slate-200 mb-1.5">Build from Source (Rust 1.83+)</div>
-            <div class="p-3.5 rounded-xl bg-black/80 font-mono text-spot-bright border border-white/10 overflow-x-auto">
-              git clone https://github.com/h3ma209/Blitz.git<br/>
-              cd Blitz<br/>
-              cargo build --release<br/>
-              # Binary available at target/release/blitz
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- SECTION: COLLECTIONS & WORKSPACES -->
       <section id="collections" class="scroll-mt-24 space-y-4">
+        <div data-part-badge class="text-[11px] font-mono font-bold uppercase tracking-widest text-spot-bright/90 mb-1">Part 2 · Core API Workbench</div>
         <h2 class="text-2xl font-bold tracking-tight text-white border-b border-white/10 pb-2">
           Collections &amp; Request Workspace
         </h2>
@@ -580,6 +532,16 @@
                 <td class="p-3">username, password, realm, nonce</td>
                 <td class="p-3">Authorization: Digest username=...</td>
               </tr>
+              <tr>
+                <td class="p-3 text-spot-bright">OAuth 1.0</td>
+                <td class="p-3">consumer_key, consumer_secret, token, signature_method</td>
+                <td class="p-3">Authorization: OAuth oauth_signature=...</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-spot-bright">Akamai EdgeGrid</td>
+                <td class="p-3">access_token, client_token, client_secret</td>
+                <td class="p-3">Authorization: EG1-HMAC-SHA256 ...</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -590,83 +552,9 @@
         </p>
       </section>
 
-      <!-- SECTION: MULTI-PROTOCOL ENGINE -->
-      <section id="protocols" class="scroll-mt-24 space-y-4">
-        <h2 class="text-2xl font-bold tracking-tight text-white border-b border-white/10 pb-2">
-          Multi-Protocol Execution Engine
-        </h2>
-        <p class="text-slate-300 text-sm leading-relaxed">
-          Blitz is engineered from the ground up for modern microservices and real-time architectures:
-        </p>
-
-        <div class="space-y-4 text-xs font-mono">
-          <div id="proto-ws" class="p-4 rounded-xl glass space-y-2">
-            <div class="text-spot-bright font-bold flex items-center justify-between">
-              <span>WebSockets (ws:// &amp; wss://)</span>
-              <span class="text-slate-400 font-normal">tokio-tungstenite</span>
-            </div>
-            <p class="text-slate-300 font-sans leading-relaxed">
-              Full bi-directional frame streaming with live connection log, automatic UTF-8 string/binary frame decoding, and manual or script-driven frame transmission.
-            </p>
-            <div class="panel rounded-xl overflow-hidden border border-white/10 mt-3">
-              <img src="screenshot-websocket.png" alt="Blitz WebSocket and streaming frame inspection interface" class="w-full h-auto block" loading="lazy">
-            </div>
-          </div>
-
-          <div id="proto-grpc" class="p-4 rounded-xl glass space-y-2">
-            <div class="text-spot-bright font-bold flex items-center justify-between">
-              <span>gRPC (HTTP/2 Unary)</span>
-              <span class="text-slate-400 font-normal">hyper + prost-types</span>
-            </div>
-            <p class="text-slate-300 font-sans leading-relaxed">
-              Native gRPC unary RPC calls using <code>google.protobuf.Struct</code> JSON serialization. Returns exact gRPC status codes (0=OK, 1=CANCELLED, 14=UNAVAILABLE, etc.), status messages, and latency.
-            </p>
-          </div>
-
-          <div id="proto-sse" class="p-4 rounded-xl glass space-y-2">
-            <div class="text-spot-bright font-bold flex items-center justify-between">
-              <span>Server-Sent Events (SSE / EventSource)</span>
-              <span class="text-slate-400 font-normal">HTTP stream reader</span>
-            </div>
-            <p class="text-slate-300 font-sans leading-relaxed">
-              Connect to event streaming APIs (e.g. OpenAI / Anthropic streaming responses). Collects <code>event:</code>, <code>data:</code>, and <code>id:</code> lines into structured timelines.
-            </p>
-          </div>
-
-          <div id="proto-mqtt" class="p-4 rounded-xl glass space-y-2">
-            <div class="text-spot-bright font-bold flex items-center justify-between">
-              <span>MQTT (IoT Broker Publish / Subscribe)</span>
-              <span class="text-slate-400 font-normal">rumqttc v0.24</span>
-            </div>
-            <p class="text-slate-300 font-sans leading-relaxed">
-              Connects to standard brokers (Mosquitto, EMQX, HiveMQ) over TCP. Supports QoS 0, 1, and 2 publish operations and timeout-bounded topic subscriptions.
-            </p>
-          </div>
-
-          <div id="proto-socketio" class="p-4 rounded-xl glass space-y-2">
-            <div class="text-spot-bright font-bold flex items-center justify-between">
-              <span>Socket.IO Client</span>
-              <span class="text-slate-400 font-normal">rust_socketio</span>
-            </div>
-            <p class="text-slate-300 font-sans leading-relaxed">
-              Performs Engine.IO engine handshake, executes custom event emits with JSON arguments, and listens for targeted inbound server events.
-            </p>
-          </div>
-
-          <div id="proto-graphql" class="p-4 rounded-xl glass space-y-2">
-            <div class="text-spot-bright font-bold flex items-center justify-between">
-              <span>GraphQL Subscriptions over WebSocket</span>
-              <span class="text-slate-400 font-normal">graphql-transport-ws</span>
-            </div>
-            <p class="text-slate-300 font-sans leading-relaxed">
-              Connects to modern GraphQL subscription servers with <code>connection_init</code> handshake, executes subscription queries, and streams real-time updates.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <!-- SECTION: VARIABLES & FAKER -->
       <section id="variables-scope" class="scroll-mt-24 space-y-4">
+        <div data-part-badge class="text-[11px] font-mono font-bold uppercase tracking-widest text-spot-bright/90 mb-1">Part 3 · Variables & Secrets</div>
         <h2 class="text-2xl font-bold tracking-tight text-white border-b border-white/10 pb-2">
           Variables &amp; Dynamic Faker System
         </h2>
@@ -777,8 +665,152 @@
         </p>
       </section>
 
+      <!-- SECTION: MULTI-PROTOCOL ENGINE -->
+      <section id="protocols" class="scroll-mt-24 space-y-4">
+        <div data-part-badge class="text-[11px] font-mono font-bold uppercase tracking-widest text-spot-bright/90 mb-1">Part 4 · Multi-Protocol Engine</div>
+        <h2 class="text-2xl font-bold tracking-tight text-white border-b border-white/10 pb-2">
+          Multi-Protocol Execution Engine
+        </h2>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Blitz is engineered from the ground up for modern microservices and real-time architectures:
+        </p>
+
+        <div class="space-y-4 text-xs font-mono">
+          <div id="proto-ws" class="p-4 rounded-xl glass space-y-2">
+            <div class="text-spot-bright font-bold flex items-center justify-between">
+              <span>WebSockets (ws:// &amp; wss://)</span>
+              <span class="text-slate-400 font-normal">tokio-tungstenite</span>
+            </div>
+            <p class="text-slate-300 font-sans leading-relaxed">
+              Full bi-directional frame streaming with live connection log, automatic UTF-8 string/binary frame decoding, and manual or script-driven frame transmission.
+            </p>
+            <div class="panel rounded-xl overflow-hidden border border-white/10 mt-3">
+              <img src="screenshot-websocket.png" alt="Blitz WebSocket and streaming frame inspection interface" class="w-full h-auto block" loading="lazy">
+            </div>
+          </div>
+
+          <div id="proto-grpc" class="p-4 rounded-xl glass space-y-2">
+            <div class="text-spot-bright font-bold flex items-center justify-between">
+              <span>gRPC (HTTP/2 Unary)</span>
+              <span class="text-slate-400 font-normal">hyper + prost-types</span>
+            </div>
+            <p class="text-slate-300 font-sans leading-relaxed">
+              Native gRPC unary RPC calls using <code>google.protobuf.Struct</code> JSON serialization. Returns exact gRPC status codes (0=OK, 1=CANCELLED, 14=UNAVAILABLE, etc.), status messages, and latency.
+            </p>
+          </div>
+
+          <div id="proto-sse" class="p-4 rounded-xl glass space-y-2">
+            <div class="text-spot-bright font-bold flex items-center justify-between">
+              <span>Server-Sent Events (SSE / EventSource)</span>
+              <span class="text-slate-400 font-normal">HTTP stream reader</span>
+            </div>
+            <p class="text-slate-300 font-sans leading-relaxed">
+              Connect to event streaming APIs (e.g. OpenAI / Anthropic streaming responses). Collects <code>event:</code>, <code>data:</code>, and <code>id:</code> lines into structured timelines.
+            </p>
+          </div>
+
+          <div id="proto-mqtt" class="p-4 rounded-xl glass space-y-2">
+            <div class="text-spot-bright font-bold flex items-center justify-between">
+              <span>MQTT (IoT Broker Publish / Subscribe)</span>
+              <span class="text-slate-400 font-normal">rumqttc v0.24</span>
+            </div>
+            <p class="text-slate-300 font-sans leading-relaxed">
+              Connects to standard brokers (Mosquitto, EMQX, HiveMQ) over TCP. Supports QoS 0, 1, and 2 publish operations and timeout-bounded topic subscriptions.
+            </p>
+          </div>
+
+          <div id="proto-socketio" class="p-4 rounded-xl glass space-y-2">
+            <div class="text-spot-bright font-bold flex items-center justify-between">
+              <span>Socket.IO Client</span>
+              <span class="text-slate-400 font-normal">rust_socketio</span>
+            </div>
+            <p class="text-slate-300 font-sans leading-relaxed">
+              Performs Engine.IO engine handshake, executes custom event emits with JSON arguments, and listens for targeted inbound server events.
+            </p>
+          </div>
+
+          <div id="proto-graphql" class="p-5 rounded-xl glass space-y-2.5">
+            <div class="text-spot-bright font-bold flex items-center justify-between">
+              <span>GraphQL Explorer &amp; WS Subscriptions</span>
+              <span class="text-slate-400 font-normal">Introspection + graphql-transport-ws</span>
+            </div>
+            <p class="text-slate-300 font-sans leading-relaxed">
+              Send GraphQL queries &amp; mutations with JSON variables, click <strong class="text-white">Inspect Schema</strong> to run live introspection and browse <code class="text-spot-bright">Query</code> / <code class="text-spot-bright">Mutation</code> / <code class="text-spot-bright">Subscription</code> types &amp; arguments, generate ready-to-run operation snippets in 1 click, or stream real-time subscriptions over <code class="text-spot-bright">graphql-transport-ws</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: SMART DEBUGGING & PRODUCTIVITY TOOLS -->
+      <section id="smart-tools" class="scroll-mt-24 space-y-6">
+        <div data-part-badge class="text-[11px] font-mono font-bold uppercase tracking-widest text-spot-bright/90 mb-1">Part 5 · Smart Debugging & Tools</div>
+        <h2 class="text-2xl font-bold tracking-tight text-white border-b border-white/10 pb-3">
+          Smart Debugging &amp; Productivity Tools
+        </h2>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Everything needed to diagnose failures, mock endpoints, diff environments, capture traffic, and ship clean API docs — 100% locally without cloud lock-in or paid tiers.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div id="diagnose-fix" class="p-5 sm:p-6 rounded-xl glass border border-white/10 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">Offline 4xx / 5xx Diagnose &amp; Fix</h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">1-Click Fix</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              When a request returns <code class="text-spot-bright">4xx</code>/<code class="text-spot-bright">5xx</code> or hits a transport/TLS/DNS failure, Blitz diagnoses the likely root cause offline and surfaces 1-click fixes (such as adding missing <code class="text-spot-bright">Content-Type</code>, attaching auth headers, or fixing malformed JSON/URLs).
+            </p>
+          </div>
+
+          <div id="command-palette" class="p-5 sm:p-6 rounded-xl glass border border-white/10 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">Command Palette (<code class="text-spot-bright">Cmd+K</code> / <code class="text-spot-bright">Ctrl+K</code>)</h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">NL + Slash Path</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Jump across hundreds of requests instantly using <code class="text-spot-bright">/</code> path segments (e.g. <code class="text-spot-bright">/users/login</code>), HTTP methods, header/body keywords, or pure-Rust natural-language intent queries like <code class="text-spot-bright">"create order"</code> or <code class="text-spot-bright">"refresh token"</code>.
+            </p>
+          </div>
+
+          <div id="mock-server" class="p-5 sm:p-6 rounded-xl glass border border-white/10 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">Localhost Mock Server (<code class="text-spot-bright">127.0.0.1</code>)</h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">Header Scenarios</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Spin up a local HTTP mock server from any collection via GUI or <code class="text-spot-bright">blitz_start_mock</code>. Serves saved request examples and supports header-driven scenarios (<code class="text-spot-bright">x-mock-response-name</code>) for testing success, error, and edge-case payloads offline.
+            </p>
+          </div>
+
+          <div id="diff-lint" class="p-5 sm:p-6 rounded-xl glass border border-white/10 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">Response Diffing &amp; Env Drift</h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">Local vs Staging</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Compare live responses between two environments (<code class="text-spot-bright">blitz_diff_responses</code>) and audit missing or drifted environment keys (<code class="text-spot-bright">blitz_diff_environments</code>) with structured &amp; Markdown reports.
+            </p>
+          </div>
+
+          <div class="p-5 sm:p-6 rounded-xl glass border border-white/10 space-y-2.5">
+            <h3 class="text-sm font-bold text-white">Capture Proxy &amp; Code Snippets</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Start the built-in HTTP capture proxy to inspect local app traffic and save requests directly into collections, or export ready-to-paste client snippets in <strong class="text-white">cURL, JS/TS, Python, Rust, Go, Java, and C#</strong>.
+            </p>
+          </div>
+
+          <div class="p-5 sm:p-6 rounded-xl glass border border-white/10 space-y-2.5">
+            <h3 class="text-sm font-bold text-white">Health Linter &amp; Static HTML / Swagger Docs</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Run <code class="text-spot-bright">blitz_lint_collection</code> to catch unresolved <code class="text-spot-bright">{{vars}}</code>, duplicate names, and weak auth. Export standalone static HTML or Swagger UI API docs in 1 click via GUI or <code class="text-spot-bright">blitz_generate_docs</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <!-- SECTION: JAVASCRIPT SANDBOX -->
       <section id="sandbox-api" class="scroll-mt-24 space-y-4">
+        <div data-part-badge class="text-[11px] font-mono font-bold uppercase tracking-widest text-spot-bright/90 mb-1">Part 6 · Scripting & Workflows</div>
         <h2 class="text-2xl font-bold tracking-tight text-white border-b border-white/10 pb-2">
           Scripting &amp; Test Sandbox (blitz.* Native API)
         </h2>
@@ -821,30 +853,65 @@
           </div>
         </div>
       </section>
-        <p class="text-slate-400 text-xs leading-relaxed">
-          All objects below are available under <code>blitz.*</code> (and aliased as <code>pm.*</code>):
+
+      <!-- SECTION: GIT SYNC & CI/CD -->
+      <section id="git-sync" class="scroll-mt-24 space-y-4">
+        <div data-part-badge class="text-[11px] font-mono font-bold uppercase tracking-widest text-spot-bright/90 mb-1">Part 7 · Git Sync, Load & CI/CD</div>
+        <h2 class="text-2xl font-bold tracking-tight text-white border-b border-white/10 pb-2">
+          Git Sync &amp; Headless CI/CD Automation
+        </h2>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Blitz treats Git as a first-class storage provider. Workspaces can be synchronized directly to GitHub, GitLab, Gitea, or self-hosted remotes without proprietary cloud intermediaries.
         </p>
-        <ul class="list-disc pl-5 text-xs text-slate-300 space-y-1.5 font-mono">
-          <li><code>blitz.environment.get(k)</code> / <code>.set(k, v)</code> / <code>.unset(k)</code> / <code>.clear()</code></li>
-          <li><code>blitz.collectionVariables.get(k)</code> / <code>.set(k, v)</code></li>
-          <li><code>blitz.globals.get(k)</code> / <code>.set(k, v)</code></li>
-          <li><code>blitz.variables.get(k)</code>: Resolves across all scopes including dynamic <code>$guid</code>.</li>
-          <li><code>blitz.variables.replaceIn(str)</code>: Replaces <code>{{variables}}</code> in a string.</li>
-          <li><code>blitz.response.code</code>: HTTP status integer (e.g. 200).</li>
-          <li><code>blitz.response.json()</code>: Parsed response JSON object.</li>
-          <li><code>blitz.response.text()</code>: Raw response body string.</li>
-          <li><code>blitz.response.headers.get("Content-Type")</code>: Response header inspection.</li>
-          <li><code>blitz.sendRequest(url, callback)</code>: Execute sub-requests inside pre-request scripts.</li>
-          <li><code>blitz.visualizer.set(template, data)</code>: Render interactive HTML response visualizers.</li>
-          <li><code>require("crypto-js")</code>: Native SHA-256 and HMAC-SHA256 crypto support.</li>
+
+        <div class="panel rounded-xl overflow-hidden shadow-2xl border border-white/10 my-4">
+          <div class="bg-spot-elevated border-b border-white/5 px-4 py-2 flex items-center justify-between text-xs text-slate-400">
+            <span class="font-mono text-[11px] text-slate-300">Team Collaboration &amp; Git Cloud Sync Activity</span>
+            <span class="text-[10px] font-mono text-spot-bright bg-spot-bright/10 px-2 py-0.5 rounded">Git Cloud</span>
+          </div>
+          <img src="screenshot-team-sync.png" alt="Blitz Team Collaboration &amp; Git Cloud Sync Activity" class="w-full h-auto block" loading="lazy">
+        </div>
+
+        <h3 id="cli-runner" class="text-lg font-bold text-white pt-2">Headless CLI Runner (blitz run)</h3>
+        <p class="text-slate-300 text-xs leading-relaxed">
+          Execute test suites directly inside GitHub Actions, GitLab CI, or local terminals:
+        </p>
+        <div class="p-3.5 rounded-xl bg-black/80 font-mono text-xs text-spot-bright border border-white/10 space-y-2">
+          <div><span class="text-spot-faint"># Run collection with staging environment:</span></div>
+          <div>blitz run ./collections/api.json --env ./environments/staging.json</div>
+          <br/>
+          <div><span class="text-spot-faint"># Run with JUnit report output:</span></div>
+          <div>blitz run ./collections/api.json --env ./environments/staging.json --reporter junit --out ./report.xml</div>
+        </div>
+
+        <h3 class="text-lg font-bold text-white pt-2">Exit Codes</h3>
+        <ul class="list-disc pl-5 text-xs text-slate-300 space-y-1 font-mono">
+          <li><code>0</code>: All requests and assertions passed.</li>
+          <li><code>1</code>: One or more assertions failed or request network error occurred.</li>
         </ul>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+          <div id="load-testing" class="p-4 rounded-xl glass border border-white/10 space-y-2">
+            <h4 class="text-sm font-bold text-white">Performance &amp; Load Testing</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Launch concurrent virtual-user benchmarks from <strong class="text-white">Tools → Performance Test</strong> or <code class="text-spot-bright">blitz_perf_test</code> to inspect RPS, error rate, and p50/p95/p99 latency histograms locally.
+            </p>
+          </div>
+          <div id="impex" class="p-4 rounded-xl glass border border-white/10 space-y-2">
+            <h4 class="text-sm font-bold text-white">Import &amp; Export</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Import <strong class="text-white">Postman v2.1</strong>, <strong class="text-white">OpenAPI 3.0</strong>, <strong class="text-white">cURL</strong>, or <strong class="text-white">HAR</strong> captures via <strong class="text-white">File → Import</strong>. Export clean Git-friendly JSON collections or interactive Swagger HTML docs anytime.
+            </p>
+          </div>
+        </div>
       </section>
 
       <!-- SECTION: MODEL CONTEXT PROTOCOL (MCP) -->
       <section id="mcp-overview" class="scroll-mt-24 space-y-4">
         <div class="flex items-center gap-2">
           <span class="text-xs px-2.5 py-0.5 rounded-full bg-yellow-400/10 text-yellow-300 border border-yellow-400/20 font-mono font-bold">NEW</span>
-          <h2 class="text-2xl font-bold tracking-tight text-white">
+          <div data-part-badge class="text-[11px] font-mono font-bold uppercase tracking-widest text-spot-bright/90 mb-1">Part 8 · AI Agents & MCP</div>
+        <h2 class="text-2xl font-bold tracking-tight text-white">
             Model Context Protocol (MCP) Server for AI Agents
           </h2>
         </div>
@@ -864,9 +931,9 @@
           <div>blitz mcp setup --all</div>
         </div>
 
-        <h3 id="mcp-tools" class="text-lg font-bold text-white pt-4">Complete MCP Tools Reference (42 Tools)</h3>
+        <h3 id="mcp-tools" class="text-lg font-bold text-white pt-4">Complete MCP Tools Reference (53 Tools)</h3>
         <p class="text-slate-300 text-xs leading-relaxed">
-          The Blitz MCP server exposes 42 atomic tools via JSON-RPC 2.0 stdio:
+          The Blitz MCP server exposes 53 atomic tools via JSON-RPC 2.0 stdio:
         </p>
 
         <div class="overflow-x-auto">
@@ -915,6 +982,41 @@
                 <td class="p-3">collection, format, file_path</td>
                 <td class="p-3 font-sans">Generates standalone HTML documentation (static single-file or Swagger UI).</td>
               </tr>
+              <tr>
+                <td class="p-3 text-spot-bright font-bold">blitz_create_collection</td>
+                <td class="p-3">name, description</td>
+                <td class="p-3 font-sans">Creates a new empty collection in the active workspace.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-spot-bright font-bold">blitz_update_collection</td>
+                <td class="p-3">collection, name, description, variables, auth</td>
+                <td class="p-3 font-sans">Updates collection metadata, variables, or default auth scheme.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-spot-bright font-bold">blitz_update_folder</td>
+                <td class="p-3">collection, folder, name, description</td>
+                <td class="p-3 font-sans">Renames or updates an existing folder's description.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-spot-bright font-bold">blitz_rename_item</td>
+                <td class="p-3">collection, item_id, new_name</td>
+                <td class="p-3 font-sans">Renames a folder or request inside a collection.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-spot-bright font-bold">blitz_move_item</td>
+                <td class="p-3">collection, item_id, target_folder</td>
+                <td class="p-3 font-sans">Moves a request or folder to another folder or root.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-spot-bright font-bold">blitz_duplicate_item</td>
+                <td class="p-3">collection, item_id, new_name</td>
+                <td class="p-3 font-sans">Clones an existing request or folder with a new name.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-spot-bright font-bold">blitz_sort_collection</td>
+                <td class="p-3">collection, order</td>
+                <td class="p-3 font-sans">Sorts collection folders and requests alphabetically or by method.</td>
+              </tr>
 
               <!-- Requests & Execution -->
               <tr>
@@ -953,6 +1055,26 @@
                 <td class="p-3 text-yellow-300 font-bold">blitz_websocket_send</td>
                 <td class="p-3">url, message, timeout_ms, max_messages</td>
                 <td class="p-3 font-sans">Connects to WebSocket (ws:// / wss://), transmits frame, collects streaming inbound messages.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-yellow-300 font-bold">blitz_websocket_connect</td>
+                <td class="p-3">url, headers, subprotocols</td>
+                <td class="p-3 font-sans">Opens a persistent WebSocket session and returns a reusable session_id.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-yellow-300 font-bold">blitz_websocket_session_send</td>
+                <td class="p-3">session_id, message</td>
+                <td class="p-3 font-sans">Sends a text or JSON frame over an active persistent WebSocket session.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-yellow-300 font-bold">blitz_websocket_read</td>
+                <td class="p-3">session_id, timeout_ms, max_messages</td>
+                <td class="p-3 font-sans">Reads buffered inbound frames from a persistent WebSocket session.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-yellow-300 font-bold">blitz_websocket_close</td>
+                <td class="p-3">session_id</td>
+                <td class="p-3 font-sans">Gracefully closes a persistent WebSocket session.</td>
               </tr>
               <tr>
                 <td class="p-3 text-yellow-300 font-bold">blitz_grpc_unary</td>
@@ -1108,64 +1230,74 @@
 
         <h3 id="mcp-resources" class="text-lg font-bold text-white pt-4">MCP Resources URI Scheme</h3>
         <p class="text-slate-300 text-xs leading-relaxed">
-          In addition to the 42 tools, Blitz exposes read-only MCP resources so AI clients can attach workspace context directly:
+          In addition to the 53 tools, Blitz exposes read-only MCP resources so AI clients can attach workspace context directly:
         </p>
         <div class="p-3.5 rounded-xl bg-black/80 font-mono text-xs text-spot-bright border border-white/10 space-y-1">
-          <div><span class="text-spot-faint"># Workspace collections &amp; environments:</span></div>
+          <div><span class="text-spot-faint"># Workspace collections, environments &amp; history:</span></div>
           <div>blitz://collections</div>
           <div>blitz://environments</div>
-          <div>blitz://history/recent</div>
+          <div>blitz://active-env</div>
+          <div>blitz://history</div>
         </div>
       </section>
 
-      <!-- SECTION: GIT SYNC & CI/CD -->
-      <section id="git-sync" class="scroll-mt-24 space-y-4">
+      <!-- SECTION: ARCHITECTURE -->
+      <section id="architecture" class="scroll-mt-24 space-y-4">
+        <div data-part-badge class="text-[11px] font-mono font-bold uppercase tracking-widest text-spot-bright/90 mb-1">Part 9 · Architecture & Benchmarks</div>
         <h2 class="text-2xl font-bold tracking-tight text-white border-b border-white/10 pb-2">
-          Git Sync &amp; Headless CI/CD Automation
+          Core Architecture
         </h2>
         <p class="text-slate-300 text-sm leading-relaxed">
-          Blitz treats Git as a first-class storage provider. Workspaces can be synchronized directly to GitHub, GitLab, Gitea, or self-hosted remotes without proprietary cloud intermediaries.
+          Blitz avoids Electron entirely. It is written 100% in safe Rust, compiling to a lean native binary with zero webview overhead in headless mode.
         </p>
 
-        <div class="panel rounded-xl overflow-hidden shadow-2xl border border-white/10 my-4">
-          <div class="bg-spot-elevated border-b border-white/5 px-4 py-2 flex items-center justify-between text-xs text-slate-400">
-            <span class="font-mono text-[11px] text-slate-300">Team Collaboration &amp; Git Cloud Sync Activity</span>
-            <span class="text-[10px] font-mono text-spot-bright bg-spot-bright/10 px-2 py-0.5 rounded">Git Cloud</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
+          <div class="p-4 rounded-xl glass space-y-2">
+            <div class="text-spot-bright font-bold">Frontend / GUI</div>
+            <p class="text-slate-400 font-sans">Dioxus Desktop 0.7 with native OS WebView renderer.</p>
           </div>
-          <img src="screenshot-team-sync.png" alt="Blitz Team Collaboration &amp; Git Cloud Sync Activity" class="w-full h-auto block" loading="lazy">
+          <div class="p-4 rounded-xl glass space-y-2">
+            <div class="text-spot-bright font-bold">Execution Engine</div>
+            <p class="text-slate-400 font-sans">Tokio asynchronous runtime + Reqwest (HTTP/1.1 &amp; HTTP/2) + Hyper-util client.</p>
+          </div>
+          <div class="p-4 rounded-xl glass space-y-2">
+            <div class="text-spot-bright font-bold">JavaScript Sandbox</div>
+            <p class="text-slate-400 font-sans">Embedded Boa engine for Postman-compatible pre-request and test script execution.</p>
+          </div>
+          <div class="p-4 rounded-xl glass space-y-2">
+            <div class="text-spot-bright font-bold">Protocols &amp; MCP</div>
+            <p class="text-slate-400 font-sans">tokio-tungstenite (WS), hyper/prost (gRPC), rumqttc (MQTT), JSON-RPC 2.0 stdio (MCP).</p>
+          </div>
         </div>
 
-        <h3 id="cli-runner" class="text-lg font-bold text-white pt-2">Headless CLI Runner (blitz run)</h3>
-        <p class="text-slate-300 text-xs leading-relaxed">
-          Execute test suites directly inside GitHub Actions, GitLab CI, or local terminals:
-        </p>
-        <div class="p-3.5 rounded-xl bg-black/80 font-mono text-xs text-spot-bright border border-white/10 space-y-2">
-          <div><span class="text-spot-faint"># Run collection with staging environment:</span></div>
-          <div>blitz run ./collections/api.json --env ./environments/staging.json</div>
-          <br/>
-          <div><span class="text-spot-faint"># Run with JUnit report output:</span></div>
-          <div>blitz run ./collections/api.json --env ./environments/staging.json --reporter junit --out ./report.xml</div>
-        </div>
-
-        <h3 class="text-lg font-bold text-white pt-2">Exit Codes</h3>
-        <ul class="list-disc pl-5 text-xs text-slate-300 space-y-1 font-mono">
-          <li><code>0</code>: All requests and assertions passed.</li>
-          <li><code>1</code>: One or more assertions failed or request network error occurred.</li>
-        </ul>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
-          <div id="load-testing" class="p-4 rounded-xl glass border border-white/10 space-y-2">
-            <h4 class="text-sm font-bold text-white">Performance &amp; Load Testing</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Launch concurrent virtual-user benchmarks from <strong class="text-white">Tools → Performance Test</strong> or <code class="text-spot-bright">blitz_perf_test</code> to inspect RPS, error rate, and p50/p95/p99 latency histograms locally.
-            </p>
-          </div>
-          <div id="impex" class="p-4 rounded-xl glass border border-white/10 space-y-2">
-            <h4 class="text-sm font-bold text-white">Import &amp; Export</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Import <strong class="text-white">Postman v2.1</strong>, <strong class="text-white">OpenAPI 3.0</strong>, <strong class="text-white">cURL</strong>, or <strong class="text-white">HAR</strong> captures via <strong class="text-white">File → Import</strong>. Export clean Git-friendly JSON collections or interactive Swagger HTML docs anytime.
-            </p>
-          </div>
+        <h3 id="benchmarks" class="text-lg font-bold text-white pt-2">Performance Footprint</h3>
+        <div class="overflow-x-auto rounded-xl border border-white/10">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-white/5 text-slate-300 font-mono">
+              <tr>
+                <th class="p-3 border-b border-white/10">Metric</th>
+                <th class="p-3 border-b border-white/10">Electron-Based Clients</th>
+                <th class="p-3 border-b border-white/10">Blitz (Rust + Native WebView)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-300">
+              <tr>
+                <td class="p-3 font-semibold text-white">Runtime Architecture</td>
+                <td class="p-3">Bundled Chromium + Node.js</td>
+                <td class="p-3 text-spot-bright">Single native Rust binary + OS WebView</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-white">Headless CI Overhead</td>
+                <td class="p-3">Separate Node CLI runtime</td>
+                <td class="p-3 text-spot-bright">Zero GUI overhead via <code>blitz run</code></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-white">Storage Format</td>
+                <td class="p-3">Proprietary cloud sync / opaque DB</td>
+                <td class="p-3 text-spot-bright">Clean Git-diffable JSON files on disk</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -1176,6 +1308,8 @@
         </div>
         <div class="flex items-center gap-4">
           <a href="index.html" class="hover:text-white">Home</a>
+          <a href="compare.html" class="hover:text-white">Compare</a>
+          <a href="index.html#support" class="text-pink-300 hover:text-pink-200">Support (SOL/USDC)</a>
           <a href="https://github.com/h3ma209/Blitz" target="_blank" class="hover:text-white">GitHub</a>
           <a href="https://github.com/h3ma209/Blitz/releases" target="_blank" class="hover:text-white">Releases</a>
         </div>
@@ -1186,21 +1320,19 @@
     <!-- RIGHT TABLE OF CONTENTS (ON THIS PAGE) -->
     <aside id="doc-toc" class="w-48 shrink-0 hidden xl:block sticky top-24 self-start text-[11px] space-y-2.5 font-mono text-slate-400 border-l border-white/5 pl-4">
       <div class="font-bold uppercase tracking-wider text-white text-xs mb-2">On this page</div>
-      <a href="#intro" class="block hover:text-spot-bright transition-colors">Overview</a>
-      <a href="#guideflows" class="block hover:text-emerald-300 transition-colors">Guideflows</a>
-      <a href="#themes-shortcuts" class="block hover:text-spot-bright transition-colors">Themes &amp; Keys</a>
-      <a href="#architecture" class="block hover:text-spot-bright transition-colors">Architecture</a>
-      <a href="#installation" class="block hover:text-spot-bright transition-colors">Installation</a>
-      <a href="#collections" class="block hover:text-spot-bright transition-colors">Collections</a>
-      <a href="#auth" class="block hover:text-spot-bright transition-colors">Authentication</a>
-      <a href="#protocols" class="block hover:text-spot-bright transition-colors">Protocols</a>
-      <a href="#variables-scope" class="block hover:text-spot-bright transition-colors">Variables</a>
-      <a href="#faker-variables" class="block hover:text-spot-bright transition-colors">Dynamic ($faker)</a>
-      <a href="#sandbox-api" class="block hover:text-spot-bright transition-colors">blitz.* Sandbox</a>
-      <a href="#mcp-overview" class="block hover:text-yellow-300 transition-colors">AI MCP Server</a>
-      <a href="#mcp-tools" class="block hover:text-yellow-300 transition-colors">42 Tools Reference</a>
-      <a href="#git-sync" class="block hover:text-spot-bright transition-colors">Git Sync</a>
-      <a href="#cli-runner" class="block hover:text-spot-bright transition-colors">CLI Runner</a>
+      <a href="#intro" class="block hover:text-spot-bright transition-colors">1. Overview</a>
+      <a href="#installation" class="block hover:text-spot-bright transition-colors">1. Installation</a>
+      <a href="#guideflows" class="block hover:text-emerald-300 transition-colors">1. Guideflows</a>
+      <a href="#themes-shortcuts" class="block hover:text-spot-bright transition-colors">1. Themes &amp; Keys</a>
+      <a href="#collections" class="block hover:text-spot-bright transition-colors">2. Workbench &amp; Auth</a>
+      <a href="#variables-scope" class="block hover:text-spot-bright transition-colors">3. Variables &amp; Vault</a>
+      <a href="#protocols" class="block hover:text-spot-bright transition-colors">4. Multi-Protocol</a>
+      <a href="#smart-tools" class="block hover:text-emerald-300 transition-colors">5. Smart Tools</a>
+      <a href="#sandbox-api" class="block hover:text-spot-bright transition-colors">6. Scripting</a>
+      <a href="#git-sync" class="block hover:text-spot-bright transition-colors">7. Git Sync &amp; CI</a>
+      <a href="#mcp-overview" class="block hover:text-yellow-300 transition-colors">8. AI MCP Server</a>
+      <a href="#mcp-tools" class="block hover:text-yellow-300 transition-colors">8. 53 MCP Tools</a>
+      <a href="#architecture" class="block hover:text-spot-bright transition-colors">9. Architecture</a>
     </aside>
 
   </div>
