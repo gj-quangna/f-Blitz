@@ -43,7 +43,7 @@
 | [🤖 CI/CD & AI Agent Integration (MCP)](#cicd-automation--ai-agent-integration) | `blitz run` CI runner, `blitz mcp setup`, and full 53-tool MCP reference |
 | [🐙 Team Collaboration via Git](#team-collaboration-via-git) | Git-native JSON sync (`main`/`master`), inline diffs, and secret redaction |
 | [📄 License](#license) | MIT open-source license details |
-| [⚖️ Full Comparison: Blitz vs Alternatives](#-blitz-vs-alternatives) | Bottom section: 20 key advantages vs Postman, Bruno, Yaak, Hoppscotch, Insomnia & Thunder Client |
+| [⚖️ Full Comparison: Blitz vs Alternatives](#-blitz-vs-alternatives) | Bottom section: 21 key advantages vs Postman, Bruno, Yaak, Hoppscotch, Insomnia & Thunder Client |
 | [🌐 Interactive Comparison Page](https://h3ma209.github.io/Blitz/compare.html) | External web showcase (`docs/compare.html`) with filterable comparison cards |
 | [📚 Full Documentation](https://h3ma209.github.io/Blitz/docs.html) | External web docs (`docs/docs.html`) covering CLI, MCP, scripts & formats |
 | [🔒 Security Policy](SECURITY.md) | Repository security & Keychain secret-handling policy |
@@ -397,6 +397,7 @@ Distributed under the [MIT License](LICENSE). Not affiliated with or endorsed by
 | **Speed & Privacy** | | | | | | | |
 | Pure Rust · Zero Electron Bloat | ✅ `<20 ms` CLI · ~10 MB RSS | ❌ Electron (800 MB–1.5 GB) | ⚠️ Electron (150–300 MB) | ✅ Tauri (~120 MB) | ⚠️ Web / Tauri (150–400 MB) | ❌ Electron (300–600 MB) | ⚠️ VS Code RAM |
 | Zero Account / 100% Offline | ✅ Never required | ❌ Mandatory cloud | ✅ Offline | ✅ Offline | ⚠️ Cloud-first | ⚠️ Cloud-pushed (Scratch Pad local) | ✅ Local |
+| Isolated Multi-Window Sessions (separate cookies, auth tokens & env values) | ✅ GUI + `--session` | ❌ Shared session | ❌ Shared state | ⚠️ Multi-workspace | ❌ Shared browser | ❌ Shared state | ❌ Tied to IDE |
 | **Git, Secrets & Migration** | | | | | | | |
 | Free Git-Native Team Sync | ✅ JSON · any Git repo (secrets redacted) | ❌ $19+/user/mo | ✅ `.bru` files | ⚠️ Paid/Git | ❌ Paid/self-host | ❌ Paid tier | ❌ Paid tier |
 | Secret Vault + Git Leak Guard | ✅ macOS Keychain + Vault + auto-redact | ❌ Cloud/local | ❌ Plaintext `.env` | ⚠️ SQLite | ❌ Browser/cloud | ⚠️ Local/cloud | ❌ IDE settings |

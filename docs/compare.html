@@ -93,46 +93,46 @@
     <section class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-10">
       <div class="p-4 rounded-xl bg-spot-bright/10 border border-spot-bright/40 text-center">
         <div class="text-xs font-bold text-spot-bright mb-1">⚡ Blitz</div>
-        <div class="text-2xl font-extrabold text-white">20 / 20</div>
+        <div class="text-2xl font-extrabold text-white">21 / 21</div>
         <div class="text-[11px] text-spot-bright mt-0.5">Full Wins</div>
       </div>
       <div class="p-4 rounded-xl panel text-center">
         <div class="text-xs font-semibold text-slate-300 mb-1">Postman</div>
-        <div class="text-2xl font-bold text-white">3 / 20</div>
+        <div class="text-2xl font-bold text-white">3 / 21</div>
         <div class="text-[11px] text-spot-muted mt-0.5">Full Wins</div>
       </div>
       <div class="p-4 rounded-xl panel text-center">
         <div class="text-xs font-semibold text-slate-300 mb-1">Yaak</div>
-        <div class="text-2xl font-bold text-white">2 / 20</div>
+        <div class="text-2xl font-bold text-white">2 / 21</div>
         <div class="text-[11px] text-spot-muted mt-0.5">Full Wins</div>
       </div>
       <div class="p-4 rounded-xl panel text-center">
         <div class="text-xs font-semibold text-slate-300 mb-1">Bruno</div>
-        <div class="text-2xl font-bold text-white">2 / 20</div>
+        <div class="text-2xl font-bold text-white">2 / 21</div>
         <div class="text-[11px] text-spot-muted mt-0.5">Full Wins</div>
       </div>
       <div class="p-4 rounded-xl panel text-center">
         <div class="text-xs font-semibold text-slate-300 mb-1">Hoppscotch</div>
-        <div class="text-2xl font-bold text-white">1 / 20</div>
+        <div class="text-2xl font-bold text-white">1 / 21</div>
         <div class="text-[11px] text-spot-muted mt-0.5">Full Wins</div>
       </div>
       <div class="p-4 rounded-xl panel text-center">
         <div class="text-xs font-semibold text-slate-300 mb-1">Insomnia</div>
-        <div class="text-2xl font-bold text-white">1 / 20</div>
+        <div class="text-2xl font-bold text-white">1 / 21</div>
         <div class="text-[11px] text-spot-muted mt-0.5">Full Wins</div>
       </div>
       <div class="p-4 rounded-xl panel text-center">
         <div class="text-xs font-semibold text-slate-300 mb-1">Thunder Client</div>
-        <div class="text-2xl font-bold text-white">1 / 20</div>
+        <div class="text-2xl font-bold text-white">1 / 21</div>
         <div class="text-[11px] text-spot-muted mt-0.5">Full Wins</div>
       </div>
     </section>
 
     <!-- Category Filter Pills -->
     <div class="flex flex-wrap items-center justify-center gap-2 mb-6" id="filter-bar">
-      <button type="button" onclick="filterRows('all', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-spot-bright text-slate-950 transition-colors">All (20)</button>
+      <button type="button" onclick="filterRows('all', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-spot-bright text-slate-950 transition-colors">All (21)</button>
       <button type="button" onclick="filterRows('ai', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">AI &amp; MCP (6)</button>
-      <button type="button" onclick="filterRows('speed', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">Speed &amp; Privacy (2)</button>
+      <button type="button" onclick="filterRows('speed', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">Speed &amp; Privacy (3)</button>
       <button type="button" onclick="filterRows('git', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">Git &amp; Migration (5)</button>
       <button type="button" onclick="filterRows('protocols', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">Protocols &amp; Testing (5)</button>
       <button type="button" onclick="filterRows('pricing', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">Docs &amp; Pricing (2)</button>
@@ -248,6 +248,19 @@
             <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Cloud-first</td>
             <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Cloud-pushed (Scratch Pad local)</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Local</td>
+          </tr>
+          <tr data-cat="speed" class="hover:bg-white/[0.03] transition-colors">
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">
+              Isolated Multi-Window Sessions
+              <div class="text-[11px] font-normal text-spot-muted mt-0.5">Open 2+ windows with separate cookies, auth tokens &amp; env values (Admin vs User)</div>
+            </td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>GUI + <code class="font-mono text-[11px] text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded">--session</code></td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Shared session</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Shared state</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Multi-workspace</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Shared browser</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Shared state</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Tied to IDE</td>
           </tr>
 
           <!-- Git & Migration -->
