@@ -784,11 +784,11 @@
 
           <div id="diff-lint" class="p-5 sm:p-6 rounded-xl glass border border-white/10 space-y-2.5">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold text-white">Response Diffing &amp; Env Drift</h3>
+              <h3 class="text-sm font-bold text-white">Compare Responses &amp; Env Keys</h3>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">Local vs Staging</span>
             </div>
             <p class="text-xs text-slate-300 leading-relaxed">
-              Compare live responses between two environments (<code class="text-spot-bright">blitz_diff_responses</code>) and audit missing or drifted environment keys (<code class="text-spot-bright">blitz_diff_environments</code>) with structured &amp; Markdown reports.
+              Run the same request against two environments (e.g. <code class="text-spot-bright">local</code> vs <code class="text-spot-bright">staging</code>) to see a line-by-line response diff (<code class="text-spot-bright">blitz_diff_responses</code>), and compare environment configs (<code class="text-spot-bright">blitz_diff_environments</code>) to catch missing, extra, or mismatched variables before deploying.
             </p>
           </div>
 

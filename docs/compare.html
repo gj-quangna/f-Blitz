@@ -93,48 +93,48 @@
     <section class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-10">
       <div class="p-4 rounded-xl bg-spot-bright/10 border border-spot-bright/40 text-center">
         <div class="text-xs font-bold text-spot-bright mb-1">⚡ Blitz</div>
-        <div class="text-2xl font-extrabold text-white">15 / 15</div>
+        <div class="text-2xl font-extrabold text-white">20 / 20</div>
         <div class="text-[11px] text-spot-bright mt-0.5">Full Wins</div>
       </div>
       <div class="p-4 rounded-xl panel text-center">
         <div class="text-xs font-semibold text-slate-300 mb-1">Postman</div>
-        <div class="text-2xl font-bold text-white">2 / 15</div>
-        <div class="text-[11px] text-spot-muted mt-0.5">Full Wins</div>
-      </div>
-      <div class="p-4 rounded-xl panel text-center">
-        <div class="text-xs font-semibold text-slate-300 mb-1">Bruno</div>
-        <div class="text-2xl font-bold text-white">2 / 15</div>
+        <div class="text-2xl font-bold text-white">3 / 20</div>
         <div class="text-[11px] text-spot-muted mt-0.5">Full Wins</div>
       </div>
       <div class="p-4 rounded-xl panel text-center">
         <div class="text-xs font-semibold text-slate-300 mb-1">Yaak</div>
-        <div class="text-2xl font-bold text-white">2 / 15</div>
+        <div class="text-2xl font-bold text-white">2 / 20</div>
+        <div class="text-[11px] text-spot-muted mt-0.5">Full Wins</div>
+      </div>
+      <div class="p-4 rounded-xl panel text-center">
+        <div class="text-xs font-semibold text-slate-300 mb-1">Bruno</div>
+        <div class="text-2xl font-bold text-white">2 / 20</div>
         <div class="text-[11px] text-spot-muted mt-0.5">Full Wins</div>
       </div>
       <div class="p-4 rounded-xl panel text-center">
         <div class="text-xs font-semibold text-slate-300 mb-1">Hoppscotch</div>
-        <div class="text-2xl font-bold text-white">1 / 15</div>
+        <div class="text-2xl font-bold text-white">1 / 20</div>
         <div class="text-[11px] text-spot-muted mt-0.5">Full Wins</div>
       </div>
       <div class="p-4 rounded-xl panel text-center">
         <div class="text-xs font-semibold text-slate-300 mb-1">Insomnia</div>
-        <div class="text-2xl font-bold text-white">1 / 15</div>
+        <div class="text-2xl font-bold text-white">1 / 20</div>
         <div class="text-[11px] text-spot-muted mt-0.5">Full Wins</div>
       </div>
       <div class="p-4 rounded-xl panel text-center">
         <div class="text-xs font-semibold text-slate-300 mb-1">Thunder Client</div>
-        <div class="text-2xl font-bold text-white">1 / 15</div>
+        <div class="text-2xl font-bold text-white">1 / 20</div>
         <div class="text-[11px] text-spot-muted mt-0.5">Full Wins</div>
       </div>
     </section>
 
     <!-- Category Filter Pills -->
     <div class="flex flex-wrap items-center justify-center gap-2 mb-6" id="filter-bar">
-      <button type="button" onclick="filterRows('all', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-spot-bright text-slate-950 transition-colors">All (15)</button>
-      <button type="button" onclick="filterRows('ai', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">AI &amp; MCP (4)</button>
-      <button type="button" onclick="filterRows('speed', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">Speed &amp; Privacy (3)</button>
-      <button type="button" onclick="filterRows('git', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">Git &amp; Migration (3)</button>
-      <button type="button" onclick="filterRows('protocols', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">Protocols &amp; Testing (3)</button>
+      <button type="button" onclick="filterRows('all', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-spot-bright text-slate-950 transition-colors">All (20)</button>
+      <button type="button" onclick="filterRows('ai', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">AI &amp; MCP (6)</button>
+      <button type="button" onclick="filterRows('speed', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">Speed &amp; Privacy (2)</button>
+      <button type="button" onclick="filterRows('git', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">Git &amp; Migration (5)</button>
+      <button type="button" onclick="filterRows('protocols', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">Protocols &amp; Testing (5)</button>
       <button type="button" onclick="filterRows('pricing', this)" class="cmp-tab px-3.5 py-1.5 rounded-lg text-xs font-medium panel text-spot-muted hover:text-white transition-colors">Docs &amp; Pricing (2)</button>
     </div>
 
@@ -184,18 +184,21 @@
             <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
           </tr>
           <tr data-cat="ai" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Offline 4xx/5xx Diagnose &amp; Fix + NL Search</td>
-            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Built-in offline</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud AI</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Fuzzy search</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Offline 4xx/5xx Diagnose &amp; Fix</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Built-in 1-click repair</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Cloud AI</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
           </tr>
           <tr data-cat="ai" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Response &amp; Env Drift Diffing</td>
-            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Local vs Staging + Env diff</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">
+              Compare Responses &amp; Env Keys
+              <div class="text-[11px] font-normal text-spot-muted mt-0.5">Spot API regressions &amp; missing variables across Local, Staging, and Prod</div>
+            </td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Line-by-line response &amp; env key diff</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Manual</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
@@ -203,28 +206,38 @@
             <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
           </tr>
+          <tr data-cat="ai" class="hover:bg-white/[0.03] transition-colors">
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Auto-Generate Test Assertions</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Built-in free (<code class="font-mono text-[11px] text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded">blitz_suggest_assertions</code>)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Paid AI (Postbot)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Cloud AI</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+          </tr>
+          <tr data-cat="ai" class="hover:bg-white/[0.03] transition-colors">
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Command Palette (<code class="font-mono text-[11px] text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded">Cmd+K</code>): NL + <code class="font-mono text-[11px] text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded">/</code> Path Search</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Offline NL + slash-path</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Fuzzy search</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Basic search</td>
+          </tr>
 
           <!-- Speed & Privacy -->
           <tr data-cat="speed" class="bg-spot-elevated/90 border-y border-white/10"><td colspan="8" class="py-3 px-5 text-[11px] font-bold uppercase tracking-widest text-emerald-300">Speed &amp; Privacy</td></tr>
           <tr data-cat="speed" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Zero Electron Bloat</td>
-            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Pure Rust + Dioxus</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Electron</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Electron</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Tauri</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Web / Tauri</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Electron</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>VS Code ext</td>
-          </tr>
-          <tr data-cat="speed" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">CLI / MCP Startup Time</td>
-            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>&lt; 20 ms</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>~3,500 ms</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>~1,200 ms</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>~450 ms</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>~800 ms</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>~1,500 ms</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Tied to IDE</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Pure Rust · Zero Electron Bloat</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>&lt;20 ms CLI · ~10 MB RSS</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Electron (800 MB–1.5 GB)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Electron (150–300 MB)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Tauri (~120 MB)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Web / Tauri (150–400 MB)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Electron (300–600 MB)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>VS Code RAM</td>
           </tr>
           <tr data-cat="speed" class="hover:bg-white/[0.03] transition-colors">
             <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Zero Account / 100% Offline</td>
@@ -233,7 +246,7 @@
             <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Offline</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Offline</td>
             <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Cloud-first</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud-pushed</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Cloud-pushed (Scratch Pad local)</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Local</td>
           </tr>
 
@@ -241,7 +254,7 @@
           <tr data-cat="git" class="bg-spot-elevated/90 border-y border-white/10"><td colspan="8" class="py-3 px-5 text-[11px] font-bold uppercase tracking-widest text-emerald-300">Git, Secrets &amp; Migration</td></tr>
           <tr data-cat="git" class="hover:bg-white/[0.03] transition-colors">
             <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Free Git-Native Team Sync</td>
-            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>JSON · branch-per-env</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>JSON · any Git repo (secrets redacted)</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>$19+/user/mo</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span><code class="font-mono text-[11px] text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded">.bru</code> files</td>
             <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Paid/Git</td>
@@ -250,8 +263,8 @@
             <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Paid tier</td>
           </tr>
           <tr data-cat="git" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">OS Keychain Vault + Git Leak Guard</td>
-            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>macOS Keychain + auto-strip</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Secret Vault + Git Leak Guard</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>macOS Keychain + Vault + auto-redact</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Cloud/local</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Plaintext <code class="font-mono text-[11px] text-slate-400 bg-white/5 px-1.5 py-0.5 rounded">.env</code></td>
             <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>SQLite</td>
@@ -260,14 +273,34 @@
             <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>IDE settings</td>
           </tr>
           <tr data-cat="git" class="hover:bg-white/[0.03] transition-colors">
-            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Lossless Migration (Postman v2.1, OpenAPI Sync, HAR, cURL)</td>
-            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Full scripts + live OpenAPI sync</td>
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Lossless Migration (Postman v2.1, HAR, cURL, Bruno, Yaak)</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Full scripts, auth &amp; vars</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Native</td>
             <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Partial / import</td>
             <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Partial / import</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Yes</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Yes</td>
             <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Partial</td>
+          </tr>
+          <tr data-cat="git" class="hover:bg-white/[0.03] transition-colors">
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Non-Destructive OpenAPI 3.0 Sync</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Live mtime watch + keeps tests &amp; auth</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Manual / Cloud</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Import only</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Import only</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Re-import</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Manual sync</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Import only</td>
+          </tr>
+          <tr data-cat="git" class="hover:bg-white/[0.03] transition-colors">
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Collection Health Linter (Unresolved Vars &amp; Weak Auth)</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Built-in free (<code class="font-mono text-[11px] text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded">blitz_lint_collection</code>)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Enterprise tier</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Spec lint only</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
           </tr>
 
           <!-- Protocols & Testing -->
@@ -276,7 +309,7 @@
             <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">8 Protocols Free (REST, GQL, gRPC, WS, SSE, MQTT, Socket.IO, MCP)</td>
             <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>All 8 included</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Most</td>
-            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>gRPC paid</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>No MQTT/SIO/MCP</td>
             <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>No MQTT/SIO</td>
             <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>No gRPC/SIO</td>
             <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>No MQTT/SIO</td>
@@ -301,6 +334,26 @@
             <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>CLI only (no load)</td>
             <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>CLI only (no load)</td>
             <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>Paid CLI</td>
+          </tr>
+          <tr data-cat="protocols" class="hover:bg-white/[0.03] transition-colors">
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Unlimited Collection Runner + CSV/JSON Data-Driven Tests</td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>Unlimited GUI + CLI + JUnit</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>25 runs/mo (Free)</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Golden paywall</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>None</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>CLI only</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Limited</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Paid tier</td>
+          </tr>
+          <tr data-cat="protocols" class="hover:bg-white/[0.03] transition-colors">
+            <td class="py-4 px-5 font-medium leading-relaxed text-slate-100 sticky left-0 bg-spot-black z-10 border-r border-white/[0.07]">Capture Proxy + Cookie Jar + <code class="font-mono text-[11px] text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded">pm.visualizer</code></td>
+            <td class="py-4 px-4 text-center leading-relaxed font-semibold text-white bg-emerald-500/[0.07] border-x border-emerald-400/15"><span class="text-emerald-400 mr-1">✓</span>All 3 built-in offline</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-200"><span class="text-emerald-400 font-semibold mr-1">✓</span>Yes</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>No proxy/vis</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>No proxy/vis</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-amber-200/90"><span class="text-amber-400 mr-1">◐</span>Ext proxy</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>No proxy/vis</td>
+            <td class="py-4 px-4 text-center leading-relaxed text-slate-500"><span class="text-rose-400/80 mr-1">✕</span>No proxy/vis</td>
           </tr>
 
           <!-- Docs & Pricing -->
