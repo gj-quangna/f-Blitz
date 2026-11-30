@@ -124,7 +124,9 @@ curl -fsSL https://raw.githubusercontent.com/h3ma209/Blitz/master/install.sh | b
 brew tap h3ma209/blitz
 brew trust h3ma209/blitz
 brew install --cask blitz
+xattr -cr /Applications/Blitz.app
 ```
+*`xattr -cr` clears macOS Gatekeeper's quarantine flag because `Blitz.app` is not Apple-notarized yet.*
 
 ### Direct Downloads
 Pre-built binaries for macOS, Linux, and Windows are available directly from the **[Releases Page](https://github.com/h3ma209/Blitz/releases)**.
