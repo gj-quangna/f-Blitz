@@ -329,55 +329,34 @@ If you prefer manual setup, add Blitz to your IDE's `mcpServers` configuration:
 }
 ```
 
-#### Exposed MCP Tools:
-- **`blitz_list_collections`**: Discover all collections, folders, and requests with folder breadcrumb paths (`path`, `folder`).
-- **`blitz_get_request`**: Retrieve full request details (URL, headers, query params, body, auth).
-- **`blitz_send_request`**: Execute a saved request through Blitz pipeline (returns parsed `json`, supports `save_to_env` auto-extraction, records history).
-- **`blitz_execute_http`**: Run an ad-hoc HTTP request through Blitz engine (returns parsed `json`, supports `save_to_env` auto-extraction, records history).
-- **`blitz_list_environments`**: List available environments, active state, and variable keys/values.
-- **`blitz_set_env_var`**: Update or create an environment variable (e.g. auth token or baseUrl) directly from agent output.
-- **`blitz_set_active_environment`**: Switch or clear the active environment.
-- **`blitz_upsert_request`**: Create or edit request drafts in collections and folders.
-- **`blitz_import_curl`**: Import raw cURL commands directly into collections.
-- **`blitz_generate_code`**: Generate client code snippets (`cURL`, `Python`, `TypeScript`, `Rust`, `Go`, `Java`, `C#`) with variable interpolation.
-- **`blitz_list_history`**: Query past request executions with status, latency, and timestamps.
-- **`blitz_run_collection`**: Run a complete collection test suite (supports `folder` scoping) and return assertion results.
-- **`blitz_suggest_assertions`**: Automatically generate test scripts & assertions (status, JSON path, headers, latency ceiling) from an HTTP response or request, with optional auto-attachment.
-- **`blitz_perf_test`**: Run concurrent load/benchmark testing against any request or collection (concurrency VUs, duration) and get RPS throughput, error rate, and avg/min/max latencies.
-- **`blitz_sync_openapi`**: Sync or import an OpenAPI 3.0 specification (JSON/YAML or file path) non-destructively, preserving custom tests, scripts, and auth.
-- **`blitz_get_collection`**: Retrieve the full collection configuration tree (folders, requests, scripts, variables, auth) in a single call.
-- **`blitz_create_environment`**: Create a new named environment with initial key-value variables and optional instant activation.
-- **`blitz_delete_request`**: Delete an existing request from a collection by ID or name.
-- **`blitz_start_mock`**: Spin up a local HTTP mock server (`127.0.0.1:<port>`) serving saved request examples or routes.
-- **`blitz_stop_mock`**: Stop the active local mock HTTP server.
-- **`blitz_export_collection`**: Export any collection as Postman v2.1 JSON or OpenAPI 3.0 specification.
-- **`blitz_diff_responses`**: Compare two response payloads or compare live execution across two environments (`staging` vs `local`).
-- **`blitz_delete_collection`**: Delete a collection by ID or name.
-- **`blitz_generate_docs`**: Generate standalone HTML documentation (static single-file or Swagger UI) from collections.
-- **`blitz_create_folder`**: Create nested organizational folders inside collections.
-- **`blitz_delete_folder`**: Delete a folder and all contained requests recursively.
-- **`blitz_delete_environment`**: Delete a named environment.
-- **`blitz_clear_history`**: Clear execution history globally or filtered by request ID.
-- **`blitz_import_har`**: Import HTTP Archive (`.har` file path or raw JSON) into collections.
-- **`blitz_manage_cookies`**: Inspect or clear session cookies stored in Blitz's global cookie jar.
-- **`blitz_websocket_send`**: Connect to a WebSocket endpoint (`ws://` or `wss://`), transmit text/JSON payload, capture streaming inbound frames, and gracefully disconnect.
-- **`blitz_grpc_unary`**: Execute a gRPC unary procedure call over HTTP/2 with JSON body encoding (`google.protobuf.Struct`) returning response data and status code.
-- **`blitz_sse_listen`**: Connect to Server-Sent Events (SSE) HTTP stream, capture streaming events (`event`, `data`, `id`), and return trace.
-- **`blitz_mqtt_publish`**: Publish a message to an MQTT broker topic with QoS 1 confirmation and disconnect.
-- **`blitz_mqtt_subscribe`**: Subscribe to an MQTT topic on a broker and wait for incoming message with timeout.
-- **`blitz_graphql_ws_subscribe`**: Execute GraphQL subscription over WebSocket (`graphql-transport-ws`) and collect streaming payloads.
-- **`blitz_socketio_emit`**: Connect to Socket.IO server, emit event with payload, and capture inbound events.
-- **`blitz_lint_collection`**: Run collection health checks (unresolved variables, duplicate names, weak auth) on a collection or workspace.
-- **`blitz_diff_environments`**: Compare variable drift/matching/missing keys between two environments with structured & markdown output.
-- **`blitz_set_collection_var`**: Create, update, or delete collection-scoped variables.
-- **`blitz_import_collection`**: Import Postman v2.1, OpenAPI 3.0, or Blitz collection JSON from raw payload or file path.
-- **`blitz_mcp_call`**: Connect to an external STDIO MCP server to list its tools or invoke a tool with arguments.
+#### Exposed MCP Tools (53 Built-In):
+> Full parameter & schema reference: [h3ma209.github.io/Blitz/docs.html#mcp-overview](https://h3ma209.github.io/Blitz/docs.html#mcp-overview)
+
+| Category | Capabilities | Key Tools |
+| :--- | :--- | :--- |
+| **Collections & Requests** | List, inspect, create/edit, rename, move, duplicate, sort, lint | `blitz_list_collections`, `blitz_get_request`, `blitz_upsert_request`, `blitz_lint_collection` |
+| **Execution & Testing** | Run saved/ad-hoc HTTP, run suites, suggest assertions, VU load tests | `blitz_send_request`, `blitz_execute_http`, `blitz_run_collection`, `blitz_suggest_assertions`, `blitz_perf_test` |
+| **Environments & Diffs** | Manage envs/vars, switch active env, diff responses & env drift | `blitz_list_environments`, `blitz_set_env_var`, `blitz_diff_responses`, `blitz_diff_environments` |
+| **Realtime & Protocols** | WebSocket sessions, gRPC unary, SSE, MQTT, GraphQL WS, Socket.IO, MCP | `blitz_websocket_send`, `blitz_grpc_unary`, `blitz_sse_listen`, `blitz_mqtt_publish`, `blitz_mcp_call` |
+| **Import, Export & Sync** | Non-destructive OpenAPI 3.0 sync, Postman v2.1, cURL, HAR 1.2 | `blitz_sync_openapi`, `blitz_import_collection`, `blitz_import_curl`, `blitz_import_har`, `blitz_export_collection` |
+| **Mocks, Docs & Codegen** | Localhost `127.0.0.1` mock server, static HTML/Swagger docs, 7-lang snippets | `blitz_start_mock`, `blitz_stop_mock`, `blitz_generate_docs`, `blitz_generate_code` |
+| **History & Cookies** | Query/clear execution history, inspect/clear global cookie jar | `blitz_list_history`, `blitz_clear_history`, `blitz_manage_cookies` |
+
+<details>
+<summary><strong>Click to view all 53 MCP tool names</strong></summary>
+
+- **Collections & Requests:** `blitz_list_collections`, `blitz_get_collection`, `blitz_create_collection`, `blitz_update_collection`, `blitz_delete_collection`, `blitz_create_folder`, `blitz_update_folder`, `blitz_delete_folder`, `blitz_get_request`, `blitz_upsert_request`, `blitz_delete_request`, `blitz_rename_item`, `blitz_move_item`, `blitz_duplicate_item`, `blitz_sort_collection`, `blitz_set_collection_var`, `blitz_lint_collection`
+- **Execution, Testing & Diffs:** `blitz_send_request`, `blitz_execute_http`, `blitz_run_collection`, `blitz_suggest_assertions`, `blitz_perf_test`, `blitz_diff_responses`
+- **Environments:** `blitz_list_environments`, `blitz_create_environment`, `blitz_delete_environment`, `blitz_set_env_var`, `blitz_set_active_environment`, `blitz_diff_environments`
+- **Realtime & Protocols:** `blitz_websocket_send`, `blitz_websocket_connect`, `blitz_websocket_session_send`, `blitz_websocket_read`, `blitz_websocket_close`, `blitz_grpc_unary`, `blitz_sse_listen`, `blitz_mqtt_publish`, `blitz_mqtt_subscribe`, `blitz_graphql_ws_subscribe`, `blitz_socketio_emit`, `blitz_mcp_call`
+- **Import, Export & Sync:** `blitz_sync_openapi`, `blitz_import_collection`, `blitz_export_collection`, `blitz_import_curl`, `blitz_import_har`
+- **Mocks, Docs & Codegen:** `blitz_start_mock`, `blitz_stop_mock`, `blitz_generate_docs`, `blitz_generate_code`
+- **History & Cookies:** `blitz_list_history`, `blitz_clear_history`, `blitz_manage_cookies`
+
+</details>
 
 #### Exposed MCP Resources:
-- `blitz://collections`: Hierarchy of all collections, folders, and requests.
-- `blitz://environments`: Configured environments and variables.
-- `blitz://active-env`: Currently active environment with resolved key-value pairs.
-- `blitz://history`: Recent execution history.
+`blitz://collections` · `blitz://environments` · `blitz://active-env` · `blitz://history`
 
 ---
 
